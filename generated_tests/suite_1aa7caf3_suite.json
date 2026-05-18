@@ -1,0 +1,73 @@
+{
+  "suite_id": "suite_1aa7caf3",
+  "name": "Ubah profile: ganti first name menjadi J...",
+  "test_cases": [
+    {
+      "name": "edit name",
+      "description": "Ubah profile: ganti first name menjadi John, last name menjadi Doe, lalu klik tombol Save dan verifikasi data tersimpan",
+      "steps": [
+        {
+          "action": "click",
+          "target": "div:nth-child(5) > .q-item__section",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to user via sidebar"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'First Name' })",
+          "value": "John",
+          "expected": "",
+          "description": "ganti first name menjadi John"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Last Name' })",
+          "value": "Doe",
+          "expected": "",
+          "description": "ganti last name menjadi Doe"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('text=Save')",
+          "value": "",
+          "expected": "",
+          "description": "klik tombol Save"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=tersimpan')",
+          "value": "",
+          "expected": "tersimpan",
+          "description": "verifikasi data tersimpan"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/account/change_profile",
+      "test_type": "functional",
+      "id": "suite_1aa7caf3_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# edit name \u2014 Ubah profile: ganti first name menjadi John, last name menjadi Doe, lalu klik tombol Save dan verifikasi data tersimpan\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/account/change_profile\")\n    page.wait_for_load_state('networkidle')\n\n    # Navigate to user via sidebar\n    page.locator('div:nth-child(5) > .q-item__section').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # ganti first name menjadi John\n    page.get_by_role('textbox', name='First Name').fill('John')\n\n    # ganti last name menjadi Doe\n    page.get_by_role('textbox', name='Last Name').fill('Doe')\n\n    # klik tombol Save\n    page.locator('text=Save').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # verifikasi data tersimpan\n"
+    }
+  ],
+  "created_at": "2026-05-14T16:44:42.081404",
+  "url": "https://stagging.convue.com/account/change_profile",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 25,
+  "total_test_cases": 1,
+  "session_id": "f6231004",
+  "snapshot_ids": [
+    "snap_b442d3a818",
+    "snap_5c87af466f",
+    "snap_c8972664c2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

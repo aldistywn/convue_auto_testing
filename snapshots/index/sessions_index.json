@@ -1,0 +1,253 @@
+{
+  "30be2a95": {
+    "session_id": "30be2a95",
+    "name": "Login Flow",
+    "created_at": "2026-05-12T16:45:51.417445",
+    "updated_at": "2026-05-12T16:46:27.376160",
+    "snapshot_ids": [
+      "snap_f70d3be420",
+      "snap_e8e86eecfc"
+    ],
+    "total_snapshots": 2,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "f6231004": {
+    "session_id": "f6231004",
+    "name": "Profile",
+    "created_at": "2026-05-13T15:05:22.241261",
+    "updated_at": "2026-05-13T15:06:02.803071",
+    "snapshot_ids": [
+      "snap_b442d3a818",
+      "snap_5c87af466f",
+      "snap_c8972664c2"
+    ],
+    "total_snapshots": 3,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "fc3009db": {
+    "session_id": "fc3009db",
+    "name": "Manage Project",
+    "created_at": "2026-05-15T10:02:42.369455",
+    "updated_at": "2026-05-15T10:05:15.632574",
+    "snapshot_ids": [
+      "snap_41bea0a2ef",
+      "snap_654c461c76",
+      "snap_21c0928d40",
+      "snap_1cea76e34a",
+      "snap_d8856e3513"
+    ],
+    "total_snapshots": 5,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "e004b632": {
+    "session_id": "e004b632",
+    "name": "Manage Project",
+    "created_at": "2026-05-15T15:44:11.555862",
+    "updated_at": "2026-05-15T15:47:16.884836",
+    "snapshot_ids": [
+      "snap_5e88648b4b",
+      "snap_a7e22c9195",
+      "snap_e717797c2c",
+      "snap_6e5f93a2a3",
+      "snap_565c14f4e5",
+      "snap_bc02572efd"
+    ],
+    "total_snapshots": 6,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "6cf41e58": {
+    "session_id": "6cf41e58",
+    "name": "Testing Manage Project",
+    "created_at": "2026-05-18T08:29:13.719211",
+    "updated_at": "2026-05-18T08:32:02.221798",
+    "snapshot_ids": [
+      "snap_d3cc82027d",
+      "snap_8f09a9abc0",
+      "snap_20fa0d80ae",
+      "snap_724f8aaa69",
+      "snap_70cb9b79b2"
+    ],
+    "total_snapshots": 5,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "c994afc4": {
+    "session_id": "c994afc4",
+    "name": "Testing Manage Project",
+    "created_at": "2026-05-18T08:51:09.055583",
+    "updated_at": "2026-05-18T08:51:24.700986",
+    "snapshot_ids": [
+      "snap_0f946992c7"
+    ],
+    "total_snapshots": 1,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "6b9486d9": {
+    "session_id": "6b9486d9",
+    "name": "Testing Manage Project",
+    "created_at": "2026-05-18T08:52:55.385913",
+    "updated_at": "2026-05-18T08:54:52.680675",
+    "snapshot_ids": [
+      "snap_9e08c6fbab",
+      "snap_052811d694",
+      "snap_601eb4d9cd",
+      "snap_af1d07f36d",
+      "snap_c08a285edf",
+      "snap_c8d9d2356d"
+    ],
+    "total_snapshots": 6,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "7e5ef547": {
+    "session_id": "7e5ef547",
+    "name": "Testing Manage Project",
+    "created_at": "2026-05-18T08:59:20.738217",
+    "updated_at": "2026-05-18T08:59:20.738217",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "4d393795": {
+    "session_id": "4d393795",
+    "name": "Testing Manage Project",
+    "created_at": "2026-05-18T08:59:44.992203",
+    "updated_at": "2026-05-18T09:01:23.323334",
+    "snapshot_ids": [
+      "snap_75b215ecd0",
+      "snap_3406d3b588",
+      "snap_24420e2554",
+      "snap_1f725314c8",
+      "snap_a799a5754e",
+      "snap_13c4c9482a"
+    ],
+    "total_snapshots": 6,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "a215e8ac": {
+    "session_id": "a215e8ac",
+    "name": "Testing Manage Project",
+    "created_at": "2026-05-18T09:07:16.841089",
+    "updated_at": "2026-05-18T09:08:55.171534",
+    "snapshot_ids": [
+      "snap_6b581599d9",
+      "snap_47fa6efe2c",
+      "snap_595cb97482",
+      "snap_bfdc01e423",
+      "snap_8043e2e6c2"
+    ],
+    "total_snapshots": 5,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "e32a8f8b": {
+    "session_id": "e32a8f8b",
+    "name": "Testing Manage Project",
+    "created_at": "2026-05-18T09:13:06.795040",
+    "updated_at": "2026-05-18T09:15:01.389470",
+    "snapshot_ids": [
+      "snap_bfce2f78f1",
+      "snap_6a6ce8184d",
+      "snap_519a8b8eeb",
+      "snap_af2f8f327d",
+      "snap_6d08adc75f",
+      "snap_0ad8459ed9"
+    ],
+    "total_snapshots": 6,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "180a1882": {
+    "session_id": "180a1882",
+    "name": "Manage Project",
+    "created_at": "2026-05-18T10:16:19.807254",
+    "updated_at": "2026-05-18T10:16:19.807254",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "bb500aa1": {
+    "session_id": "bb500aa1",
+    "name": "Manage Project",
+    "created_at": "2026-05-18T10:17:44.573154",
+    "updated_at": "2026-05-18T10:17:44.573154",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "dfefe590": {
+    "session_id": "dfefe590",
+    "name": "Manage Project",
+    "created_at": "2026-05-18T10:28:02.275604",
+    "updated_at": "2026-05-18T10:32:20.562284",
+    "snapshot_ids": [
+      "snap_252f6d50b6",
+      "snap_9bcf96eac8",
+      "snap_08d127fcb1",
+      "snap_85cb205bea",
+      "snap_22d322a2c2",
+      "snap_1fa328502d",
+      "snap_370556d60e",
+      "snap_7702a40abc"
+    ],
+    "total_snapshots": 8,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "ceb8f068": {
+    "session_id": "ceb8f068",
+    "name": "Manage Project",
+    "created_at": "2026-05-18T11:17:19.413342",
+    "updated_at": "2026-05-18T11:19:49.473660",
+    "snapshot_ids": [
+      "snap_c705db7fbf",
+      "snap_7534b7e856",
+      "snap_83383735ba",
+      "snap_26adba04cb",
+      "snap_185d9e6ebf",
+      "snap_3c77180887",
+      "snap_95556041bc"
+    ],
+    "total_snapshots": 7,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "0934eac1": {
+    "session_id": "0934eac1",
+    "name": "Manage Project",
+    "created_at": "2026-05-18T11:45:04.453416",
+    "updated_at": "2026-05-18T11:46:37.977504",
+    "snapshot_ids": [
+      "snap_0ef97ac19d",
+      "snap_8d11e5eb2e"
+    ],
+    "total_snapshots": 2,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  }
+}

@@ -1,0 +1,1038 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_724f8aaa69",
+    "url": "https://stagging.convue.com/manage_project",
+    "timestamp": "2026-05-18T08:30:49.418921",
+    "page_number": 7,
+    "element_count": 61,
+    "page_hash": "c98345a4918f5e76",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "6cf41e58",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:49.817938"
+      },
+      {
+        "path": "/api/plot/generate_report_data_v5",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:53.654266"
+      },
+      {
+        "path": "/api/project/fetch_list_available",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:30:23.477088"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:35.634956"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:35.635096"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:47.933107"
+      },
+      {
+        "path": "/api/group/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:49.817286"
+      },
+      {
+        "path": "/api/plot/fetch_list_enabled_result_dashboard",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:49.818298"
+      },
+      {
+        "path": "/api/company/fetch_list_my_company",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:49.818867"
+      },
+      {
+        "path": "/api/project/fetch_list_my_project",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T08:29:49.819119"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/manage_project",
+    "title": "Convue",
+    "timestamp": "2026-05-18T08:30:49.418921",
+    "element_count": 61,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "+ Create",
+        "role": "button",
+        "accessible_name": "+ Create",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: '+ Create' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "chat",
+        "role": "button",
+        "accessible_name": "chat",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chat' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-align-left)",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-align-left)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('3.03 GB')",
+        "text_content": "3.03 GB",
+        "role": "link",
+        "accessible_name": "3.03 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '3.03 GB' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-envelope)",
+        "text_content": "envelope",
+        "role": "link",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-envelope)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-comments)",
+        "text_content": "comments",
+        "role": "link",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-comments)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-bell)",
+        "text_content": "bell",
+        "role": "link",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-bell)')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Active')",
+        "text_content": "Active",
+        "role": "tab",
+        "accessible_name": "Active",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Active' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Archived')",
+        "text_content": "Archived",
+        "role": "tab",
+        "accessible_name": "Archived",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Archived' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "first_page",
+        "role": "button",
+        "accessible_name": "first_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'first_page' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "chevron_left",
+        "role": "button",
+        "accessible_name": "chevron_left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chevron_left' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "chevron_right",
+        "role": "button",
+        "accessible_name": "chevron_right",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chevron_right' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "last_page",
+        "role": "button",
+        "accessible_name": "last_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'last_page' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "close",
+        "role": "button",
+        "accessible_name": "close",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'close' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Cancel",
+        "role": "button",
+        "accessible_name": "Cancel",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Cancel' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Confirm",
+        "role": "button",
+        "accessible_name": "Confirm",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Confirm' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Download",
+        "role": "button",
+        "accessible_name": "Download",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Download' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "first_page",
+        "role": "button",
+        "accessible_name": "first_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'first_page' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "chevron_left",
+        "role": "button",
+        "accessible_name": "chevron_left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chevron_left' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "chevron_right",
+        "role": "button",
+        "accessible_name": "chevron_right",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chevron_right' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "last_page",
+        "role": "button",
+        "accessible_name": "last_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'last_page' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Projects')",
+        "text_content": "Manage Projects",
+        "role": "link",
+        "accessible_name": "Manage Projects",
+        "attributes": {
+          "href": "/manage_project"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Projects' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Holidays')",
+        "text_content": "Manage Holidays",
+        "role": "link",
+        "accessible_name": "Manage Holidays",
+        "attributes": {
+          "href": "/manage_project_holiday"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Holidays' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Groups')",
+        "text_content": "Manage Groups",
+        "role": "link",
+        "accessible_name": "Manage Groups",
+        "attributes": {
+          "href": "/manage_group"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Groups' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Users')",
+        "text_content": "Manage Users",
+        "role": "link",
+        "accessible_name": "Manage Users",
+        "attributes": {
+          "href": "/manage_user"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Users' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Maintenance')",
+        "text_content": "Maintenance",
+        "role": "link",
+        "accessible_name": "Maintenance",
+        "attributes": {
+          "href": "/manage_maintenance"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Maintenance' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Support Tickets')",
+        "text_content": "Support Tickets",
+        "role": "link",
+        "accessible_name": "Support Tickets",
+        "attributes": {
+          "href": "/support_ticket"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Support Tickets' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-upload)",
+        "text_content": "upload",
+        "role": "button",
+        "accessible_name": "upload",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-upload)')"
+        },
+        "tooltip_text": "Upload Data File"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-copy)",
+        "text_content": "copy",
+        "role": "button",
+        "accessible_name": "copy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-copy)')"
+        },
+        "tooltip_text": "Copy Data"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-calendar)",
+        "text_content": "calendar",
+        "role": "button",
+        "accessible_name": "calendar",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-calendar)')"
+        },
+        "tooltip_text": "Set Workday"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-users)",
+        "text_content": "users",
+        "role": "button",
+        "accessible_name": "users",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-users)')"
+        },
+        "tooltip_text": "Set Member(s)"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-map-marker-alt)",
+        "text_content": "map marker alt",
+        "role": "button",
+        "accessible_name": "map marker alt",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-map-marker-alt)')"
+        },
+        "tooltip_text": "Set Location"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-server)",
+        "text_content": "server",
+        "role": "button",
+        "accessible_name": "server",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-server)')"
+        },
+        "tooltip_text": "View User FTP"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "edit",
+        "role": "button",
+        "accessible_name": "edit",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'edit' })"
+        },
+        "tooltip_text": "Change",
+        "row_context": [
+          "20622",
+          "Testing Project Auto Updated",
+          "1 member(s)",
+          "Australia/Melbourne",
+          "-"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-archive)",
+        "text_content": "archive",
+        "role": "button",
+        "accessible_name": "archive",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-archive)')"
+        },
+        "tooltip_text": "Archive"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "delete",
+        "role": "button",
+        "accessible_name": "delete",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'delete' })"
+        },
+        "tooltip_text": "Delete",
+        "row_context": [
+          "20622",
+          "Testing Project Auto Updated",
+          "1 member(s)",
+          "Australia/Melbourne",
+          "-"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-upload)",
+        "text_content": "upload",
+        "role": "button",
+        "accessible_name": "upload",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-upload)')"
+        },
+        "tooltip_text": "Upload Data File"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-copy)",
+        "text_content": "copy",
+        "role": "button",
+        "accessible_name": "copy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-copy)')"
+        },
+        "tooltip_text": "Copy Data"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-calendar)",
+        "text_content": "calendar",
+        "role": "button",
+        "accessible_name": "calendar",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-calendar)')"
+        },
+        "tooltip_text": "Set Workday"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-users)",
+        "text_content": "users",
+        "role": "button",
+        "accessible_name": "users",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-users)')"
+        },
+        "tooltip_text": "Set Member(s)"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-map-marker-alt)",
+        "text_content": "map marker alt",
+        "role": "button",
+        "accessible_name": "map marker alt",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-map-marker-alt)')"
+        },
+        "tooltip_text": "Set Location"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-server)",
+        "text_content": "server",
+        "role": "button",
+        "accessible_name": "server",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-server)')"
+        },
+        "tooltip_text": "View User FTP"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "edit",
+        "role": "button",
+        "accessible_name": "edit",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'edit' })"
+        },
+        "tooltip_text": "Change",
+        "row_context": [
+          "20582",
+          "Dika",
+          "0 member(s)",
+          "Australia/Melbourne",
+          "Project Besar Dika"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-archive)",
+        "text_content": "archive",
+        "role": "button",
+        "accessible_name": "archive",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-archive)')"
+        },
+        "tooltip_text": "Archive"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "delete",
+        "role": "button",
+        "accessible_name": "delete",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'delete' })"
+        },
+        "tooltip_text": "Delete",
+        "row_context": [
+          "20582",
+          "Dika",
+          "0 member(s)",
+          "Australia/Melbourne",
+          "Project Besar Dika"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-upload)",
+        "text_content": "upload",
+        "role": "button",
+        "accessible_name": "upload",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-upload)')"
+        },
+        "tooltip_text": "Upload Data File"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-copy)",
+        "text_content": "copy",
+        "role": "button",
+        "accessible_name": "copy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-copy)')"
+        },
+        "tooltip_text": "Copy Data"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-calendar)",
+        "text_content": "calendar",
+        "role": "button",
+        "accessible_name": "calendar",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-calendar)')"
+        },
+        "tooltip_text": "Set Workday"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-users)",
+        "text_content": "users",
+        "role": "button",
+        "accessible_name": "users",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-users)')"
+        },
+        "tooltip_text": "Set Member(s)"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-map-marker-alt)",
+        "text_content": "map marker alt",
+        "role": "button",
+        "accessible_name": "map marker alt",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-map-marker-alt)')"
+        },
+        "tooltip_text": "Set Location"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-server)",
+        "text_content": "server",
+        "role": "button",
+        "accessible_name": "server",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-server)')"
+        },
+        "tooltip_text": "View User FTP"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "edit",
+        "role": "button",
+        "accessible_name": "edit",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'edit' })"
+        },
+        "tooltip_text": "Change",
+        "row_context": [
+          "20577",
+          "Aldi",
+          "1 member(s)",
+          "Asia/Jakarta",
+          "Ini adalah deskripsi project Aldi."
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-archive)",
+        "text_content": "archive",
+        "role": "button",
+        "accessible_name": "archive",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-archive)')"
+        },
+        "tooltip_text": "Archive"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "delete",
+        "role": "button",
+        "accessible_name": "delete",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'delete' })"
+        },
+        "tooltip_text": "Delete",
+        "row_context": [
+          "20577",
+          "Aldi",
+          "1 member(s)",
+          "Asia/Jakarta",
+          "Ini adalah deskripsi project Aldi."
+        ]
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_c659dba9-9b9f-4e59-b096-7669343fe9b0:has-text('Search')",
+        "text_content": "Search",
+        "role": "textbox",
+        "accessible_name": "",
+        "attributes": {
+          "placeholder": "Search",
+          "id": "f_c659dba9-9b9f-4e59-b096-7669343fe9b0",
+          "type": "text"
+        },
+        "pw": {
+          "placeholder": "getByPlaceholder('Search')"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_abfd3aab-9952-40f5-b63a-068f7049fd97:has-text('Upload Data File Please Upload file with extension')",
+        "text_content": "Upload Data File Please Upload file with extension .csv or .dat or .txt",
+        "role": "button",
+        "accessible_name": "Upload Data File Please Upload file with extension .csv or .dat or .txt",
+        "attributes": {
+          "type": "file",
+          "id": "f_abfd3aab-9952-40f5-b63a-068f7049fd97"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Upload Data File Please Upload file with extension .csv or .dat or .txt' })"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(4) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(4) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(2) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(2) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-layout-tab"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 2,
+      "buttons": 42,
+      "links": 10
+    },
+    "capture_reason": "cdp",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:49.817938"
+        },
+        {
+          "path": "/api/plot/generate_report_data_v5",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:53.654266"
+        },
+        {
+          "path": "/api/project/fetch_list_available",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:30:23.477088"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:35.634956"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:35.635096"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:47.933107"
+        },
+        {
+          "path": "/api/group/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:49.817286"
+        },
+        {
+          "path": "/api/plot/fetch_list_enabled_result_dashboard",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:49.818298"
+        },
+        {
+          "path": "/api/company/fetch_list_my_company",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:49.818867"
+        },
+        {
+          "path": "/api/project/fetch_list_my_project",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T08:29:49.819119"
+        }
+      ]
+    }
+  }
+}

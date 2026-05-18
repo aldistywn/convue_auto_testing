@@ -1,0 +1,426 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_8043e2e6c2",
+    "url": "https://stagging.convue.com/manage_project_holiday",
+    "timestamp": "2026-05-18T09:08:28.218419",
+    "page_number": 7,
+    "element_count": 19,
+    "page_hash": "2a2174a131ee5c6c",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "a215e8ac",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:46.939053"
+      },
+      {
+        "path": "/api/plot/generate_report_data_v5",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:49.627110"
+      },
+      {
+        "path": "/api/project/fetch_list_available",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:08:08.405418"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:28.265424"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:28.268980"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:44.993183"
+      },
+      {
+        "path": "/api/group/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:46.939192"
+      },
+      {
+        "path": "/api/company/fetch_list_my_company",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:46.939517"
+      },
+      {
+        "path": "/api/project/fetch_list_my_project",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:46.939674"
+      },
+      {
+        "path": "/api/plot/fetch_list_enabled_result_dashboard",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T09:07:46.939888"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/manage_project_holiday",
+    "title": "Convue",
+    "timestamp": "2026-05-18T09:08:28.218419",
+    "element_count": 19,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "+ Create",
+        "role": "button",
+        "accessible_name": "+ Create",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: '+ Create' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "chat",
+        "role": "button",
+        "accessible_name": "chat",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chat' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-align-left)",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-align-left)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('2.58 GB')",
+        "text_content": "2.58 GB",
+        "role": "link",
+        "accessible_name": "2.58 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '2.58 GB' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-envelope)",
+        "text_content": "envelope",
+        "role": "link",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-envelope)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-comments)",
+        "text_content": "comments",
+        "role": "link",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-comments)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-bell)",
+        "text_content": "bell",
+        "role": "link",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-bell)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Projects')",
+        "text_content": "Manage Projects",
+        "role": "link",
+        "accessible_name": "Manage Projects",
+        "attributes": {
+          "href": "/manage_project"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Projects' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Holidays')",
+        "text_content": "Manage Holidays",
+        "role": "link",
+        "accessible_name": "Manage Holidays",
+        "attributes": {
+          "href": "/manage_project_holiday"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Holidays' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Groups')",
+        "text_content": "Manage Groups",
+        "role": "link",
+        "accessible_name": "Manage Groups",
+        "attributes": {
+          "href": "/manage_group"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Groups' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Users')",
+        "text_content": "Manage Users",
+        "role": "link",
+        "accessible_name": "Manage Users",
+        "attributes": {
+          "href": "/manage_user"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Users' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Maintenance')",
+        "text_content": "Maintenance",
+        "role": "link",
+        "accessible_name": "Maintenance",
+        "attributes": {
+          "href": "/manage_maintenance"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Maintenance' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Support Tickets')",
+        "text_content": "Support Tickets",
+        "role": "link",
+        "accessible_name": "Support Tickets",
+        "attributes": {
+          "href": "/support_ticket"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Support Tickets' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_7e0dd236-fd7a-4419-8834-634c4f2b404f:has-text('Search')",
+        "text_content": "Search",
+        "role": "textbox",
+        "accessible_name": "",
+        "attributes": {
+          "placeholder": "Search",
+          "id": "f_7e0dd236-fd7a-4419-8834-634c4f2b404f",
+          "type": "text"
+        },
+        "pw": {
+          "placeholder": "getByPlaceholder('Search')"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(4) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(4) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(3) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(3) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(3) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-layout-tab"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(3) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 0,
+      "inputs": 1,
+      "buttons": 3,
+      "links": 10
+    },
+    "capture_reason": "cdp",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:46.939053"
+        },
+        {
+          "path": "/api/plot/generate_report_data_v5",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:49.627110"
+        },
+        {
+          "path": "/api/project/fetch_list_available",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:08:08.405418"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:28.265424"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:28.268980"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:44.993183"
+        },
+        {
+          "path": "/api/group/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:46.939192"
+        },
+        {
+          "path": "/api/company/fetch_list_my_company",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:46.939517"
+        },
+        {
+          "path": "/api/project/fetch_list_my_project",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:46.939674"
+        },
+        {
+          "path": "/api/plot/fetch_list_enabled_result_dashboard",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T09:07:46.939888"
+        }
+      ]
+    }
+  }
+}

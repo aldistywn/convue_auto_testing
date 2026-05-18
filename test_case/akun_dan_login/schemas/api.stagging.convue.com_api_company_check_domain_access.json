@@ -1,0 +1,237 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "status_code": {
+            "type": "integer"
+        },
+        "message": {
+            "type": "string"
+        },
+        "data": {
+            "type": "object",
+            "properties": {
+                "domain": {
+                    "type": "null"
+                },
+                "company_data": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "parent_id": {
+                            "type": "integer"
+                        },
+                        "parent_name": {
+                            "type": "string"
+                        },
+                        "type": {
+                            "type": "integer"
+                        },
+                        "type_string": {
+                            "type": "string"
+                        },
+                        "document_storage_type": {
+                            "type": "integer"
+                        },
+                        "document_storage_type_string": {
+                            "type": "string"
+                        },
+                        "storage_entity_id": {
+                            "type": "integer"
+                        },
+                        "storage_folder_id": {
+                            "type": "null"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "logo_path": {
+                            "type": "null"
+                        },
+                        "logo_full_path": {
+                            "type": "string"
+                        },
+                        "domain": {
+                            "type": "null"
+                        },
+                        "domain_string": {
+                            "type": "null"
+                        },
+                        "owner_first_name": {
+                            "type": "string"
+                        },
+                        "owner_last_name": {
+                            "type": "string"
+                        },
+                        "owner_name": {
+                            "type": "string"
+                        },
+                        "phone_number": {
+                            "type": "string"
+                        },
+                        "sensor_limit": {
+                            "type": "integer"
+                        },
+                        "storage_limit": {
+                            "type": "integer"
+                        },
+                        "state": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "document_storage_type",
+                        "document_storage_type_string",
+                        "domain",
+                        "domain_string",
+                        "id",
+                        "logo_full_path",
+                        "logo_path",
+                        "name",
+                        "owner_first_name",
+                        "owner_last_name",
+                        "owner_name",
+                        "parent_id",
+                        "parent_name",
+                        "phone_number",
+                        "sensor_limit",
+                        "state",
+                        "storage_entity_id",
+                        "storage_folder_id",
+                        "storage_limit",
+                        "type",
+                        "type_string"
+                    ]
+                },
+                "company_list": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "required": [
+                "company_data",
+                "company_list",
+                "domain"
+            ]
+        },
+        "log": {
+            "type": "array",
+            "items": {
+                "type": "array",
+                "items": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": [
+                                    "number",
+                                    "string"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "emitter": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "file": {
+                                                "type": "string"
+                                            },
+                                            "line": {
+                                                "type": "integer"
+                                            },
+                                            "function": {
+                                                "type": "string"
+                                            },
+                                            "class": {
+                                                "type": "string"
+                                            },
+                                            "type": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "class",
+                                            "file",
+                                            "function",
+                                            "line",
+                                            "type"
+                                        ]
+                                    }
+                                },
+                                "data": {
+                                    "type": "string"
+                                },
+                                "sourceInfo": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "emitter",
+                                "sourceInfo"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "resultStack": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "eventName": {
+                        "type": "string"
+                    },
+                    "opStatus": {
+                        "type": "integer"
+                    },
+                    "userMessage": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "type": "string"
+                    },
+                    "sourceInfo": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "severity": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "data",
+                    "eventName",
+                    "opStatus",
+                    "severity",
+                    "sourceInfo",
+                    "userMessage"
+                ]
+            }
+        }
+    },
+    "required": [
+        "data",
+        "log",
+        "message",
+        "resultStack",
+        "status_code"
+    ]
+}

@@ -1,0 +1,78 @@
+{
+  "suite_id": "suite_a39d5611",
+  "name": "edit name",
+  "test_cases": [
+    {
+      "name": "edit name",
+      "description": "klik menu view profile, ganti first name menjadi Aldi, last name menjadi Mahendra lalu klik tombol Update dan verifikasi pesan berhasil muncul",
+      "steps": [
+        {
+          "action": "click",
+          "target": "div:nth-child(5) > .q-item__section",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to user via sidebar"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'View Profile' })",
+          "value": "",
+          "expected": "",
+          "description": "klik menu view profile"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'First Name' })",
+          "value": "Aldi",
+          "expected": "",
+          "description": "ganti first name menjadi Aldi"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Last Name' })",
+          "value": "Mahendra",
+          "expected": "",
+          "description": "ganti last name menjadi Mahendra"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Update' })",
+          "value": "",
+          "expected": "",
+          "description": "klik tombol Update"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=Successfully Updated')",
+          "value": "",
+          "expected": "visible",
+          "description": "verifikasi pesan berhasil muncul"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/account/change_profile",
+      "test_type": "functional",
+      "id": "suite_c2cff802_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# edit name \u2014 klik menu view profile, ganti first name menjadi Aldi, last name menjadi Mahendra lalu klik tombol Update dan verifikasi pesan berhasil muncul\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/account/change_profile\")\n    page.wait_for_load_state('networkidle')\n\n    # Navigate to user via sidebar\n    page.locator('div:nth-child(5) > .q-item__section').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # klik menu view profile\n    page.get_by_role('link', name='View Profile').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # ganti first name menjadi Aldi\n    page.get_by_role('textbox', name='First Name').fill('Aldi')\n\n    # ganti last name menjadi Mahendra\n    page.get_by_role('textbox', name='Last Name').fill('Mahendra')\n\n    # klik tombol Update\n    page.get_by_role('button', name='Update').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # verifikasi pesan berhasil muncul\n    expect(page.locator('text=Successfully Updated')).to_be_visible()\n"
+    }
+  ],
+  "created_at": "2026-05-14T22:35:31.909654",
+  "url": "https://stagging.convue.com/account/change_profile",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 25,
+  "total_test_cases": 1,
+  "session_id": "f6231004",
+  "snapshot_ids": [
+    "snap_c8972664c2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

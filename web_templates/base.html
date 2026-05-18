@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ConVue Test Engine{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Phase 4 CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/phase4.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/dashboard">
+                <i class="fas fa-microchip"></i>
+                ConVue Test Engine
+            </a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard" id="nav-dashboard">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/recorder" id="nav-recorder">
+                            <i class="fas fa-record-vinyl"></i> Recorder
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/snapshots" id="nav-snapshots">
+                            <i class="fas fa-images"></i> Snapshots
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/generator" id="nav-generator">
+                            <i class="fas fa-wand-sparkles"></i> Generator
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tests" id="nav-tests">
+                            <i class="fas fa-flask"></i> Tests
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/test-runner" id="nav-test-runner">
+                            <i class="fas fa-play"></i> Run Test
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="theme-toggle" role="button">
+                            <i class="fas fa-moon"></i> <span id="theme-label">Dark</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container-main">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 ConVue Test Engine. Phase 4 - Web UI & Orchestration.</p>
+    </footer>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Global Utilities -->
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/session.js"></script>
+    <script src="/static/js/recorder.js"></script>
+    <script src="/static/js/generator.js"></script>
+    <script src="/static/js/export.js"></script>
+    
+    <!-- Global Functions -->
+    <script>
+        // Theme Management
+        class ThemeManager {
+            constructor() {
+                this.THEME_KEY = 'convue-theme';
+                this.LIGHT = 'light';
+                this.DARK = 'dark';
+                this.init();
+            }
+            
+            init() {
+                this.loadTheme();
+                document.getElementById('theme-toggle').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.toggle();
+                });
+            }
+            
+            loadTheme() {
+                const saved = localStorage.getItem(this.THEME_KEY);
+                const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? this.DARK : this.LIGHT);
+                this.applyTheme(theme);
+            }
+            
+            getCurrentTheme() {
+                return document.documentElement.getAttribute('data-theme') || this.LIGHT;
+            }
+            
+            applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem(this.THEME_KEY, theme);
+                this.updateUI();
+            }
+            
+            toggle() {
+                const current = this.getCurrentTheme();
+                const next = current === this.LIGHT ? this.DARK : this.LIGHT;
+                this.applyTheme(next);
+                showToast(`Switched to ${next} mode`, 'info', 2000);
+            }
+            
+            updateUI() {
+                const toggle = document.getElementById('theme-toggle');
+                const label = document.getElementById('theme-label');
+                const current = this.getCurrentTheme();
+                
+                if (toggle && label) {
+                    if (current === this.DARK) {
+                        toggle.querySelector('i').className = 'fas fa-sun';
+                        label.textContent = 'Light';
+                    } else {
+                        toggle.querySelector('i').className = 'fas fa-moon';
+                        label.textContent = 'Dark';
+                    }
+                }
+            }
+        }
+        
+        // Initialize theme manager
+        const themeManager = new ThemeManager();
+        
+        function showToast(message, type = 'info', duration = 3000) {
+            NotificationManager[type](message, duration);
+        }
+        
+        // Set active nav link
+        function setActiveNavLink() {
+            const path = window.location.pathname;
+            const navLinks = {
+                '/': '#nav-dashboard',
+                '/recorder': '#nav-recorder',
+                '/snapshots': '#nav-snapshots',
+                '/generator': '#nav-generator',
+                '/tests': '#nav-tests',
+                '/test-runner': '#nav-test-runner'
+            };
+            
+            Object.keys(navLinks).forEach(route => {
+                const link = document.querySelector(navLinks[route]);
+                if (link) {
+                    if (path === route || (route !== '/' && path.startsWith(route))) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', setActiveNavLink);
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

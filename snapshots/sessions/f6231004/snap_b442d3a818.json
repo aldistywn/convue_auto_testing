@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_b442d3a818",
+    "url": "https://stagging.convue.com/",
+    "timestamp": "2026-05-13T15:05:30.726249",
+    "page_number": 1,
+    "element_count": 4,
+    "page_hash": "8d1fcbf84a6b56c7",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "f6231004",
+    "tags": [],
+    "notes": ""
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/",
+    "title": "Convue",
+    "timestamp": "2026-05-13T15:05:30.726249",
+    "element_count": 4,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]:has-text('Login')",
+        "text_content": "Login",
+        "role": "button",
+        "accessible_name": "Login",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Login' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Forgot Password?')",
+        "text_content": "Forgot Password?",
+        "role": "link",
+        "accessible_name": "Forgot Password?",
+        "attributes": {
+          "href": "forgot_password"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Forgot Password?' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_62525eea-104d-4245-b545-004e388fc66d:has-text('Email')",
+        "text_content": "Email",
+        "role": "textbox",
+        "accessible_name": "Email",
+        "attributes": {
+          "aria-label": "Email",
+          "placeholder": "Please input your Email",
+          "id": "f_62525eea-104d-4245-b545-004e388fc66d",
+          "type": "email"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Email' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_f3122c3e-ce5a-40aa-b0fd-ace0039c65d2:has-text('Password')",
+        "text_content": "Password",
+        "role": "textbox",
+        "accessible_name": "Password",
+        "attributes": {
+          "aria-label": "Password",
+          "placeholder": "Please input your Password",
+          "id": "f_f3122c3e-ce5a-40aa-b0fd-ace0039c65d2",
+          "type": "password"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Password' })"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 2,
+      "buttons": 1,
+      "links": 1
+    },
+    "capture_reason": "cdp"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "suite_id": "suite_232a8d3b",
+  "name": "edit phone number",
+  "test_cases": [
+    {
+      "name": "edit phone number",
+      "description": "klik menu view profile, ganti phone number menjadi 081234567890 lalu klik tombol Update dan verifikasi data tersimpan",
+      "steps": [
+        {
+          "action": "click",
+          "target": "div:nth-child(5) > .q-item__section",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to user via sidebar"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'View Profile' })",
+          "value": null,
+          "expected": null,
+          "description": "Click View Profile"
+        },
+        {
+          "action": "check",
+          "target": "getByRole('checkbox', { name: 'Apply this profile to all companies and projects I belong to' })",
+          "value": null,
+          "expected": null,
+          "description": "Check Apply this profile to all companies and projects I belong to"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: '\ue746 \u00a0 Update' })",
+          "value": null,
+          "expected": null,
+          "description": "Click \ue746 \u00a0 Update"
+        },
+        {
+          "action": "wait",
+          "target": "page",
+          "value": null,
+          "expected": null,
+          "description": "Wait for action to complete"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('alert')",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify &nbsp;Profile Successfully Updated is visible"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Testing Project Auto Updated' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Testing Project Auto Updated"
+        },
+        {
+          "action": "wait",
+          "target": "page",
+          "value": null,
+          "expected": null,
+          "description": "Wait for action to complete"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": "loaded",
+          "expected": null,
+          "description": "Verify expected result"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/account/change_profile",
+      "test_type": "functional",
+      "id": "suite_232a8d3b_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# edit phone number \u2014 klik menu view profile, ganti phone number menjadi 081234567890 lalu klik tombol Update dan verifikasi data tersimpan\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/account/change_profile\")\n    page.wait_for_load_state('networkidle')\n\n    # Navigate to user via sidebar\n    page.locator('div:nth-child(5) > .q-item__section').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Click View Profile\n    page.get_by_role('link', name='View Profile').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Check Apply this profile to all companies and projects I belong to\n    # Click \ue746 \u00a0 Update\n    page.get_by_role('button', name='\ue746 \u00a0 Update').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for action to complete\n    # Verify &nbsp;Profile Successfully Updated is visible\n    expect(page.get_by_role('alert')).to_be_visible()\n\n    # Click Testing Project Auto Updated\n    page.get_by_role('button', name='Testing Project Auto Updated').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for action to complete\n    # Verify expected result\n"
+    }
+  ],
+  "created_at": "2026-05-13T14:40:07.083462",
+  "url": "https://stagging.convue.com/account/change_profile",
+  "page_title": "",
+  "generation_model": "gemma4",
+  "total_elements": 26,
+  "total_test_cases": 1,
+  "session_id": "ced7e24b",
+  "snapshot_ids": [
+    "snap_d4779e5690"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

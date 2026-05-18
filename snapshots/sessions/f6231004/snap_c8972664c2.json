@@ -1,0 +1,379 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_c8972664c2",
+    "url": "https://stagging.convue.com/account/change_profile",
+    "timestamp": "2026-05-13T15:05:55.460183",
+    "page_number": 4,
+    "element_count": 25,
+    "page_hash": "d80a7ee3a7bb5a20",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "f6231004",
+    "tags": [],
+    "notes": ""
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/account/change_profile",
+    "title": "Convue",
+    "timestamp": "2026-05-13T15:05:55.460183",
+    "element_count": 25,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button[type=\"button\"]')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('10.51 GB')",
+        "text_content": "10.51 GB",
+        "role": "link",
+        "accessible_name": "10.51 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '10.51 GB' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item",
+        "text_content": "",
+        "role": "link",
+        "accessible_name": "",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('a.q-item')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-checkbox:has-text('Apply this profile to all companies and projects I')",
+        "text_content": "Apply this profile to all companies and projects I belong to",
+        "role": "checkbox",
+        "accessible_name": "Apply this profile to all companies and projects I belong to",
+        "attributes": {
+          "aria-label": "Apply this profile to all companies and projects I belong to"
+        },
+        "pw": {
+          "role": "getByRole('checkbox', { name: 'Apply this profile to all companies and projects I belong to' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]:has-text('Update')",
+        "text_content": "Update",
+        "role": "button",
+        "accessible_name": "Update",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Update' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]:has-text('Change')",
+        "text_content": "Change",
+        "role": "button",
+        "accessible_name": "Change",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Change' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]:has-text('Delete My Account')",
+        "text_content": "Delete My Account",
+        "role": "button",
+        "accessible_name": "Delete My Account",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Delete My Account' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-checkbox:has-text('Delete my account from all companies and projects ')",
+        "text_content": "Delete my account from all companies and projects (I will no longer be able to log in anywhere)",
+        "role": "checkbox",
+        "accessible_name": "Delete my account from all companies and projects (I will no longer be able to log in anywhere)",
+        "attributes": {
+          "aria-label": "Delete my account from all companies and projects (I will no longer be able to log in anywhere)"
+        },
+        "pw": {
+          "role": "getByRole('checkbox', { name: 'Delete my account from all companies and projects (I will no longer be able to log in anywhere)' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a[type=\"button\"]:has-text('View Profile')",
+        "text_content": "View Profile",
+        "role": "link",
+        "accessible_name": "View Profile",
+        "attributes": {
+          "type": "button",
+          "href": "/account/change_profile"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'View Profile' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a[type=\"button\"]:has-text('Enable 2FA')",
+        "text_content": "Enable 2FA",
+        "role": "link",
+        "accessible_name": "Enable 2FA",
+        "attributes": {
+          "type": "button",
+          "href": "/mfa/setup"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Enable 2FA' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Log Out')",
+        "text_content": "Log Out",
+        "role": "button",
+        "accessible_name": "Log Out",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Log Out' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Aldi')",
+        "text_content": "Aldi",
+        "role": "button",
+        "accessible_name": "Aldi",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Aldi' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Dika')",
+        "text_content": "Dika",
+        "role": "button",
+        "accessible_name": "Dika",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Dika' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Testing Project Auto Updated')",
+        "text_content": "Testing Project Auto Updated",
+        "role": "button",
+        "accessible_name": "Testing Project Auto Updated",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Testing Project Auto Updated' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Company Aldy')",
+        "text_content": "Company Aldy",
+        "role": "button",
+        "accessible_name": "Company Aldy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Company Aldy' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_3b80dc42-b30a-41ce-b989-6d7dc7c951af:has-text('First Name')",
+        "text_content": "First Name",
+        "role": "textbox",
+        "accessible_name": "First Name",
+        "attributes": {
+          "aria-label": "First Name",
+          "placeholder": "Please input your First Name",
+          "id": "f_3b80dc42-b30a-41ce-b989-6d7dc7c951af",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'First Name' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_df9b2fd0-04a9-4371-9ffd-f2e2b0da6da1:has-text('Last Name')",
+        "text_content": "Last Name",
+        "role": "textbox",
+        "accessible_name": "Last Name",
+        "attributes": {
+          "aria-label": "Last Name",
+          "placeholder": "Please input your Last Name",
+          "id": "f_df9b2fd0-04a9-4371-9ffd-f2e2b0da6da1",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Last Name' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_a53dc590-b918-45be-891c-4de0d0f8c91c:has-text('Email')",
+        "text_content": "Email",
+        "role": "textbox",
+        "accessible_name": "Email",
+        "attributes": {
+          "aria-label": "Email",
+          "placeholder": "Please input your Email",
+          "id": "f_a53dc590-b918-45be-891c-4de0d0f8c91c",
+          "type": "email"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Email' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_573f0e62-bd9e-4e4f-af06-a400666e1e9e:has-text('Phone Number')",
+        "text_content": "Phone Number",
+        "role": "textbox",
+        "accessible_name": "Phone Number",
+        "attributes": {
+          "aria-label": "Phone Number",
+          "placeholder": "Please input your Phone Number",
+          "id": "f_573f0e62-bd9e-4e4f-af06-a400666e1e9e",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Phone Number' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_99a7fafe-6593-4958-8039-3442a8b09d09:has-text('Current Password')",
+        "text_content": "Current Password",
+        "role": "textbox",
+        "accessible_name": "Current Password",
+        "attributes": {
+          "aria-label": "Current Password",
+          "placeholder": "Please input your Current Password",
+          "id": "f_99a7fafe-6593-4958-8039-3442a8b09d09",
+          "type": "password"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Current Password' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_c74529be-16b8-4b8e-bd79-c76317ea1d37:has-text('New Password')",
+        "text_content": "New Password",
+        "role": "textbox",
+        "accessible_name": "New Password",
+        "attributes": {
+          "aria-label": "New Password",
+          "placeholder": "Please input your New Password",
+          "id": "f_c74529be-16b8-4b8e-bd79-c76317ea1d37",
+          "type": "password"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'New Password' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_75665a63-d2f6-43e9-ba8a-8be6319d849b:has-text('Enter your password to confirm')",
+        "text_content": "Enter your password to confirm",
+        "role": "textbox",
+        "accessible_name": "Enter your password to confirm",
+        "attributes": {
+          "aria-label": "Enter your password to confirm",
+          "placeholder": "Please input your Enter your password to confirm",
+          "id": "f_75665a63-d2f6-43e9-ba8a-8be6319d849b",
+          "type": "password"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Enter your password to confirm' })"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-user text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(5) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(5) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(5) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-user text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(5) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 3,
+      "inputs": 10,
+      "buttons": 10,
+      "links": 6
+    },
+    "capture_reason": "cdp"
+  }
+}

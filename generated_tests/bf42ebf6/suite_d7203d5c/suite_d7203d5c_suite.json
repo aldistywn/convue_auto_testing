@@ -1,0 +1,92 @@
+{
+  "suite_id": "suite_d7203d5c",
+  "name": "edit name",
+  "test_cases": [
+    {
+      "name": "edit name",
+      "description": "klik menu view profile, ganti first name menjadi Aldi, last name menjadi Mahendra, lalu klik tombol Update dan verifikasi data tersimpan",
+      "steps": [
+        {
+          "action": "click",
+          "target": "div:nth-child(5) > .q-item__section",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to user via sidebar"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'View Profile' })",
+          "value": null,
+          "expected": null,
+          "description": "Click View Profile"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'First Name' })",
+          "value": "aldi",
+          "expected": null,
+          "description": "Fill First Name"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Last Name' })",
+          "value": "mahendra",
+          "expected": null,
+          "description": "Fill Last Name"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: '\ue746 \u00a0 Update' })",
+          "value": null,
+          "expected": null,
+          "description": "Click \ue746 \u00a0 Update"
+        },
+        {
+          "action": "wait",
+          "target": "page",
+          "value": null,
+          "expected": null,
+          "description": "Wait for action to complete"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('alert')",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify &nbsp;Profile Successfully Updated is visible"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": "loaded",
+          "expected": null,
+          "description": "Verify expected result"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/account/change_profile",
+      "test_type": "functional",
+      "id": "suite_d7203d5c_test_1",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport json\nimport sys\nimport re\nimport pyotp\nfrom urllib.parse import parse_qs\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom api_client import APIClient\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"edit_name\"\nEND_POINT1 = \"/api/\"\nEND_POINT2 = \"\"\nif END_POINT2:\n    END_POINT2 = END_POINT2 if END_POINT2.startswith(\"/api/\") else f\"/api/{END_POINT2.lstrip('/')}\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# FIXTURES\n# ============================================================\n\n@pytest.fixture\ndef api_client():\n    return APIClient()\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        status = response_json.get(\"status_code\", 0)\n        \n        if status == 200:\n            assert \"data\" in response_json\n            print(\"\u2705 Validation Passed\")\n            return True\n        print(f\"\u26a0\ufe0f Unexpected status: {status}\")\n        return False\n\n    return False\n\n\ndef _is_target_endpoint(url):\n    return (END_POINT1 in url) or (END_POINT2 and END_POINT2 in url)\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    # Wait until dashboard loads\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    # Navigate to user via sidebar\n\n    page.locator('div:nth-child(5) > .q-item__section').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Click View Profile\n\n    page.get_by_role('link', name='View Profile').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Fill First Name\n\n    page.get_by_role('textbox', name='First Name').fill('aldi')\n\n\n    # Fill Last Name\n\n    page.get_by_role('textbox', name='Last Name').fill('mahendra')\n\n\n    # Click \ue746 \u00a0 Update\n\n    page.get_by_role('button', name='\ue746 \u00a0 Update').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Wait for action to complete\n\n    # Verify &nbsp;Profile Successfully Updated is visible\n\n    expect(page.get_by_role('alert')).to_be_visible()\n\n\n    # Verify expected result\n\n# ============================================================\n# TOKEN EXTRACTION\n# ============================================================\n\ndef extract_token_and_cookies(page, client):\n\n    # ===============================\n    # 1\ufe0f\u20e3 Get token from localStorage\n    # ===============================\n    token = page.evaluate(\"\"\"\n        () => {\n            return window.localStorage.getItem('access_token') ||\n                   window.localStorage.getItem('token');\n        }\n    \"\"\")\n\n    # ===============================\n    # 2\ufe0f\u20e3 Get cookies from context\n    # ===============================\n    cookies = page.context.cookies()\n\n    mfa_token = None\n\n    for cookie in cookies:\n        client.session.cookies.set(cookie[\"name\"], cookie[\"value\"])\n\n        # If token not found in localStorage, try cookie\n        if \"token\" in cookie[\"name\"].lower() and not token:\n            token = cookie[\"value\"]\n        if \"mfa_trusted_token\" in cookie[\"name\"]:\n            mfa_token = cookie[\"value\"]\n\n    # ===============================\n    # 3\ufe0f\u20e3 Logging\n    # ===============================\n    if token:\n        print(f\"\u2705 Token captured: {token[:10]}...\")\n    else:\n        print(\"\u26a0\ufe0f No explicit token found. Using cookies only.\")\n\n    return token, mfa_token\n\n# ============================================================\n# REPLAY ENGINE\n# ============================================================\n\ndef replay_and_validate(requests, token, mfa_token, client, test_run_id, page):\n\n    total_api = len(requests)\n    validated_api = 0\n    last_message = None\n    target_api_detected = False\n    last_target_error = None\n\n    print(f\"\\n\ud83d\udd25 Captured {total_api} API calls\")\n    print(\"\\n\ud83d\udd01 Replaying Captured APIs...\\n\")\n\n    def _extract_form_value(body_text, key):\n        if not body_text:\n            return \"\"\n\n        # application/x-www-form-urlencoded\n        if \"=\" in body_text and \"&\" in body_text and \"name=\\\"\" not in body_text:\n            parsed = parse_qs(body_text, keep_blank_values=True)\n            values = parsed.get(key)\n            return values[0] if values else \"\"\n\n        # multipart/form-data\n        pattern = rf'name=\"{re.escape(key)}\"\\s*\\r?\\n\\r?\\n([\\s\\S]*?)\\r?\\n--'\n        match = re.search(pattern, body_text, re.MULTILINE)\n        return match.group(1).strip() if match else \"\"\n\n    for req in requests:\n\n        api_start = time.perf_counter()\n\n        clean_token = token.replace(\"Bearer \", \"\") if token else \"\"\n        clean_headers = {\n            \"Authorization\": f\"Bearer {clean_token}\",\n            \"Accept\": \"application/json\",\n            \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36\"\n        }\n\n        raw_body = req.get(\"body\", \"\")\n        final_payload = {}\n\n        if _is_target_endpoint(req[\"url\"]) and raw_body:\n            try:\n                body_text = raw_body if isinstance(raw_body, str) else str(raw_body)\n                user_json_str = _extract_form_value(body_text, \"data\")\n                captured_platform = _extract_form_value(body_text, \"platform\")\n                captured_version = _extract_form_value(body_text, \"version\")\n\n                if user_json_str:\n                    final_payload = {\n                        \"platform\": captured_platform or \"WEB\",\n                        \"token\": clean_token,\n                        \"data\": user_json_str\n                    }\n                    if captured_version:\n                        final_payload[\"version\"] = captured_version\n                    if mfa_token:\n                        final_payload[\"mfa_trusted_token\"] = mfa_token\n                    print(\"\u2705 Payload reconstructed from captured request values\")\n                else:\n                    try:\n                        final_payload = json.loads(body_text) if body_text.strip().startswith(\"{\") else body_text\n                    except Exception:\n                        final_payload = body_text\n            except Exception as e:\n                print(f\"\u26a0\ufe0f Payload extraction error: {e}\")\n                final_payload = raw_body\n        else:\n            final_payload = raw_body\n\n        # Replay using the reconstructed dictionary\n        response = client.replay_request(\n            method=req[\"method\"],\n            url=req[\"url\"],\n            headers=clean_headers,\n            body=final_payload\n        )\n    \n        if \"application/json\" not in response.headers.get(\"Content-Type\", \"\"):\n            continue\n\n        response_json = response.json()\n        duration = round(time.perf_counter() - api_start, 2)\n        print(f\"\u23f1 {req['url']} -> {duration}s\")\n        api_name = req[\"url\"].replace(API_BASE, \"\")\n        if _is_target_endpoint(req[\"url\"]):\n            target_api_detected = True\n\n        try:\n            result = validate_rules(req[\"url\"], response_json)\n\n            if result:\n                cv_results = []\n                cv_failed = False\n                # __CROSS_VALIDATION__\n\n                cv_summary = \"\\n\".join(cv_results).strip()\n                message = response_json.get(\"message\", \"\") or \"\"\n                if cv_summary:\n                    message = f\"{message}\\n{cv_summary}\".strip()\n\n                status = \"FAIL\" if cv_failed else \"PASS\"\n                if status == \"PASS\":\n                    validated_api += 1\n                    last_message = response_json.get(\"message\", None)\n                else:\n                    last_target_error = message or f\"Cross validation failed for {api_name}\"\n\n                insert_api_validation(\n                    test_run_id,\n                    api_name,\n                    status,\n                    message,\n                    response_json if status == \"PASS\" else None,\n                    duration\n                )\n            else:\n                insert_api_validation(\n                    test_run_id,\n                    api_name,\n                    \"SKIPPED\",\n                    None,\n                    None,\n                    duration\n                )\n\n        except Exception as e:\n            last_target_error = str(e)\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                \"FAIL\",\n                str(e),\n                None,\n                duration\n            )\n            raise\n\n\n    if not target_api_detected:\n        raise Exception(\"API WAS NOT DETECTED OR VALIDATED!\")\n    if validated_api == 0:\n        raise Exception(last_target_error or \"All target API validations failed.\")\n\n    return total_api, validated_api, last_message\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_auto_api_replay(page: Page, api_client, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def handle_request(request):\n\n        if request.url.startswith(API_BASE) and \"/api/\" in request.url:\n\n            captured_requests.append({\n                \"method\": request.method,\n                \"url\": request.url,\n                \"headers\": dict(request.headers),\n                \"body\": request.post_data\n            })\n\n    page.on(\"request\", handle_request)\n\n    try:\n\n        perform_ui(page)\n\n        page.wait_for_timeout(2000)\n\n        token, mfa_token = extract_token_and_cookies(page, api_client)\n\n        total_api, validated_api, pesan_server = replay_and_validate(\n            captured_requests,\n            token,\n            mfa_token,\n            api_client,\n            test_run_id,\n            page\n        )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    }
+  ],
+  "created_at": "2026-05-13T14:01:29.921265",
+  "url": "https://stagging.convue.com/account/change_profile",
+  "page_title": "",
+  "generation_model": "gemma4",
+  "total_elements": 14,
+  "total_test_cases": 1,
+  "session_id": "bf42ebf6",
+  "snapshot_ids": [
+    "snap_53404b1929"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_standard",
+  "template_name": "Playwright Standard"
+}

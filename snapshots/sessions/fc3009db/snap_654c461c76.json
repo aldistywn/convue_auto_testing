@@ -1,0 +1,790 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_654c461c76",
+    "url": "https://stagging.convue.com/dashboard/0/1/standard",
+    "timestamp": "2026-05-15T10:03:16.528928",
+    "page_number": 3,
+    "element_count": 60,
+    "page_hash": "e5127539685a5546",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "fc3009db",
+    "tags": [],
+    "notes": ""
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/dashboard/0/1/standard",
+    "title": "Convue",
+    "timestamp": "2026-05-15T10:03:16.528928",
+    "element_count": 60,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Standard Layout')",
+        "text_content": "Standard Layout",
+        "role": "button",
+        "accessible_name": "Standard Layout",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Standard Layout' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('chat')",
+        "text_content": "chat",
+        "role": "button",
+        "accessible_name": "chat",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chat' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('align left')",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'align left' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('7.81 GB')",
+        "text_content": "7.81 GB",
+        "role": "link",
+        "accessible_name": "7.81 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '7.81 GB' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('envelope')",
+        "text_content": "envelope",
+        "role": "link",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'envelope' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('comments')",
+        "text_content": "comments",
+        "role": "link",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'comments' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('bell')",
+        "text_content": "bell",
+        "role": "link",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'bell' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('fullscreen')",
+        "text_content": "fullscreen",
+        "role": "button",
+        "accessible_name": "fullscreen",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'fullscreen' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button[type=\"button\"]')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button[type=\"button\"]')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Plot')",
+        "text_content": "Plot",
+        "role": "tab",
+        "accessible_name": "Plot",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Plot' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('View')",
+        "text_content": "View",
+        "role": "tab",
+        "accessible_name": "View",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'View' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Group')",
+        "text_content": "Group",
+        "role": "tab",
+        "accessible_name": "Group",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Group' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Setting')",
+        "text_content": "Setting",
+        "role": "tab",
+        "accessible_name": "Setting",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Setting' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('visibility')",
+        "text_content": "visibility",
+        "role": "button",
+        "accessible_name": "visibility",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'visibility' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Save Layout')",
+        "text_content": "Save Layout",
+        "role": "button",
+        "accessible_name": "Save Layout",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Save Layout' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Dashboard')",
+        "text_content": "Dashboard",
+        "role": "link",
+        "accessible_name": "Dashboard",
+        "attributes": {
+          "href": "/dashboard/0/1/standard"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Dashboard' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Plots')",
+        "text_content": "Plots",
+        "role": "link",
+        "accessible_name": "Plots",
+        "attributes": {
+          "href": "/manage_plot"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Plots' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Views')",
+        "text_content": "Views",
+        "role": "link",
+        "accessible_name": "Views",
+        "attributes": {
+          "href": "/manage_view"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Views' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('add')",
+        "text_content": "add",
+        "role": "button",
+        "accessible_name": "add",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'add' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Personal')",
+        "text_content": "Personal",
+        "role": "button",
+        "accessible_name": "Personal",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Personal' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Dashboard Group Auto')",
+        "text_content": "Dashboard Group Auto",
+        "role": "button",
+        "accessible_name": "Dashboard Group Auto",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Dashboard Group Auto' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Enginer')",
+        "text_content": "Enginer",
+        "role": "button",
+        "accessible_name": "Enginer",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Enginer' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Group Testing Auto Updated')",
+        "text_content": "Group Testing Auto Updated",
+        "role": "button",
+        "accessible_name": "Group Testing Auto Updated",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Group Testing Auto Updated' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Tester')",
+        "text_content": "Tester",
+        "role": "button",
+        "accessible_name": "Tester",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Tester' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Keyboard shortcuts')",
+        "text_content": "Keyboard shortcuts",
+        "role": "button",
+        "accessible_name": "Keyboard shortcuts",
+        "attributes": {
+          "aria-label": "Keyboard shortcuts",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Keyboard shortcuts' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.text-subtitle2:has-text('Average: 1 Minute')",
+        "text_content": "Average: 1 Minute",
+        "role": "alert",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('alert')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Toggle fullscreen view')",
+        "text_content": "Toggle fullscreen view",
+        "role": "button",
+        "accessible_name": "Toggle fullscreen view",
+        "attributes": {
+          "aria-label": "Toggle fullscreen view",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Toggle fullscreen view' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Drag Pegman onto the map to open Street View')",
+        "text_content": "Drag Pegman onto the map to open Street View",
+        "role": "button",
+        "accessible_name": "Drag Pegman onto the map to open Street View",
+        "attributes": {
+          "aria-label": "Drag Pegman onto the map to open Street View",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Drag Pegman onto the map to open Street View' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Open this area in Google Maps (opens a new window)')",
+        "text_content": "Open this area in Google Maps (opens a new window)",
+        "role": "link",
+        "accessible_name": "Open this area in Google Maps (opens a new window)",
+        "attributes": {
+          "aria-label": "Open this area in Google Maps (opens a new window)",
+          "href": "https://maps.google.com/maps?ll=-24.808576,134.199158&z=6&t=h&hl=en-US&gl=US&mapclient=apiv3"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Open this area in Google Maps (opens a new window)' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Map camera controls')",
+        "text_content": "Map camera controls",
+        "role": "button",
+        "accessible_name": "Map camera controls",
+        "attributes": {
+          "aria-label": "Map camera controls",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Map camera controls' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Keyboard shortcuts')",
+        "text_content": "Keyboard shortcuts",
+        "role": "button",
+        "accessible_name": "Keyboard shortcuts",
+        "attributes": {
+          "aria-label": "Keyboard shortcuts",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Keyboard shortcuts' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Terms (opens in new tab)')",
+        "text_content": "Terms (opens in new tab)",
+        "role": "link",
+        "accessible_name": "Terms (opens in new tab)",
+        "attributes": {
+          "aria-label": "Terms (opens in new tab)",
+          "href": "https://www.google.com/intl/en-US_US/help/terms_maps.html"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Terms (opens in new tab)' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "#picker:has-text('Show date picker')",
+        "text_content": "Show date picker",
+        "role": "button",
+        "accessible_name": "Show date picker",
+        "attributes": {
+          "id": "picker"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Show date picker' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "#picker:has-text('Show date picker')",
+        "text_content": "Show date picker",
+        "role": "button",
+        "accessible_name": "Show date picker",
+        "attributes": {
+          "id": "picker"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Show date picker' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "#hc-linkto-highcharts-data-table-0:has-text('View as data table, testing trend 2')",
+        "text_content": "View as data table, testing trend 2",
+        "role": "button",
+        "accessible_name": "View as data table, testing trend 2",
+        "attributes": {
+          "id": "hc-linkto-highcharts-data-table-0"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'View as data table, testing trend 2' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "input[type=\"range\"]:has-text('Start, percent')",
+        "text_content": "Start, percent",
+        "role": "slider",
+        "accessible_name": "Start, percent",
+        "attributes": {
+          "type": "range",
+          "aria-label": "Start, percent"
+        },
+        "pw": {
+          "role": "getByRole('slider', { name: 'Start, percent' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "input[type=\"range\"]:has-text('End, percent')",
+        "text_content": "End, percent",
+        "role": "slider",
+        "accessible_name": "End, percent",
+        "attributes": {
+          "type": "range",
+          "aria-label": "End, percent"
+        },
+        "pw": {
+          "role": "getByRole('slider', { name: 'End, percent' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.highcharts-a11y-proxy-element:has-text('View chart menu, testing trend 2')",
+        "text_content": "View chart menu, testing trend 2",
+        "role": "button",
+        "accessible_name": "View chart menu, testing trend 2",
+        "attributes": {
+          "aria-label": "View chart menu, testing trend 2"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'View chart menu, testing trend 2' })"
+        }
+      },
+      {
+        "tag_name": "SPAN",
+        "selector": "span:has-text('Day Day')",
+        "text_content": "Day Day",
+        "role": "spinbutton",
+        "accessible_name": "Day Day",
+        "attributes": {
+          "aria-label": "Day"
+        },
+        "pw": {
+          "role": "getByRole('spinbutton', { name: 'Day Day' })"
+        }
+      },
+      {
+        "tag_name": "SPAN",
+        "selector": "span:has-text('Month Month')",
+        "text_content": "Month Month",
+        "role": "spinbutton",
+        "accessible_name": "Month Month",
+        "attributes": {
+          "aria-label": "Month"
+        },
+        "pw": {
+          "role": "getByRole('spinbutton', { name: 'Month Month' })"
+        }
+      },
+      {
+        "tag_name": "SPAN",
+        "selector": "span:has-text('Year Year')",
+        "text_content": "Year Year",
+        "role": "spinbutton",
+        "accessible_name": "Year Year",
+        "attributes": {
+          "aria-label": "Year"
+        },
+        "pw": {
+          "role": "getByRole('spinbutton', { name: 'Year Year' })"
+        }
+      },
+      {
+        "tag_name": "SPAN",
+        "selector": "span:has-text('Day Day')",
+        "text_content": "Day Day",
+        "role": "spinbutton",
+        "accessible_name": "Day Day",
+        "attributes": {
+          "aria-label": "Day"
+        },
+        "pw": {
+          "role": "getByRole('spinbutton', { name: 'Day Day' })"
+        }
+      },
+      {
+        "tag_name": "SPAN",
+        "selector": "span:has-text('Month Month')",
+        "text_content": "Month Month",
+        "role": "spinbutton",
+        "accessible_name": "Month Month",
+        "attributes": {
+          "aria-label": "Month"
+        },
+        "pw": {
+          "role": "getByRole('spinbutton', { name: 'Month Month' })"
+        }
+      },
+      {
+        "tag_name": "SPAN",
+        "selector": "span:has-text('Year Year')",
+        "text_content": "Year Year",
+        "role": "spinbutton",
+        "accessible_name": "Year Year",
+        "attributes": {
+          "aria-label": "Year"
+        },
+        "pw": {
+          "role": "getByRole('spinbutton', { name: 'Year Year' })"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g.highcharts-no-tooltip",
+        "text_content": "View 1 month",
+        "role": "button",
+        "accessible_name": "View 1 month",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View 1 month' })"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g.highcharts-no-tooltip",
+        "text_content": "View 3 months",
+        "role": "button",
+        "accessible_name": "View 3 months",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View 3 months' })"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g.highcharts-no-tooltip",
+        "text_content": "View 6 months",
+        "role": "button",
+        "accessible_name": "View 6 months",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View 6 months' })"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g.highcharts-no-tooltip",
+        "text_content": "View year to date",
+        "role": "button",
+        "accessible_name": "View year to date",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View year to date' })"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g.highcharts-no-tooltip",
+        "text_content": "View 1 year",
+        "role": "button",
+        "accessible_name": "View 1 year",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View 1 year' })"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g.highcharts-no-tooltip",
+        "text_content": "View all",
+        "role": "button",
+        "accessible_name": "View all",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View all' })"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gauge text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(1) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(1) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(1) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gauge text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(1) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(1) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(1) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(1) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-dashboard"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(1) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 0,
+      "inputs": 6,
+      "buttons": 36,
+      "links": 10
+    },
+    "capture_reason": "cdp"
+  }
+}

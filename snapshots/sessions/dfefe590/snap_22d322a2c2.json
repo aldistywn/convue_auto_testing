@@ -1,0 +1,510 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_22d322a2c2",
+    "url": "https://stagging.convue.com/manage_project/20622",
+    "timestamp": "2026-05-18T10:29:44.256515",
+    "page_number": 9,
+    "element_count": 30,
+    "page_hash": "d43e3ef231125ac2",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "dfefe590",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/project/fetch_by_id",
+        "method": "POST",
+        "count": 7,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:29:42.883323"
+      },
+      {
+        "path": "/api/project/fetch_list_available",
+        "method": "POST",
+        "count": 4,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:29:34.949522"
+      },
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:28.475323"
+      },
+      {
+        "path": "/api/plot/generate_report_data_v5",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:31.743931"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:13.683566"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:13.683888"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:26.562579"
+      },
+      {
+        "path": "/api/group/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:28.475123"
+      },
+      {
+        "path": "/api/plot/fetch_list_enabled_result_dashboard",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:28.475889"
+      },
+      {
+        "path": "/api/company/fetch_list_my_company",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T10:28:28.476089"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/manage_project/20622",
+    "title": "Convue",
+    "timestamp": "2026-05-18T10:29:44.256515",
+    "element_count": 30,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Back",
+        "role": "button",
+        "accessible_name": "Back",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Update",
+        "role": "button",
+        "accessible_name": "Update",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"chat\")",
+        "text_content": "chat",
+        "role": "button",
+        "accessible_name": "chat",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"chat\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-align-left)",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-align-left)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('2.92 GB')",
+        "text_content": "2.92 GB",
+        "role": "link",
+        "accessible_name": "2.92 GB",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-envelope)",
+        "text_content": "envelope",
+        "role": "link",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-envelope)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-comments)",
+        "text_content": "comments",
+        "role": "link",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-comments)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-bell)",
+        "text_content": "bell",
+        "role": "link",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-bell)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_left')",
+        "text_content": "format_align_left",
+        "role": "link",
+        "accessible_name": "format_align_left",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_center')",
+        "text_content": "format_align_center",
+        "role": "link",
+        "accessible_name": "format_align_center",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_right')",
+        "text_content": "format_align_right",
+        "role": "link",
+        "accessible_name": "format_align_right",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_justify')",
+        "text_content": "format_align_justify",
+        "role": "link",
+        "accessible_name": "format_align_justify",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_bold')",
+        "text_content": "format_bold",
+        "role": "link",
+        "accessible_name": "format_bold",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_italic')",
+        "text_content": "format_italic",
+        "role": "link",
+        "accessible_name": "format_italic",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_underlined')",
+        "text_content": "format_underlined",
+        "role": "link",
+        "accessible_name": "format_underlined",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('strikethrough_s')",
+        "text_content": "strikethrough_s",
+        "role": "link",
+        "accessible_name": "strikethrough_s",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('undo')",
+        "text_content": "undo",
+        "role": "link",
+        "accessible_name": "undo",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('redo')",
+        "text_content": "redo",
+        "role": "link",
+        "accessible_name": "redo",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Projects')",
+        "text_content": "Manage Projects",
+        "role": "link",
+        "accessible_name": "Manage Projects",
+        "attributes": {
+          "href": "/manage_project"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Holidays')",
+        "text_content": "Manage Holidays",
+        "role": "link",
+        "accessible_name": "Manage Holidays",
+        "attributes": {
+          "href": "/manage_project_holiday"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Groups')",
+        "text_content": "Manage Groups",
+        "role": "link",
+        "accessible_name": "Manage Groups",
+        "attributes": {
+          "href": "/manage_group"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Users')",
+        "text_content": "Manage Users",
+        "role": "link",
+        "accessible_name": "Manage Users",
+        "attributes": {
+          "href": "/manage_user"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Maintenance')",
+        "text_content": "Maintenance",
+        "role": "link",
+        "accessible_name": "Maintenance",
+        "attributes": {
+          "href": "/manage_maintenance"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Support Tickets')",
+        "text_content": "Support Tickets",
+        "role": "link",
+        "accessible_name": "Support Tickets",
+        "attributes": {
+          "href": "/support_ticket"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_1d0161ba-a823-4f16-937a-5b534d52258d:has-text('Name')",
+        "text_content": "Name",
+        "role": "textbox",
+        "accessible_name": "Name",
+        "attributes": {
+          "aria-label": "Name",
+          "placeholder": "Please input your Name",
+          "id": "f_1d0161ba-a823-4f16-937a-5b534d52258d",
+          "type": "text"
+        },
+        "pw": {}
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(4) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(4) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(2) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(2) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-layout-tab"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 2,
+      "buttons": 4,
+      "links": 20
+    },
+    "capture_reason": "cdp",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/project/fetch_by_id",
+          "method": "POST",
+          "count": 7,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:29:42.883323"
+        },
+        {
+          "path": "/api/project/fetch_list_available",
+          "method": "POST",
+          "count": 4,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:29:34.949522"
+        },
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:28.475323"
+        },
+        {
+          "path": "/api/plot/generate_report_data_v5",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:31.743931"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:13.683566"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:13.683888"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:26.562579"
+        },
+        {
+          "path": "/api/group/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:28.475123"
+        },
+        {
+          "path": "/api/plot/fetch_list_enabled_result_dashboard",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:28.475889"
+        },
+        {
+          "path": "/api/company/fetch_list_my_company",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T10:28:28.476089"
+        }
+      ]
+    }
+  }
+}

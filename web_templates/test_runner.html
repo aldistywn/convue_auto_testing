@@ -1,0 +1,560 @@
+{% extends "base.html" %}
+
+{% block title %}Test Runner{% endblock %}
+
+{% block extra_css %}
+<style>
+  .runner-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1.55fr;
+    gap: 16px;
+    height: calc(100vh - 280px);
+    max-height: calc(100vh - 280px);
+    overflow: hidden;
+  }
+
+  .left-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .right-panel {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .output-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .output-section .output-panel {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .test-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+  }
+  
+  .test-item {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .test-item:hover {
+    background: #f0f0f0;
+  }
+  
+  .test-item.selected {
+    background: #e3f2fd;
+  }
+  
+  .test-item input[type="checkbox"] {
+    margin-right: 12px;
+    width: auto;
+    cursor: pointer;
+  }
+  
+  .test-name {
+    flex: 1;
+    font-family: monospace;
+    font-size: 13px;
+  }
+  
+  .test-group {
+    font-weight: 600;
+    padding: 12px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+    color: #1f6feb;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .test-group:hover {
+    background: #e8edf5;
+  }
+
+  .group-tests.hidden {
+    display: none;
+  }
+
+  .group-arrow {
+    font-size: 12px;
+    color: #475569;
+  }
+  
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  
+  .controls button {
+    margin: 0;
+    min-height: 42px;
+  }
+  
+  .controls button.secondary {
+    background: #dc3545;
+  }
+  
+  .controls button.secondary:hover {
+    background: #5a6268;
+  }
+  
+  .output-panel {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 16px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: block;
+  }
+
+  .stats-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 24px;
+    line-height: 1;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  
+  .output-panel.active {
+    display: block;
+  }
+  
+  .output-line {
+    margin: 0;
+    line-height: 1.4;
+  }
+  
+  .output-pass { color: #4ec9b0; }
+  .output-fail { color: #f48771; }
+  .output-info { color: #9cdcfe; }
+  .output-warn { color: #dcdcaa; }
+  
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #1f6feb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 0;
+  }
+  
+  .status-badge.running {
+    background: #fff3cd;
+    color: #856404;
+  }
+  
+  .status-badge.passed {
+    background: #d4edda;
+    color: #155724;
+  }
+  
+  .status-badge.failed {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  #statusBadge {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 1100px) {
+    .runner-layout {
+      grid-template-columns: 1fr;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .test-list {
+      min-height: 360px;
+    }
+
+    .output-panel {
+      min-height: 320px;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-play"></i> Test Runner
+    </h1>
+    <p class="page-description">Run generated Playwright tests and view execution results</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body p-3">
+                <div class="runner-layout">
+                  <div class="left-panel">
+                    <label class="fw-bold mb-1">Available Tests</label>
+                    <div class="test-list" id="testList">
+                      <div style="padding: 12px; color: #999;">Loading tests...</div>
+                    </div>
+                    
+                    <div class="controls">
+                      <button onclick="selectAll()" class="btn btn-sm btn-outline-primary">Select All</button>
+                      <button onclick="deselectAll()" class="btn btn-sm btn-outline-secondary">Deselect All</button>
+                      <button onclick="runTests()" id="runBtn" class="btn btn-sm btn-success">▶ Run Selected</button>
+                    </div>
+                  </div>
+                  
+                  <div class="right-panel">
+                    <label class="fw-bold mb-1">Test Statistics</label>
+                    <div class="stats-panel">
+                      <div class="stats-grid">
+                        <div class="stat-card">
+                          <span class="stat-label">Total</span>
+                          <span class="stat-value" id="statsTotal">0</span>
+                        </div>
+                        <div class="stat-card">
+                          <span class="stat-label">Selected</span>
+                          <span class="stat-value" id="statsSelected">0</span>
+                        </div>
+                        <div class="stat-card">
+                          <span class="stat-label">Groups</span>
+                          <span class="stat-value" id="statsGroups">0</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="output-section">
+                      <label class="fw-bold mb-1">Output</label>
+                      <div class="output-panel active" id="outputPanel">
+                        <div id="outputContainer">
+                          <div class="output-line output-info">Select tests and click Run Selected to see execution output.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div id="statusBadge"></div>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let allTests = {};
+  let selectedTests = new Set();
+  let collapsedGroups = new Set();
+  
+  // Load test files on page load
+  document.addEventListener('DOMContentLoaded', loadTests);
+  
+  function loadTests() {
+    fetch('/api/test-files')
+      .then(r => r.json())
+      .then(data => {
+        allTests = data.grouped_tests;
+        collapsedGroups = new Set(Object.keys(allTests)); // collapsed by default
+        renderTests();
+        updateStats();
+      })
+      .catch(err => console.error(err));
+  }
+  
+  function renderTests() {
+    const container = document.getElementById('testList');
+    container.innerHTML = '';
+    
+    let totalCount = 0;
+    for (const [group, tests] of Object.entries(allTests)) {
+      totalCount += tests.length;
+      const isCollapsed = collapsedGroups.has(group);
+      const selectedInGroup = tests.filter(test => selectedTests.has(test.value)).length;
+      
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'test-group';
+      groupDiv.onclick = () => toggleGroup(group);
+      groupDiv.innerHTML = `
+        <span>📁 ${group} (${selectedInGroup}/${tests.length})</span>
+        <span class="group-arrow">${isCollapsed ? '▶' : '▼'}</span>
+      `;
+      container.appendChild(groupDiv);
+
+      const groupTestsDiv = document.createElement('div');
+      groupTestsDiv.className = `group-tests ${isCollapsed ? 'hidden' : ''}`;
+
+      for (const test of tests) {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'test-item';
+        const isSelected = selectedTests.has(test.value);
+        itemDiv.classList.toggle('selected', isSelected);
+        
+        itemDiv.innerHTML = `
+          <input type="checkbox" ${isSelected ? 'checked' : ''}>
+          <span class="test-name">${test.display}</span>
+        `;
+
+        const checkbox = itemDiv.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener('change', () => {
+          toggleTest(test.value, checkbox.checked);
+        });
+
+        itemDiv.addEventListener('click', (event) => {
+          if (event.target === checkbox) return;
+          checkbox.checked = !checkbox.checked;
+          toggleTest(test.value, checkbox.checked);
+        });
+
+        groupTestsDiv.appendChild(itemDiv);
+      }
+      container.appendChild(groupTestsDiv);
+    }
+    
+    document.getElementById('statsTotal').innerText = totalCount;
+    document.getElementById('statsGroups').innerText = Object.keys(allTests).length;
+  }
+  
+  function toggleTest(testPath, checked) {
+    if (checked) {
+      selectedTests.add(testPath);
+    } else {
+      selectedTests.delete(testPath);
+    }
+    updateStats();
+    renderTests();
+  }
+
+  function toggleGroup(groupName) {
+    if (collapsedGroups.has(groupName)) {
+      collapsedGroups.delete(groupName);
+    } else {
+      collapsedGroups.add(groupName);
+    }
+    renderTests();
+  }
+  
+  function selectAll() {
+    for (const [_, tests] of Object.entries(allTests)) {
+      for (const test of tests) {
+        selectedTests.add(test.value);
+      }
+    }
+    updateStats();
+    renderTests();
+  }
+  
+  function deselectAll() {
+    selectedTests.clear();
+    updateStats();
+    renderTests();
+  }
+  
+  function updateStats() {
+    document.getElementById('statsSelected').innerText = selectedTests.size;
+  }
+  
+  function appendOutputLine(line, reset = false) {
+    const container = document.getElementById('outputContainer');
+    const outputPanel = document.getElementById('outputPanel');
+
+    if (reset) {
+      container.innerHTML = '';
+    }
+
+    if (!line || !line.trim()) {
+      return;
+    }
+
+    const div = document.createElement('div');
+    div.className = 'output-line';
+
+    if (line.includes('PASSED') || line.includes('✅')) {
+      div.className += ' output-pass';
+    } else if (line.includes('FAILED') || line.includes('❌')) {
+      div.className += ' output-fail';
+    } else if (line.includes('ERROR') || line.includes('error')) {
+      div.className += ' output-fail';
+    } else if (line.includes('SKIPPED') || line.includes('warning')) {
+      div.className += ' output-warn';
+    }
+
+    div.innerText = line;
+    container.appendChild(div);
+    outputPanel.scrollTop = outputPanel.scrollHeight;
+  }
+
+  async function runTests() {
+    if (selectedTests.size === 0) {
+      alert('Please select at least one test');
+      return;
+    }
+    
+    const testList = Array.from(selectedTests);
+    const btn = document.getElementById('runBtn');
+    const outputPanel = document.getElementById('outputPanel');
+    const statusDiv = document.getElementById('statusBadge');
+    
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Running...';
+    
+    outputPanel.classList.add('active');
+    appendOutputLine('▶ Starting test run...', true);
+    statusDiv.innerHTML = '<div class="status-badge running"><span class="spinner"></span>Tests running...</div>';
+
+    try {
+      const response = await fetch('/api/run-tests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tests: testList })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      if (!response.body) {
+        throw new Error('Streaming response not available');
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let finalResult = null;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const chunks = buffer.split('\n');
+        buffer = chunks.pop();
+
+        for (const raw of chunks) {
+          if (!raw.trim()) continue;
+
+          let event;
+          try {
+            event = JSON.parse(raw);
+          } catch {
+            appendOutputLine(raw);
+            continue;
+          }
+
+          if (event.type === 'line') {
+            appendOutputLine(event.line);
+          } else if (event.type === 'result') {
+            finalResult = event.result || null;
+          }
+        }
+      }
+
+      if (buffer.trim()) {
+        try {
+          const event = JSON.parse(buffer);
+          if (event.type === 'line') {
+            appendOutputLine(event.line);
+          } else if (event.type === 'result') {
+            finalResult = event.result || null;
+          }
+        } catch {
+          appendOutputLine(buffer);
+        }
+      }
+
+      if (finalResult) {
+        const status = finalResult.status === 'PASSED' ? 'passed' : 'failed';
+        statusDiv.innerHTML = `<div class="status-badge ${status}">${finalResult.status}: ${finalResult.passed} passed, ${finalResult.failed} failed</div>`;
+      } else {
+        statusDiv.innerHTML = '<div class="status-badge failed">Run finished without summary</div>';
+      }
+    } catch (err) {
+      appendOutputLine(`❌ Error: ${err.message}`);
+      btn.disabled = false;
+      btn.innerHTML = '▶ Run Selected';
+      statusDiv.innerHTML = '<div class="status-badge failed">Error running tests</div>';
+      return;
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '▶ Run Selected';
+  }
+</script>
+{% endblock %}

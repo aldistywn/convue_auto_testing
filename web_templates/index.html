@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ConVue Test Engine{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-tachometer-alt"></i> Dashboard
+    </h1>
+    <p class="page-description">Record local pages through the proxy recorder, inspect snapshots, and generate test suites from the captured DOM.</p>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mb-4">
+    <div class="col-md-4 col-sm-6">
+        <div class="stats-box">
+            <div class="stats-number" id="activeSessions">0</div>
+            <div class="stats-label">Active Sessions</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="stats-box">
+            <div class="stats-number" id="totalSnapshots">0</div>
+            <div class="stats-label">Total Snapshots</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="stats-box">
+            <div class="stats-number" id="generatedTests">0</div>
+            <div class="stats-label">Generated Tests</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-play-circle"></i> Quick Start
+            </div>
+            <div class="card-body">
+                <p class="mb-3">Start recording snapshots from your web application.</p>
+                <a href="/recorder" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-record-vinyl"></i> Start Recording
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-images"></i> View Snapshots
+            </div>
+            <div class="card-body">
+                <p class="mb-3">Browse and manage captured snapshots from recording sessions.</p>
+                <a href="/snapshots" class="btn btn-info btn-lg w-100">
+                    <i class="fas fa-folder-open"></i> Browse Snapshots
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Sessions -->
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-list"></i> Recent Recording Sessions
+            </div>
+            <div class="card-body">
+                <div id="sessionsList">
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-inbox fa-2x mb-2"></i>
+                        <p>No sessions yet. <a href="/recorder">Start recording</a> to create a session.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-info-circle"></i> System Status
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Server Status</span>
+                        <span id="serverStatus" class="badge bg-success">Online</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Recorder Mode</span>
+                        <span id="recorderMode" class="badge bg-primary">Proxy Recorder</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Storage</span>
+                        <span id="storageStatus" class="badge bg-success">Connected</span>
+                    </div>
+                    <div class="small text-muted" id="storageMeta">Waiting for health check…</div>
+                </div>
+                <button class="btn btn-sm btn-outline-primary w-100" onclick="checkHealth(this)">
+                    <i class="fas fa-refresh"></i> Check Health
+                </button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-book"></i> Documentation
+            </div>
+            <div class="card-body small">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="/docs/PHASE4_API_REFERENCE.md" target="_blank" rel="noreferrer">
+                            <i class="fas fa-file-alt"></i> API Reference
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="/docs/SNAPSHOT_RECORDER.md" target="_blank" rel="noreferrer">
+                            <i class="fas fa-file-alt"></i> Recorder Guide
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/docs/ARCHITECTURE_FLOW.md" target="_blank" rel="noreferrer">
+                            <i class="fas fa-file-alt"></i> Architecture
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadDashboard();
+    loadSessions();
+    
+    // Auto-refresh every 5 seconds
+    setInterval(loadDashboard, 5000);
+});
+
+function loadDashboard() {
+    fetch('/api/health')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('activeSessions').textContent = data.active_sessions;
+                document.getElementById('generatedTests').textContent = data.generated_suites;
+                document.getElementById('totalSnapshots').textContent = data.total_snapshots || 0;
+                document.getElementById('storageMeta').textContent = `${data.total_sessions || 0} sessions • ${data.storage?.storage_size_kb || 0} KB used`;
+                document.getElementById('storageStatus').textContent = data.storage?.total_sessions >= 0 ? 'Connected' : 'Unavailable';
+                document.getElementById('serverStatus').textContent = 'Online';
+                document.getElementById('serverStatus').className = 'badge bg-success';
+                document.getElementById('recorderMode').textContent = data.capabilities?.proxy_recorder ? 'Proxy Recorder' : 'Disabled';
+            }
+        })
+        .catch(error => {
+            document.getElementById('serverStatus').textContent = 'Offline';
+            document.getElementById('serverStatus').className = 'badge bg-danger';
+            console.error('Error loading health:', error);
+        });
+}
+
+function loadSessions() {
+    fetch('/api/recording/sessions')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.sessions.length > 0) {
+                let html = '';
+                const sessions = data.sessions.slice(0, 5); // Show last 5
+                
+                sessions.forEach(session => {
+                    const statusClass = session.status === 'recording' ? 'danger' : 'success';
+                    const statusIcon = session.status === 'recording' ? 'circle' : 'check-circle';
+                    
+                    html += `
+                        <div class="session-item">
+                            <div>
+                                <div class="fw-bold">${session.name}</div>
+                                <small class="text-muted">${session.url}</small>
+                                <div class="mt-2">
+                                    <span class="badge bg-${statusClass}">
+                                        <i class="fas fa-${statusIcon}"></i> ${session.status.charAt(0).toUpperCase() + session.status.slice(1)}
+                                    </span>
+                                    <span class="badge bg-secondary">${session.snapshots} snapshots</span>
+                                </div>
+                            </div>
+                            <div>
+                                <a href="/snapshots?session=${session.session_id}" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('sessionsList').innerHTML = html;
+                
+                return;
+            }
+            document.getElementById('sessionsList').innerHTML = `
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-inbox fa-2x mb-2"></i>
+                    <p>No sessions yet. <a href="/recorder">Start recording</a> to create a session.</p>
+                </div>
+            `;
+        })
+        .catch(error => console.error('Error loading sessions:', error));
+}
+
+function checkHealth(btn) {
+    const originalHTML = btn.innerHTML;
+    btn.innerHTML = '<span class="loading-spinner"></span> Checking...';
+    btn.disabled = true;
+    
+    fetch('/api/health')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast('✅ Server is healthy!', 'success');
+            } else {
+                showToast('⚠️ Server status: ' + data.status, 'warning');
+            }
+        })
+        .catch(error => {
+            showToast('❌ Error checking health: ' + error.message, 'danger');
+        })
+        .finally(() => {
+            btn.innerHTML = originalHTML;
+            btn.disabled = false;
+        });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,592 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_e717797c2c",
+    "url": "https://stagging.convue.com/manage_project/0",
+    "timestamp": "2026-05-15T15:45:44.029519",
+    "page_number": 5,
+    "element_count": 33,
+    "page_hash": "0585dcf356215111",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "e004b632",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/recording/capture-trigger",
+        "method": "POST",
+        "count": 12,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:45:43.102936"
+      },
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:56.072515"
+      },
+      {
+        "path": "/api/plot/generate_report_data_v5",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:59.649951"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:41.736054"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:41.737422"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:53.950436"
+      },
+      {
+        "path": "/api/group/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:56.073184"
+      },
+      {
+        "path": "/api/company/fetch_list_my_company",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:56.074052"
+      },
+      {
+        "path": "/api/project/fetch_list_my_project",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:56.074262"
+      },
+      {
+        "path": "/api/plot/fetch_list_enabled_result_dashboard",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-15T15:44:56.074664"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/manage_project/0",
+    "title": "Convue",
+    "timestamp": "2026-05-15T15:45:44.029519",
+    "element_count": 33,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Back')",
+        "text_content": "Back",
+        "role": "button",
+        "accessible_name": "Back",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Back' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]:has-text('Create')",
+        "text_content": "Create",
+        "role": "button",
+        "accessible_name": "Create",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Create' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('chat')",
+        "text_content": "chat",
+        "role": "button",
+        "accessible_name": "chat",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'chat' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-align-left)",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-align-left)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('7.57 GB')",
+        "text_content": "7.57 GB",
+        "role": "link",
+        "accessible_name": "7.57 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '7.57 GB' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-envelope)",
+        "text_content": "envelope",
+        "role": "link",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-envelope)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-comments)",
+        "text_content": "comments",
+        "role": "link",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-comments)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-bell)",
+        "text_content": "bell",
+        "role": "link",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-bell)')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-search)",
+        "text_content": "search",
+        "role": "button",
+        "accessible_name": "search",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-search)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_left')",
+        "text_content": "format_align_left",
+        "role": "link",
+        "accessible_name": "format_align_left",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'format_align_left' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_center')",
+        "text_content": "format_align_center",
+        "role": "link",
+        "accessible_name": "format_align_center",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'format_align_center' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_right')",
+        "text_content": "format_align_right",
+        "role": "link",
+        "accessible_name": "format_align_right",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'format_align_right' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_align_justify')",
+        "text_content": "format_align_justify",
+        "role": "link",
+        "accessible_name": "format_align_justify",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'format_align_justify' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_bold')",
+        "text_content": "format_bold",
+        "role": "link",
+        "accessible_name": "format_bold",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'format_bold' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_italic')",
+        "text_content": "format_italic",
+        "role": "link",
+        "accessible_name": "format_italic",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'format_italic' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('format_underlined')",
+        "text_content": "format_underlined",
+        "role": "link",
+        "accessible_name": "format_underlined",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'format_underlined' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('strikethrough_s')",
+        "text_content": "strikethrough_s",
+        "role": "link",
+        "accessible_name": "strikethrough_s",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'strikethrough_s' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('undo')",
+        "text_content": "undo",
+        "role": "link",
+        "accessible_name": "undo",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'undo' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-btn:has-text('redo')",
+        "text_content": "redo",
+        "role": "link",
+        "accessible_name": "redo",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: 'redo' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]:has-text('Change Marker')",
+        "text_content": "Change Marker",
+        "role": "button",
+        "accessible_name": "Change Marker",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Change Marker' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Projects')",
+        "text_content": "Manage Projects",
+        "role": "link",
+        "accessible_name": "Manage Projects",
+        "attributes": {
+          "href": "/manage_project"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Projects' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Holidays')",
+        "text_content": "Manage Holidays",
+        "role": "link",
+        "accessible_name": "Manage Holidays",
+        "attributes": {
+          "href": "/manage_project_holiday"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Holidays' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Groups')",
+        "text_content": "Manage Groups",
+        "role": "link",
+        "accessible_name": "Manage Groups",
+        "attributes": {
+          "href": "/manage_group"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Groups' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Users')",
+        "text_content": "Manage Users",
+        "role": "link",
+        "accessible_name": "Manage Users",
+        "attributes": {
+          "href": "/manage_user"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Users' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Maintenance')",
+        "text_content": "Maintenance",
+        "role": "link",
+        "accessible_name": "Maintenance",
+        "attributes": {
+          "href": "/manage_maintenance"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Maintenance' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Support Tickets')",
+        "text_content": "Support Tickets",
+        "role": "link",
+        "accessible_name": "Support Tickets",
+        "attributes": {
+          "href": "/support_ticket"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Support Tickets' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_9ef9b1bb-cdfc-4eb8-9780-410bb2b7c4d4:has-text('Name')",
+        "text_content": "Name",
+        "role": "textbox",
+        "accessible_name": "Name",
+        "attributes": {
+          "aria-label": "Name",
+          "placeholder": "Please input your Name",
+          "id": "f_9ef9b1bb-cdfc-4eb8-9780-410bb2b7c4d4",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Name' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_5cd5ca36-b6a6-43b3-a573-5438eb021c95:has-text('Search Location (e.g. -7.342960, 112.763432)')",
+        "text_content": "Search Location (e.g. -7.342960, 112.763432)",
+        "role": "textbox",
+        "accessible_name": "Search Location (e.g. -7.342960, 112.763432)",
+        "attributes": {
+          "aria-label": "Search Location (e.g. -7.342960, 112.763432)",
+          "placeholder": "Please input your Search Location (e.g. -7.342960, 112.763432)",
+          "id": "f_5cd5ca36-b6a6-43b3-a573-5438eb021c95",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Search Location (e.g. -7.342960, 112.763432)' })"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(4) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(4) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(2) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(2) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-layout-tab"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 3,
+      "buttons": 6,
+      "links": 20
+    },
+    "capture_reason": "cdp",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/recording/capture-trigger",
+          "method": "POST",
+          "count": 12,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:45:43.102936"
+        },
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:56.072515"
+        },
+        {
+          "path": "/api/plot/generate_report_data_v5",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:59.649951"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:41.736054"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:41.737422"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:53.950436"
+        },
+        {
+          "path": "/api/group/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:56.073184"
+        },
+        {
+          "path": "/api/company/fetch_list_my_company",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:56.074052"
+        },
+        {
+          "path": "/api/project/fetch_list_my_project",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:56.074262"
+        },
+        {
+          "path": "/api/plot/fetch_list_enabled_result_dashboard",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-15T15:44:56.074664"
+        }
+      ]
+    }
+  }
+}

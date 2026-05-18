@@ -1,0 +1,210 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_e8e86eecfc",
+    "url": "https://stagging.convue.com/dashboard/0/1/standard",
+    "timestamp": "2026-05-12T16:46:26.627045",
+    "page_number": 2,
+    "element_count": 14,
+    "page_hash": "ca6a84e012ce51ca",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "30be2a95",
+    "tags": [],
+    "notes": ""
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/dashboard/0/1/standard",
+    "title": "Convue",
+    "timestamp": "2026-05-12T16:46:26.627045",
+    "element_count": 14,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "\uf00a \u00a0 Standard Layout",
+        "role": "button",
+        "accessible_name": "\uf00a \u00a0 Standard Layout",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: '\uf00a \u00a0 Standard Layout' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a",
+        "text_content": "13.42 GB",
+        "role": "link",
+        "accessible_name": "13.42 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '13.42 GB' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div",
+        "text_content": "Plot",
+        "role": "tab",
+        "accessible_name": "Plot",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Plot' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "#picker",
+        "text_content": "Show date picker",
+        "role": "button",
+        "accessible_name": "Show date picker",
+        "attributes": {
+          "id": "picker"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Show date picker' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "#hc-linkto-highcharts-data-table-0",
+        "text_content": "View as data table, testing trend 2",
+        "role": "button",
+        "accessible_name": "View as data table, testing trend 2",
+        "attributes": {
+          "id": "hc-linkto-highcharts-data-table-0"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'View as data table, testing trend 2' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "input[type=\"range\"]",
+        "text_content": "Start, percent",
+        "role": "slider",
+        "accessible_name": "Start, percent",
+        "attributes": {
+          "type": "range",
+          "aria-label": "Start, percent"
+        },
+        "pw": {
+          "role": "getByRole('slider', { name: 'Start, percent' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button",
+        "text_content": "View chart menu, testing trend 2",
+        "role": "button",
+        "accessible_name": "View chart menu, testing trend 2",
+        "attributes": {
+          "aria-label": "View chart menu, testing trend 2"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'View chart menu, testing trend 2' })"
+        }
+      },
+      {
+        "tag_name": "SPAN",
+        "selector": "span",
+        "text_content": "Day Day",
+        "role": "spinbutton",
+        "accessible_name": "Day Day",
+        "attributes": {
+          "aria-label": "Day"
+        },
+        "pw": {
+          "role": "getByRole('spinbutton', { name: 'Day Day' })"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g",
+        "text_content": "View 1 month",
+        "role": "button",
+        "accessible_name": "View 1 month",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View 1 month' })"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gauge text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(1) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(1) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(1) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gauge text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(1) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(1) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(1) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(1) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-dashboard"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(1) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 0,
+      "inputs": 6,
+      "buttons": 19,
+      "links": 7
+    },
+    "capture_reason": "cdp"
+  }
+}

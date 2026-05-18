@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+
+{% block title %}Cross Validation{% endblock %}
+
+{% block content %}
+<style>
+  .api-field-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .api-field-group select {
+    flex: 1;
+  }
+  
+  .suggest-btn {
+    padding: 8px 12px;
+    margin-top: 8px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  
+  .suggest-btn:hover {
+    background: #4f46e5;
+  }
+  
+  .suggest-btn.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .suggest-result {
+    margin-top: 8px;
+    padding: 12px;
+    background: #f0f9ff;
+    border-left: 3px solid #0284c7;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #0c4a6e;
+  }
+  
+  .suggest-result.error {
+    background: #fef2f2;
+    border-left-color: #dc2626;
+    color: #7f1d1d;
+  }
+  
+  .suggest-result .reasoning {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+    font-style: italic;
+  }
+</style>
+<h1>✓ Cross Validation</h1>
+
+{% if message %}
+  <div class="message success">{{ message }}</div>
+{% endif %}
+{% if error %}
+  <div class="message error">{{ error }}</div>
+{% endif %}
+
+<form method="post" id="cv-form">
+  <label for="test_file">Test file</label>
+  <select id="test_file" name="test_file">
+    <option value="">-- Select test file --</option>
+    {% for folder_name, files in grouped_test_files.items() %}
+      <option value="__group__{{ folder_name }}" data-group="1">📁 {{ folder_name|upper }}</option>
+      {% for file in files %}
+        <option value="{{ file.value }}" {% if test_file == file.value %}selected{% endif %}>   └─ {{ file.display }}</option>
+      {% endfor %}
+    {% endfor %}
+  </select>
+  <div class="help">Grouped by folder for easier scanning.</div>
+
+  <label for="test_run_id">Test run (from log)</label>
+  <select id="test_run_id" name="test_run_id">
+    <option value="">-- Select test run --</option>
+    {% for run in test_runs %}
+      <option value="{{ run.id }}" data-name="{{ run.name }}" {% if test_run_id == run.id %}selected{% endif %}>{{ run.label }}</option>
+    {% endfor %}
+  </select>
+  <div class="help">Filtered by test file. Auto-loads endpoints when selected.</div>
+
+  <label for="endpoint">API endpoint</label>
+  <select id="endpoint" name="endpoint">
+    <option value="">-- Select endpoint --</option>
+    {% for ep in endpoints %}
+      <option value="{{ ep }}" {% if endpoint == ep %}selected{% endif %}>{{ ep }}</option>
+    {% endfor %}
+  </select>
+  <div class="help">Endpoints from the selected test run. Auto-loads fields when selected.</div>
+
+  <div id="cv-rows">
+    {% for row in cv_rows %}
+      <div class="cv-row">
+        <label>UI Locator</label>
+        <input type="text" name="ui_locator[]" value="{{ row.ui_locator }}" placeholder="page.get_by_role('cell', name='Value')" class="ui-locator-input">
+        
+        <label>API field</label>
+        <div class="api-field-group">
+          <select name="api_field[]" class="api-field-select">
+            <option value="">-- Select API field --</option>
+            {% for field in api_fields %}
+              <option value="{{ field }}" {% if row.api_field == field %}selected{% endif %}>{{ field }}</option>
+            {% endfor %}
+          </select>
+          <button type="button" class="suggest-btn" title="AI suggest field">Generate</button>
+        </div>
+
+        <label>Filters (optional)</label>
+        <input type="text" name="filters[]" value="{{ row.filters }}" placeholder='"user_first_name": "Dian Robi"'>
+
+        <button type="button" class="remove-row-btn">Hapus</button>
+        <hr style="margin: 16px 0; border: none; border-top: 1px dashed #ccc;">
+      </div>
+    {% endfor %}
+  </div>
+
+  <button type="button" id="add-row-btn">+ Tambah</button>
+  <div class="help">Add multiple rows to validate more than one UI field from the same selected API endpoint.</div>
+  <div class="help">For list data filters format: <code>"key": "value"</code> or <code>key=value, key2=value2</code>.</div>
+
+  <button type="submit" name="action" value="apply">Apply Cross Validation</button>
+</form>
+
+<script>
+const testRunSelectEl = document.getElementById('test_run_id');
+const allTestRuns = Array.from(testRunSelectEl.options)
+  .filter(opt => opt.value)
+  .map(opt => ({
+    id: opt.value,
+    name: opt.dataset.name || '',
+    label: opt.text
+  }));
+
+function getTestFileFromPath(filepath) {
+  return filepath.split('/').pop().replace('.py', '');
+}
+
+function filterTestRunsByFile() {
+  const testFileSelect = document.getElementById('test_file');
+  const testRunSelect = testRunSelectEl;
+  const selectedFile = testFileSelect.value;
+  
+  testRunSelect.innerHTML = '<option value="">-- Select test run --</option>';
+  
+  if (!selectedFile) {
+    return;
+  }
+  
+  const fileName = getTestFileFromPath(selectedFile);
+  const filtered = allTestRuns.filter(run => run.name === fileName);
+  
+  filtered.forEach(run => {
+    const opt = document.createElement('option');
+    opt.value = run.id;
+    opt.text = run.label;
+    testRunSelect.appendChild(opt);
+  });
+}
+
+document.getElementById('test_file').addEventListener('change', function() {
+  const selectedOption = this.options[this.selectedIndex];
+  if (selectedOption && selectedOption.dataset.group === '1') {
+    this.value = '';
+    return;
+  }
+  filterTestRunsByFile();
+  document.getElementById('endpoint').innerHTML = '<option value="">-- Select endpoint --</option>';
+  refreshAllFieldDropdowns([]);
+});
+
+document.getElementById('test_run_id').addEventListener('change', function() {
+  const testRunId = this.value;
+  const endpointSelect = document.getElementById('endpoint');
+  
+  if (!testRunId) {
+    endpointSelect.innerHTML = '<option value="">-- Select endpoint --</option>';
+    refreshAllFieldDropdowns([]);
+    return;
+  }
+  
+  fetch(`/api/test-endpoints?test_run_id=${encodeURIComponent(testRunId)}`)
+    .then(r => r.json())
+    .then(data => {
+      if (data.success) {
+        endpointSelect.innerHTML = '<option value="">-- Select endpoint --</option>';
+        data.endpoints.forEach(ep => {
+          const opt = document.createElement('option');
+          opt.value = ep;
+          opt.text = ep;
+          endpointSelect.appendChild(opt);
+        });
+      }
+    })
+    .catch(err => console.error('Error loading endpoints:', err));
+    
+  refreshAllFieldDropdowns([]);
+});
+
+document.getElementById('endpoint').addEventListener('change', function() {
+  const testRunId = document.getElementById('test_run_id').value;
+  const endpoint = this.value;
+  
+  if (!testRunId || !endpoint) {
+    refreshAllFieldDropdowns([]);
+    return;
+  }
+  
+  fetch(`/api/api-fields?test_run_id=${encodeURIComponent(testRunId)}&endpoint=${encodeURIComponent(endpoint)}`)
+    .then(r => r.json())
+    .then(data => {
+      if (data.success) {
+        refreshAllFieldDropdowns(data.fields);
+      }
+    })
+    .catch(err => console.error('Error loading fields:', err));
+});
+
+function refreshAllFieldDropdowns(fields) {
+  const selects = document.querySelectorAll('.api-field-select');
+  selects.forEach(select => {
+    const selectedValue = select.value;
+    select.innerHTML = '<option value="">-- Select API field --</option>';
+    fields.forEach(field => {
+      const opt = document.createElement('option');
+      opt.value = field;
+      opt.text = field;
+      if (field === selectedValue) {
+        opt.selected = true;
+      }
+      select.appendChild(opt);
+    });
+  });
+}
+
+function bindRowRemoveButtons() {
+  document.querySelectorAll('.remove-row-btn').forEach(btn => {
+    btn.onclick = function() {
+      const rows = document.querySelectorAll('.cv-row');
+      if (rows.length > 1) {
+        this.closest('.cv-row').remove();
+      }
+    };
+  });
+}
+
+document.getElementById('add-row-btn').addEventListener('click', function() {
+  const container = document.getElementById('cv-rows');
+  const firstRow = container.querySelector('.cv-row');
+  if (!firstRow) return;
+  const clone = firstRow.cloneNode(true);
+  clone.querySelectorAll('input').forEach(input => input.value = '');
+  clone.querySelectorAll('select').forEach(select => {
+    if (select.classList.contains('api-field-select')) {
+      const currentEndpoint = document.getElementById('endpoint').value;
+      if (!currentEndpoint) {
+        select.innerHTML = '<option value="">-- Select API field --</option>';
+      }
+    }
+    select.value = '';
+  });
+  container.appendChild(clone);
+  bindRowRemoveButtons();
+  bindSuggestButtons();
+});
+
+// ============================================
+// AI-Powered Field Suggestion
+// ============================================
+function bindSuggestButtons() {
+  document.querySelectorAll('.suggest-btn').forEach(btn => {
+    btn.onclick = async function(e) {
+      e.preventDefault();
+      
+      const row = this.closest('.cv-row');
+      const uiLocatorInput = row.querySelector('.ui-locator-input');
+      const apiFieldSelect = row.querySelector('.api-field-select');
+      const uiLocator = uiLocatorInput.value.trim();
+      
+      if (!uiLocator) {
+        showSuggestResult(row, "Please enter a UI locator first", true);
+        return;
+      }
+      
+      const testRunId = document.getElementById('test_run_id').value;
+      const endpoint = document.getElementById('endpoint').value;
+      
+      if (!testRunId || !endpoint) {
+        showSuggestResult(row, "Please select test run and endpoint first", true);
+        return;
+      }
+      
+      this.classList.add('loading');
+      this.disabled = true;
+      
+      try {
+        // Fetch actual API response data
+        const responseRes = await fetch(`/api/api-response?test_run_id=${encodeURIComponent(testRunId)}&endpoint=${encodeURIComponent(endpoint)}`);
+        const responseData = await responseRes.json();
+        
+        if (!responseData.success) {
+          showSuggestResult(row, `Could not fetch API response: ${responseData.error}`, true);
+          this.classList.remove('loading');
+          this.disabled = false;
+          return;
+        }
+        
+        // Get current API fields from the dropdown
+        const apiFields = Array.from(apiFieldSelect.options)
+          .map(opt => opt.value)
+          .filter(v => v);
+        
+        // Call AI suggestion with actual response data
+        const suggestRes = await fetch('/api/ai-suggest-field', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ui_locator: uiLocator,
+            api_response: responseData.response,
+            api_fields: apiFields
+          })
+        });
+        
+        const data = await suggestRes.json();
+        
+        if (data.success && data.suggested_fields.length > 0) {
+          const firstSuggestion = data.suggested_fields[0];
+          apiFieldSelect.value = firstSuggestion;
+          
+          const message = data.suggested_fields.length > 1
+            ? `Suggested: <strong>${data.suggested_fields.join(', ')}</strong>`
+            : `Selected: <strong>${firstSuggestion}</strong>`;
+          
+          showSuggestResult(row, message + (data.reasoning ? `<div class="reasoning">${data.reasoning}</div>` : ''));
+        } else {
+          showSuggestResult(row, "No matching fields found. Try a different UI locator or verify the API response contains the value.", true);
+        }
+      } catch (err) {
+        showSuggestResult(row, `Error: ${err.message}`, true);
+      } finally {
+        this.classList.remove('loading');
+        this.disabled = false;
+      }
+    };
+  });
+}
+
+function showSuggestResult(row, message, isError = false) {
+  const existing = row.querySelector('.suggest-result');
+  if (existing) {
+    existing.remove();
+  }
+  
+  const resultDiv = document.createElement('div');
+  resultDiv.className = `suggest-result${isError ? ' error' : ''}`;
+  resultDiv.innerHTML = message;
+  
+  const locatorInput = row.querySelector('.ui-locator-input');
+  locatorInput.parentElement.insertBefore(resultDiv, locatorInput.nextSibling);
+  
+  // Auto-remove after 5 seconds if not error
+  if (!isError) {
+    setTimeout(() => resultDiv.remove(), 5000);
+  }
+}
+
+bindRowRemoveButtons();
+bindSuggestButtons();
+
+// Initial filter when page loads
+if (document.getElementById('test_file').value) {
+  filterTestRunsByFile();
+}
+</script>
+{% endblock %}

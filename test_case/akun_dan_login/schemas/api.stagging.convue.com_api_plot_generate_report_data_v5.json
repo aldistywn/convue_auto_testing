@@ -1,0 +1,409 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "status_code": {
+            "type": "integer"
+        },
+        "message": {
+            "type": "string"
+        },
+        "data": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "company_id": {
+                    "type": "integer"
+                },
+                "project_id": {
+                    "type": "integer"
+                },
+                "group_plot_id": {
+                    "type": "integer"
+                },
+                "group_plot_title": {
+                    "type": "string"
+                },
+                "project_name": {
+                    "type": "string"
+                },
+                "project_timezone": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "integer"
+                },
+                "plot_type": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "file_name": {
+                    "type": "string"
+                },
+                "bg_image": {
+                    "type": "null"
+                },
+                "bg_aspect_ratio": {
+                    "type": "string"
+                },
+                "aspect_ratio": {
+                    "type": "integer"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "timespan": {
+                    "type": "integer"
+                },
+                "timespan_start_type": {
+                    "type": "integer"
+                },
+                "start_every_value": {
+                    "type": "integer"
+                },
+                "end_every_value": {
+                    "type": "integer"
+                },
+                "data_range_state": {
+                    "type": "integer"
+                },
+                "date_format": {
+                    "type": "string"
+                },
+                "legend_state": {
+                    "type": "integer"
+                },
+                "grid_line_state": {
+                    "type": "integer"
+                },
+                "avg_every": {
+                    "type": "integer"
+                },
+                "avg_every_type": {
+                    "type": "integer"
+                },
+                "avg_formula": {
+                    "type": "string"
+                },
+                "avg_label": {
+                    "type": "string"
+                },
+                "avg_option": {
+                    "type": "string"
+                },
+                "avg_option_array": {
+                    "type": "array"
+                },
+                "open_new_window": {
+                    "type": "integer"
+                },
+                "x_title": {
+                    "type": "string"
+                },
+                "x_aligment": {
+                    "type": "string"
+                },
+                "x_date_label_format": {
+                    "type": "string"
+                },
+                "x_label_orientation": {
+                    "type": "string"
+                },
+                "x_start_scale": {
+                    "type": "null"
+                },
+                "x_end_scale": {
+                    "type": "null"
+                },
+                "x_tic": {
+                    "type": "null"
+                },
+                "x_date_label_show": {
+                    "type": "integer"
+                },
+                "yaxis": {
+                    "type": "string"
+                },
+                "yaxis_array": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "title": {
+                                "type": "string"
+                            },
+                            "alignment": {
+                                "type": "string"
+                            },
+                            "start_scale": {
+                                "type": "null"
+                            },
+                            "end_scale": {
+                                "type": "null"
+                            },
+                            "tic": {
+                                "type": "null"
+                            },
+                            "is_opposite": {
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "alignment",
+                            "end_scale",
+                            "is_opposite",
+                            "start_scale",
+                            "tic",
+                            "title"
+                        ]
+                    }
+                },
+                "y1_title": {
+                    "type": "string"
+                },
+                "y1_aligment": {
+                    "type": "string"
+                },
+                "y1_start_scale": {
+                    "type": "null"
+                },
+                "y1_end_scale": {
+                    "type": "null"
+                },
+                "y1_tic": {
+                    "type": "null"
+                },
+                "y2_title": {
+                    "type": "null"
+                },
+                "y2_aligment": {
+                    "type": "null"
+                },
+                "y2_start_scale": {
+                    "type": "null"
+                },
+                "y2_end_scale": {
+                    "type": "null"
+                },
+                "y2_tic": {
+                    "type": "null"
+                },
+                "dashboard_state": {
+                    "type": "integer"
+                },
+                "show_table": {
+                    "type": "boolean"
+                },
+                "table_position": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": "integer"
+                },
+                "plot_image": {
+                    "type": "null"
+                },
+                "plot_csv": {
+                    "type": "null"
+                },
+                "plot_html": {
+                    "type": "null"
+                },
+                "bg_image_url": {
+                    "type": "null"
+                },
+                "project_latitude": {
+                    "type": "number"
+                },
+                "project_longitude": {
+                    "type": "number"
+                },
+                "detail": {
+                    "type": "array"
+                }
+            },
+            "required": [
+                "aspect_ratio",
+                "avg_every",
+                "avg_every_type",
+                "avg_formula",
+                "avg_label",
+                "avg_option",
+                "avg_option_array",
+                "bg_aspect_ratio",
+                "bg_image",
+                "bg_image_url",
+                "company_id",
+                "dashboard_state",
+                "data_range_state",
+                "date_format",
+                "detail",
+                "end_every_value",
+                "file_name",
+                "grid_line_state",
+                "group_plot_id",
+                "group_plot_title",
+                "id",
+                "legend_state",
+                "open_new_window",
+                "plot_csv",
+                "plot_html",
+                "plot_image",
+                "plot_type",
+                "project_id",
+                "project_latitude",
+                "project_longitude",
+                "project_name",
+                "project_timezone",
+                "show_table",
+                "start_every_value",
+                "state",
+                "table_position",
+                "timespan",
+                "timespan_start_type",
+                "title",
+                "type",
+                "url",
+                "x_aligment",
+                "x_date_label_format",
+                "x_date_label_show",
+                "x_end_scale",
+                "x_label_orientation",
+                "x_start_scale",
+                "x_tic",
+                "x_title",
+                "y1_aligment",
+                "y1_end_scale",
+                "y1_start_scale",
+                "y1_tic",
+                "y1_title",
+                "y2_aligment",
+                "y2_end_scale",
+                "y2_start_scale",
+                "y2_tic",
+                "y2_title",
+                "yaxis",
+                "yaxis_array"
+            ]
+        },
+        "log": {
+            "type": "array",
+            "items": {
+                "type": "array",
+                "items": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": [
+                                    "number",
+                                    "string"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "emitter": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "file": {
+                                                "type": "string"
+                                            },
+                                            "line": {
+                                                "type": "integer"
+                                            },
+                                            "function": {
+                                                "type": "string"
+                                            },
+                                            "class": {
+                                                "type": "string"
+                                            },
+                                            "type": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "class",
+                                            "file",
+                                            "function",
+                                            "line",
+                                            "type"
+                                        ]
+                                    }
+                                },
+                                "data": {
+                                    "type": "string"
+                                },
+                                "sourceInfo": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "emitter",
+                                "sourceInfo"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "resultStack": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "eventName": {
+                        "type": "string"
+                    },
+                    "opStatus": {
+                        "type": "integer"
+                    },
+                    "userMessage": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "type": "string"
+                    },
+                    "sourceInfo": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "severity": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "data",
+                    "eventName",
+                    "opStatus",
+                    "severity",
+                    "sourceInfo",
+                    "userMessage"
+                ]
+            }
+        }
+    },
+    "required": [
+        "data",
+        "log",
+        "message",
+        "resultStack",
+        "status_code"
+    ]
+}

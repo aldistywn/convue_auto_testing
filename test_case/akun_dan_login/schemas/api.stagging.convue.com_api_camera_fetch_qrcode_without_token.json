@@ -1,0 +1,541 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "status_code": {
+            "type": "integer"
+        },
+        "message": {
+            "type": "string"
+        },
+        "data": {
+            "type": "object",
+            "properties": {
+                "user_camera_id": {
+                    "type": "integer"
+                },
+                "camera_result_id": {
+                    "type": "integer"
+                },
+                "start_date": {
+                    "type": "string"
+                },
+                "end_date": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "state": {
+                    "type": "integer"
+                },
+                "camera_image_full_path": {
+                    "type": "string"
+                },
+                "camera_result_date": {
+                    "type": "string"
+                },
+                "camera": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "company_id": {
+                            "type": "integer"
+                        },
+                        "company_name": {
+                            "type": "string"
+                        },
+                        "google_drive_id": {
+                            "type": "integer"
+                        },
+                        "google_drive_name": {
+                            "type": "string"
+                        },
+                        "google_drive_email": {
+                            "type": "string"
+                        },
+                        "watchdog_alarm_group_id": {
+                            "type": "integer"
+                        },
+                        "watchdog_alarm_group_name": {
+                            "type": "string"
+                        },
+                        "watchdog_alarm": {
+                            "type": "integer"
+                        },
+                        "path": {
+                            "type": "string"
+                        },
+                        "hardware_id": {
+                            "type": "string"
+                        },
+                        "firmware_version": {
+                            "type": "string"
+                        },
+                        "date_style_format": {
+                            "type": "string"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "camera_type": {
+                            "type": "string"
+                        },
+                        "fstop": {
+                            "type": "string"
+                        },
+                        "iso": {
+                            "type": "integer"
+                        },
+                        "image_size": {
+                            "type": "string"
+                        },
+                        "image_quality": {
+                            "type": "string"
+                        },
+                        "exposure_metering_mode": {
+                            "type": "string"
+                        },
+                        "exposure_metering_mode_string": {
+                            "type": "string"
+                        },
+                        "exposure_compensation": {
+                            "type": "string"
+                        },
+                        "exposure_compensation_string": {
+                            "type": "string"
+                        },
+                        "capture_target": {
+                            "type": "string"
+                        },
+                        "project_type": {
+                            "type": "string"
+                        },
+                        "orientation": {
+                            "type": "string"
+                        },
+                        "max_uploaded_image": {
+                            "type": "string"
+                        },
+                        "public_holiday_shoot": {
+                            "type": "integer"
+                        },
+                        "mon_shoot_start_time": {
+                            "type": "string"
+                        },
+                        "mon_shoot_end_time": {
+                            "type": "string"
+                        },
+                        "mon_shoot_interval": {
+                            "type": "integer"
+                        },
+                        "tue_shoot_start_time": {
+                            "type": "string"
+                        },
+                        "tue_shoot_end_time": {
+                            "type": "string"
+                        },
+                        "tue_shoot_interval": {
+                            "type": "integer"
+                        },
+                        "wed_shoot_start_time": {
+                            "type": "string"
+                        },
+                        "wed_shoot_end_time": {
+                            "type": "string"
+                        },
+                        "wed_shoot_interval": {
+                            "type": "integer"
+                        },
+                        "thu_shoot_start_time": {
+                            "type": "string"
+                        },
+                        "thu_shoot_end_time": {
+                            "type": "string"
+                        },
+                        "thu_shoot_interval": {
+                            "type": "integer"
+                        },
+                        "fri_shoot_start_time": {
+                            "type": "string"
+                        },
+                        "fri_shoot_end_time": {
+                            "type": "string"
+                        },
+                        "fri_shoot_interval": {
+                            "type": "integer"
+                        },
+                        "sat_shoot_start_time": {
+                            "type": "string"
+                        },
+                        "sat_shoot_end_time": {
+                            "type": "string"
+                        },
+                        "sat_shoot_interval": {
+                            "type": "integer"
+                        },
+                        "sun_shoot_start_time": {
+                            "type": "string"
+                        },
+                        "sun_shoot_end_time": {
+                            "type": "string"
+                        },
+                        "sun_shoot_interval": {
+                            "type": "integer"
+                        },
+                        "last_read": {
+                            "type": "string"
+                        },
+                        "state": {
+                            "type": "integer"
+                        },
+                        "project_id": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "camera_type",
+                        "capture_target",
+                        "company_id",
+                        "company_name",
+                        "date_style_format",
+                        "exposure_compensation",
+                        "exposure_compensation_string",
+                        "exposure_metering_mode",
+                        "exposure_metering_mode_string",
+                        "firmware_version",
+                        "fri_shoot_end_time",
+                        "fri_shoot_interval",
+                        "fri_shoot_start_time",
+                        "fstop",
+                        "google_drive_email",
+                        "google_drive_id",
+                        "google_drive_name",
+                        "hardware_id",
+                        "id",
+                        "image_quality",
+                        "image_size",
+                        "iso",
+                        "last_read",
+                        "max_uploaded_image",
+                        "mon_shoot_end_time",
+                        "mon_shoot_interval",
+                        "mon_shoot_start_time",
+                        "name",
+                        "orientation",
+                        "path",
+                        "project_id",
+                        "project_type",
+                        "public_holiday_shoot",
+                        "sat_shoot_end_time",
+                        "sat_shoot_interval",
+                        "sat_shoot_start_time",
+                        "state",
+                        "sun_shoot_end_time",
+                        "sun_shoot_interval",
+                        "sun_shoot_start_time",
+                        "thu_shoot_end_time",
+                        "thu_shoot_interval",
+                        "thu_shoot_start_time",
+                        "tue_shoot_end_time",
+                        "tue_shoot_interval",
+                        "tue_shoot_start_time",
+                        "watchdog_alarm",
+                        "watchdog_alarm_group_id",
+                        "watchdog_alarm_group_name",
+                        "wed_shoot_end_time",
+                        "wed_shoot_interval",
+                        "wed_shoot_start_time"
+                    ]
+                },
+                "sensor": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "company_id": {
+                                "type": "integer"
+                            },
+                            "project_id": {
+                                "type": "integer"
+                            },
+                            "project_path": {
+                                "type": "string"
+                            },
+                            "project_name": {
+                                "type": "string"
+                            },
+                            "project_timezone": {
+                                "type": "string"
+                            },
+                            "red_alarm_group_id": {
+                                "type": "integer"
+                            },
+                            "red_alarm_group_name": {
+                                "type": "string"
+                            },
+                            "amber_alarm_group_id": {
+                                "type": "integer"
+                            },
+                            "amber_alarm_group_name": {
+                                "type": "string"
+                            },
+                            "watchdog_alarm_group_id": {
+                                "type": "integer"
+                            },
+                            "watchdog_alarm_group_name": {
+                                "type": "string"
+                            },
+                            "watchdog_alarm": {
+                                "type": "integer"
+                            },
+                            "sensor_type_id": {
+                                "type": "integer"
+                            },
+                            "treshold_channel_id": {
+                                "type": "integer"
+                            },
+                            "url": {
+                                "type": "null"
+                            },
+                            "url_ip": {
+                                "type": "null"
+                            },
+                            "url_query": {
+                                "type": "string"
+                            },
+                            "url_query_object": {
+                                "type": "object"
+                            },
+                            "first_date": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "display_name": {
+                                "type": "string"
+                            },
+                            "file_name": {
+                                "type": "string"
+                            },
+                            "date_style_format": {
+                                "type": "string"
+                            },
+                            "action_invalid_data": {
+                                "type": "integer"
+                            },
+                            "action_invalid_data_string": {
+                                "type": "string"
+                            },
+                            "description": {
+                                "type": "string"
+                            },
+                            "last_read": {
+                                "type": "null"
+                            },
+                            "draft": {
+                                "type": "null"
+                            },
+                            "state": {
+                                "type": "integer"
+                            },
+                            "reading_periodic": {
+                                "type": "integer"
+                            },
+                            "reading_periodic_type": {
+                                "type": "integer"
+                            },
+                            "saving_type": {
+                                "type": "integer"
+                            },
+                            "replace_duplicate_type": {
+                                "type": "integer"
+                            },
+                            "replace_duplicate_type_string": {
+                                "type": "string"
+                            },
+                            "channel": {
+                                "type": "array"
+                            }
+                        },
+                        "required": [
+                            "action_invalid_data",
+                            "action_invalid_data_string",
+                            "amber_alarm_group_id",
+                            "amber_alarm_group_name",
+                            "channel",
+                            "company_id",
+                            "date_style_format",
+                            "description",
+                            "display_name",
+                            "draft",
+                            "file_name",
+                            "first_date",
+                            "id",
+                            "last_read",
+                            "name",
+                            "project_id",
+                            "project_name",
+                            "project_path",
+                            "project_timezone",
+                            "reading_periodic",
+                            "reading_periodic_type",
+                            "red_alarm_group_id",
+                            "red_alarm_group_name",
+                            "replace_duplicate_type",
+                            "replace_duplicate_type_string",
+                            "saving_type",
+                            "sensor_type_id",
+                            "state",
+                            "treshold_channel_id",
+                            "url",
+                            "url_ip",
+                            "url_query",
+                            "url_query_object",
+                            "watchdog_alarm",
+                            "watchdog_alarm_group_id",
+                            "watchdog_alarm_group_name"
+                        ]
+                    }
+                },
+                "can_view_qr_code": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "camera",
+                "camera_image_full_path",
+                "camera_result_date",
+                "camera_result_id",
+                "can_view_qr_code",
+                "end_date",
+                "id",
+                "sensor",
+                "start_date",
+                "state",
+                "user_camera_id"
+            ]
+        },
+        "log": {
+            "type": "array",
+            "items": {
+                "type": "array",
+                "items": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": [
+                                    "number",
+                                    "string"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "emitter": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "file": {
+                                                "type": "string"
+                                            },
+                                            "line": {
+                                                "type": "integer"
+                                            },
+                                            "function": {
+                                                "type": "string"
+                                            },
+                                            "class": {
+                                                "type": "string"
+                                            },
+                                            "type": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "class",
+                                            "file",
+                                            "function",
+                                            "line",
+                                            "type"
+                                        ]
+                                    }
+                                },
+                                "data": {
+                                    "type": "string"
+                                },
+                                "sourceInfo": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "data",
+                                "emitter",
+                                "sourceInfo"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "resultStack": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "eventName": {
+                        "type": "string"
+                    },
+                    "opStatus": {
+                        "type": "integer"
+                    },
+                    "userMessage": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "type": "string"
+                    },
+                    "sourceInfo": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "severity": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "data",
+                    "eventName",
+                    "opStatus",
+                    "severity",
+                    "sourceInfo",
+                    "userMessage"
+                ]
+            }
+        }
+    },
+    "required": [
+        "data",
+        "log",
+        "message",
+        "resultStack",
+        "status_code"
+    ]
+}

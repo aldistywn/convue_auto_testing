@@ -1,0 +1,357 @@
+import pytest
+import time
+import os
+import sys
+import re
+import json
+import pyotp
+from playwright.sync_api import Page
+from playwright.sync_api import expect
+
+# -----------------------
+# PATH SETUP
+# -----------------------
+current_dir = os.path.dirname(os.path.abspath(__file__))
+senin_dir = os.path.dirname(current_dir)
+auto_testing_dir = os.path.dirname(senin_dir)
+sys.path.append(auto_testing_dir)
+
+from api_client import APIClient
+from utils.retry import with_retry
+from utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)
+from utils.cross_validation import (cross_validate_ui_api)
+from reporting_db import (
+    init_db,
+    insert_test_result,
+    insert_api_validation,
+    update_test_result
+)
+
+# -----------------------
+# CONFIG
+# -----------------------
+BASE_URL = "https://stagging.convue.com"
+API_BASE = "https://api.stagging.convue.com"
+
+FILE_NAME = "login_dengan_google"
+END_POINT = "/api/auth/login"
+
+TEST_EMAIL = "setyawanaldy06@gmail.com"
+TEST_PASSWORD = "ayudya12"
+
+# Path for Google session (storage_state) specific to this test
+GOOGLE_SESSION_FILE = os.path.join(auto_testing_dir, "google_session.json")
+
+
+# ============================================================
+# FIXTURES
+# ============================================================
+
+@pytest.fixture
+def api_client():
+    return APIClient()
+
+
+# ============================================================
+# BUSINESS VALIDATION RULES
+# ============================================================
+
+def validate_rules(url, response_json):
+
+    if END_POINT in url:
+        assert response_json.get("status_code") == 200
+        assert "data" in response_json
+
+        print("✅ Validation Passed")
+        return True
+
+    return False
+
+def cross_validate_ui_api(page: Page, response_json):
+
+    try:
+        api_name = response_json.get("data", {}).get("user_data", {}).get("email", "")
+
+        email_input = page.locator("input[type='email']").first
+
+        expect(email_input).to_be_visible(timeout=5000)
+
+        ui_name = email_input.input_value().strip()
+
+        print(f"🔍 UI Name: {ui_name}")
+        print(f"🔍 API Name: {api_name}")
+
+        assert ui_name == api_name
+
+        print("✅ Cross Validation Passed (UI == API)")
+        return True
+
+    except Exception as e:
+        print("❌ Cross Validation Failed")
+        print(f"Error: {e}")
+        raise
+
+
+# ============================================================
+# UI ACTIONS
+# ============================================================
+
+@with_retry(retries=2)
+def perform_ui(page: Page):
+
+    browser = page.context.browser
+
+    # -------------------------------------------------
+    # If a Google session exists, reuse it
+    # -------------------------------------------------
+    if os.path.exists(GOOGLE_SESSION_FILE):
+
+        print("♻️ Reusing saved Google session...")
+
+        new_context = browser.new_context(storage_state=GOOGLE_SESSION_FILE)
+        new_page = new_context.new_page()
+
+        new_page.goto(BASE_URL)
+
+        page = new_page
+
+    else:
+
+        # -------------------------------------------------
+        # First run → login manually once
+        # -------------------------------------------------
+        print("⚠️ No Google session found. Manual login required once.")
+
+        page.goto(BASE_URL)
+
+        with page.expect_popup() as popup_info:
+            page.get_by_role("button", name=re.compile("google", re.IGNORECASE)).click()
+
+        google_page = popup_info.value
+
+        google_page.wait_for_load_state("domcontentloaded")    
+        
+        print("🔐 Please login to Google in the popup window...")
+
+        # Wait until redirected back to app
+        page.wait_for_load_state("networkidle")
+
+        # Save session for future runs
+        page.context.storage_state(path=GOOGLE_SESSION_FILE)
+
+        print("💾 Google session saved for next runs")
+
+    # -------------------------------------------------
+    # Verify login success
+    # -------------------------------------------------
+
+    expect(page).not_to_have_url(BASE_URL)
+
+    print("✅ Successfully logged in with Google")
+
+
+# ============================================================
+# TOKEN EXTRACTION
+# ============================================================
+
+def extract_token_and_cookies(page, client):
+
+    token = page.evaluate("""
+        () => {
+            return window.localStorage.getItem('access_token') ||
+                   window.localStorage.getItem('token');
+        }
+    """)
+
+    cookies = page.context.cookies()
+
+    for cookie in cookies:
+        client.session.cookies.set(cookie["name"], cookie["value"])
+
+        if "token" in cookie["name"].lower() and not token:
+            token = cookie["value"]
+
+    if token:
+        print(f"✅ Token captured: {token[:10]}...")
+    else:
+        print("⚠️ No explicit token found. Using cookies only.")
+
+    return token
+
+
+# ============================================================
+# REPLAY ENGINE
+# ============================================================
+
+def replay_and_validate(requests, token, client, test_run_id, page):
+
+    total_api = len(requests)
+    validated_api = 0
+    last_message = None
+    validation_executed = False
+
+    print(f"\n🔥 Captured {total_api} API calls")
+    print("\n🔁 Replaying Captured APIs...\n")
+
+    for req in requests:
+
+        api_start = time.perf_counter()
+
+        clean_token = token.replace("Bearer ", "") if token else ""
+        clean_headers = {
+            "Authorization": f"Bearer {clean_token}",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0"
+        }
+
+        raw_body = req.get("body", "")
+        final_payload = raw_body
+
+        response = client.replay_request(
+            method=req["method"],
+            url=req["url"],
+            headers=clean_headers,
+            body=final_payload
+        )
+    
+        if "application/json" not in response.headers.get("Content-Type", ""):
+            continue
+
+        response_json = response.json()
+        duration = round(time.perf_counter() - api_start, 2)
+        print(f"⏱ {req['url']} -> {duration}s")
+        api_name = req["url"].replace(API_BASE, "")
+
+        try:
+            result = validate_rules(req["url"], response_json)
+
+            if result:
+                validation_executed = True
+                validated_api += 1
+
+                # 🔥 Cross Validation (UI vs API)
+                cross_validate_ui_api(page, response_json)
+
+                last_message = response_json.get("message", None)
+
+                insert_api_validation(
+                    test_run_id,
+                    api_name,
+                    "PASS",
+                    response_json.get('message', ''),
+                    response_json,
+                    duration
+                )
+            else:
+                insert_api_validation(
+                    test_run_id,
+                    api_name,
+                    "SKIPPED",
+                    None,
+                    None,
+                    duration
+                )
+
+        except Exception as e:
+            insert_api_validation(
+                test_run_id,
+                api_name,
+                "FAIL",
+                str(e),
+                None,
+                duration
+            )
+            raise
+
+
+    if not validation_executed:
+        raise Exception("API WAS NOT DETECTED OR VALIDATED!")
+
+    return total_api, validated_api, last_message
+
+
+# ============================================================
+# MAIN TEST
+# ============================================================
+
+def test_ui_capture_and_auto_api_replay(page: Page, api_client, request):
+
+    init_db()
+
+    start_time = time.perf_counter()
+
+    test_run_id = insert_test_result(
+        FILE_NAME,
+        "RUNNING",
+        0,
+        0,
+        0,
+        None
+    )
+
+    request.node.test_run_id = test_run_id
+
+    captured_requests = []
+
+    def handle_request(request):
+
+        if request.url.startswith(API_BASE) and "/api/" in request.url:
+
+            captured_requests.append({
+                "method": request.method,
+                "url": request.url,
+                "headers": dict(request.headers),
+                "body": request.post_data
+            })
+
+    page.on("request", handle_request)
+
+    try:
+
+        perform_ui(page)
+
+        page.wait_for_timeout(2000)
+
+        token = extract_token_and_cookies(page, api_client)
+
+        total_api, validated_api, pesan_server = replay_and_validate(
+            captured_requests,
+            token,
+            api_client,
+            test_run_id
+        )
+
+        duration = round(time.perf_counter() - start_time, 2)
+
+        request.node.total_api = total_api
+        request.node.validated_api = validated_api
+        request.node.duration = duration
+
+        update_test_result(
+            test_run_id,
+            "PASS",
+            total_api,
+            validated_api,
+            duration,
+            None
+        )
+
+        print("\n✅ ALL CAPTURED APIs VALIDATED SUCCESSFULLY")
+        print(f"Server Message: {pesan_server}\n")
+
+    except Exception as e:
+
+        duration = round(time.perf_counter() - start_time, 2)
+
+        update_test_result(
+            test_run_id,
+            "FAIL",
+            0,
+            0,
+            duration,
+            str(e)
+        )
+
+        print("❌ Test failed before server message could be captured")
+
+        raise

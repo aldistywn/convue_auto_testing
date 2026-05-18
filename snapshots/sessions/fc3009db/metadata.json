@@ -1,0 +1,20 @@
+{
+  "session_id": "fc3009db",
+  "name": "Manage Project",
+  "created_at": "2026-05-15T10:02:42.369455",
+  "updated_at": "2026-05-15T10:05:06.669834",
+  "snapshot_ids": [
+    "snap_41bea0a2ef",
+    "snap_33bad4ef71",
+    "snap_654c461c76",
+    "snap_3887522eaf",
+    "snap_21c0928d40",
+    "snap_6042ca358b",
+    "snap_1cea76e34a",
+    "snap_d8856e3513"
+  ],
+  "total_snapshots": 8,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

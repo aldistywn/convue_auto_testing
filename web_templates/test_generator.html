@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Test Generator{% endblock %}
+
+{% block content %}
+<h1>⚙️ Test Generator</h1>
+
+{% if message %}
+  <div class="message success">{{ message }}</div>
+{% endif %}
+{% if error %}
+  <div class="message error">{{ error }}</div>
+{% endif %}
+
+<form method="post">
+  <div class="row">
+    <div>
+      <label for="file_name">Test file name</label>
+      <input type="text" id="file_name" name="file_name" value="{{ file_name }}" placeholder="example_test">
+      <div class="help">Letters, numbers, underscore, dash only.</div>
+    </div>
+    <div>
+      <label for="folder">Folder</label>
+      <input type="text" id="folder" name="folder" value="{{ folder }}" placeholder="user">
+      <div class="help">Will be created under test_case/.</div>
+    </div>
+  </div>
+
+  <label for="endpoint1">API endpoint 1</label>
+  <input type="text" id="endpoint1" name="endpoint1" value="{{ endpoint1 }}" placeholder="v1/users/create">
+  <div class="help">Required. You can paste /api/v1/... or /v1/...</div>
+
+  <label for="endpoint2">API endpoint 2 (optional)</label>
+  <input type="text" id="endpoint2" name="endpoint2" value="{{ endpoint2 }}" placeholder="v1/users/list">
+  <div class="help">Optional second API to validate in the same generated test.</div>
+
+  <label for="framework">Framework</label>
+  <select id="framework" name="framework">
+    <option value="replay" {% if framework == "replay" %}selected{% endif %}>Replay Framework</option>
+    <option value="hybrid" {% if framework == "hybrid" %}selected{% endif %}>Hybrid Framework</option>
+  </select>
+
+  <label for="perform_ui">perform_ui code</label>
+  <textarea id="perform_ui" name="perform_ui" placeholder="Paste your UI steps here...">{{ perform_ui }}</textarea>
+
+  <button type="submit">Generate Test</button>
+</form>
+{% endblock %}

@@ -1,0 +1,553 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "status_code": {
+            "type": "integer"
+        },
+        "message": {
+            "type": "string"
+        },
+        "data": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "company_id": {
+                    "type": "integer"
+                },
+                "project_id": {
+                    "type": "integer"
+                },
+                "user_name": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "remember_token": {
+                    "type": "string"
+                },
+                "last_access_date": {
+                    "type": "string"
+                },
+                "link_reset_password": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": "integer"
+                },
+                "company_list": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            },
+                            "parent_id": {
+                                "type": "integer"
+                            },
+                            "parent_name": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "type": "integer"
+                            },
+                            "type_string": {
+                                "type": "string"
+                            },
+                            "document_storage_type": {
+                                "type": "integer"
+                            },
+                            "document_storage_type_string": {
+                                "type": "string"
+                            },
+                            "storage_entity_id": {
+                                "type": "integer"
+                            },
+                            "storage_folder_id": {
+                                "type": "null"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "logo_path": {
+                                "type": "null"
+                            },
+                            "logo_full_path": {
+                                "type": "string"
+                            },
+                            "domain": {
+                                "type": "string"
+                            },
+                            "domain_string": {
+                                "type": "null"
+                            },
+                            "owner_first_name": {
+                                "type": "string"
+                            },
+                            "owner_last_name": {
+                                "type": "string"
+                            },
+                            "owner_name": {
+                                "type": "string"
+                            },
+                            "phone_number": {
+                                "type": "string"
+                            },
+                            "sensor_limit": {
+                                "type": "integer"
+                            },
+                            "storage_limit": {
+                                "type": "integer"
+                            },
+                            "state": {
+                                "type": "integer"
+                            },
+                            "label": {
+                                "type": "string"
+                            },
+                            "value": {
+                                "type": "integer"
+                            }
+                        },
+                        "required": [
+                            "document_storage_type",
+                            "document_storage_type_string",
+                            "domain",
+                            "domain_string",
+                            "id",
+                            "label",
+                            "logo_full_path",
+                            "logo_path",
+                            "name",
+                            "owner_first_name",
+                            "owner_last_name",
+                            "owner_name",
+                            "parent_id",
+                            "parent_name",
+                            "phone_number",
+                            "sensor_limit",
+                            "state",
+                            "storage_entity_id",
+                            "storage_folder_id",
+                            "storage_limit",
+                            "type",
+                            "type_string",
+                            "value"
+                        ]
+                    }
+                },
+                "user_data": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "user_account_id": {
+                            "type": "integer"
+                        },
+                        "company_id": {
+                            "type": "integer"
+                        },
+                        "company_name": {
+                            "type": "string"
+                        },
+                        "role_id": {
+                            "type": "integer"
+                        },
+                        "project_id": {
+                            "type": "integer"
+                        },
+                        "profile_picture_url": {
+                            "type": "string"
+                        },
+                        "profile_picture_url_full_path": {
+                            "type": "string"
+                        },
+                        "first_name": {
+                            "type": "string"
+                        },
+                        "last_name": {
+                            "type": "string"
+                        },
+                        "full_name": {
+                            "type": "string"
+                        },
+                        "email": {
+                            "type": "string"
+                        },
+                        "phone_number": {
+                            "type": "string"
+                        },
+                        "state": {
+                            "type": "integer"
+                        },
+                        "role_name": {
+                            "type": "string"
+                        },
+                        "user_last_access": {
+                            "type": "string"
+                        },
+                        "project_name": {
+                            "type": "string"
+                        },
+                        "project_timezone": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "company_id",
+                        "company_name",
+                        "email",
+                        "first_name",
+                        "full_name",
+                        "id",
+                        "last_name",
+                        "phone_number",
+                        "profile_picture_url",
+                        "profile_picture_url_full_path",
+                        "project_id",
+                        "project_name",
+                        "project_timezone",
+                        "role_id",
+                        "role_name",
+                        "state",
+                        "user_account_id",
+                        "user_last_access"
+                    ]
+                }
+            },
+            "required": [
+                "company_id",
+                "company_list",
+                "id",
+                "last_access_date",
+                "link_reset_password",
+                "password",
+                "project_id",
+                "remember_token",
+                "state",
+                "user_data",
+                "user_name"
+            ]
+        },
+        "log": {
+            "type": "array",
+            "items": {
+                "type": "array",
+                "items": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": [
+                                    "number",
+                                    "string"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "emitter": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "file": {
+                                                "type": "string"
+                                            },
+                                            "line": {
+                                                "type": "integer"
+                                            },
+                                            "function": {
+                                                "type": "string"
+                                            },
+                                            "class": {
+                                                "type": "string"
+                                            },
+                                            "type": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "class",
+                                            "file",
+                                            "function",
+                                            "line",
+                                            "type"
+                                        ]
+                                    }
+                                },
+                                "data": {
+                                    "type": "string"
+                                },
+                                "sourceInfo": {
+                                    "type": "array",
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "type": "string"
+                                            },
+                                            {
+                                                "type": "object",
+                                                "properties": {
+                                                    "ifc": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "ucd": {
+                                                                "type": "object"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "ucd"
+                                                        ]
+                                                    },
+                                                    "sessionInfo": {
+                                                        "type": "null"
+                                                    },
+                                                    "dtOrigin": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "main": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "company_id": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "project_id": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "user_name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "password": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "remember_token": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "last_access_date": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "link_reset_password": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "state": {
+                                                                        "type": "integer"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "company_id",
+                                                                    "id",
+                                                                    "last_access_date",
+                                                                    "link_reset_password",
+                                                                    "password",
+                                                                    "project_id",
+                                                                    "remember_token",
+                                                                    "state",
+                                                                    "user_name"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "main"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "dtOrigin",
+                                                    "ifc",
+                                                    "sessionInfo"
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                },
+                                "main": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer"
+                                        },
+                                        "company_id": {
+                                            "type": "integer"
+                                        },
+                                        "project_id": {
+                                            "type": "integer"
+                                        },
+                                        "user_name": {
+                                            "type": "string"
+                                        },
+                                        "password": {
+                                            "type": "string"
+                                        },
+                                        "remember_token": {
+                                            "type": "string"
+                                        },
+                                        "last_access_date": {
+                                            "type": "string"
+                                        },
+                                        "link_reset_password": {
+                                            "type": "string"
+                                        },
+                                        "state": {
+                                            "type": "integer"
+                                        },
+                                        "success_login": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "company_id",
+                                        "id",
+                                        "last_access_date",
+                                        "link_reset_password",
+                                        "password",
+                                        "project_id",
+                                        "remember_token",
+                                        "state",
+                                        "success_login",
+                                        "user_name"
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "resultStack": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "eventName": {
+                        "type": "string"
+                    },
+                    "opStatus": {
+                        "type": "integer"
+                    },
+                    "userMessage": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "type": "string"
+                    },
+                    "sourceInfo": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "ifc": {
+                                            "type": "object",
+                                            "properties": {
+                                                "ucd": {
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "ucd"
+                                            ]
+                                        },
+                                        "sessionInfo": {
+                                            "type": "null"
+                                        },
+                                        "dtOrigin": {
+                                            "type": "object",
+                                            "properties": {
+                                                "main": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "company_id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "project_id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "user_name": {
+                                                            "type": "string"
+                                                        },
+                                                        "password": {
+                                                            "type": "string"
+                                                        },
+                                                        "remember_token": {
+                                                            "type": "string"
+                                                        },
+                                                        "last_access_date": {
+                                                            "type": "string"
+                                                        },
+                                                        "link_reset_password": {
+                                                            "type": "string"
+                                                        },
+                                                        "state": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "company_id",
+                                                        "id",
+                                                        "last_access_date",
+                                                        "link_reset_password",
+                                                        "password",
+                                                        "project_id",
+                                                        "remember_token",
+                                                        "state",
+                                                        "user_name"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "main"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "dtOrigin",
+                                        "ifc",
+                                        "sessionInfo"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "severity": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "data",
+                    "eventName",
+                    "opStatus",
+                    "severity",
+                    "sourceInfo",
+                    "userMessage"
+                ]
+            }
+        }
+    },
+    "required": [
+        "data",
+        "log",
+        "message",
+        "resultStack",
+        "status_code"
+    ]
+}

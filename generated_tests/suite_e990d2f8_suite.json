@@ -1,0 +1,136 @@
+{
+  "suite_id": "suite_e990d2f8",
+  "name": "archive project",
+  "test_cases": [
+    {
+      "name": "archive project",
+      "description": "klik icon fa-gear, klik manage project lalu tekan archive milik dika",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('locator(\"a:nth-child(2) > .q-item__section i\").first')",
+          "value": "",
+          "expected": "",
+          "description": "klik icon fa-gear"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Manage Projects')",
+          "value": "",
+          "expected": "",
+          "description": "klik manage project"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='dika').locator('button.btn-action:has(i.fa-archive)')",
+          "value": "",
+          "expected": "",
+          "description": "tekan archive milik dika"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_5e22ace7_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# archive project \u2014 klik icon fa-gear, klik manage project lalu tekan archive milik dika\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # klik icon fa-gear\n    page.locator('locator(\"a:nth-child(2) > .q-item__section i\").first').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # klik manage project\n    page.get_by_role('link', name='Manage Projects').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # tekan archive milik dika\n    page.locator('tr').filter(has_text='dika').locator('button.btn-action:has(i.fa-archive)').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    }
+  ],
+  "created_at": "2026-05-18T14:47:42.599833",
+  "url": "https://stagging.convue.com/manage_project",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 71,
+  "total_test_cases": 1,
+  "captured_endpoints": [
+    {
+      "path": "/api/project/fetch_by_id",
+      "method": "POST",
+      "count": 14,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:31:30.487513"
+    },
+    {
+      "path": "/api/project/fetch_list_available",
+      "method": "POST",
+      "count": 9,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:31:23.389067"
+    },
+    {
+      "path": "/api/user/fetch_my_profile",
+      "method": "POST",
+      "count": 5,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:31:13.078032"
+    },
+    {
+      "path": "/api/company/fetch_list_my_company",
+      "method": "POST",
+      "count": 4,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:31:13.078300"
+    },
+    {
+      "path": "/api/project/fetch_list_my_project",
+      "method": "POST",
+      "count": 4,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:31:13.220201"
+    },
+    {
+      "path": "/api/project/fetch_relation",
+      "method": "POST",
+      "count": 3,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:30:24.773179"
+    },
+    {
+      "path": "/api/plot/generate_report_data_v5",
+      "method": "POST",
+      "count": 2,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:28:31.743931"
+    },
+    {
+      "path": "/api/project/create",
+      "method": "POST",
+      "count": 2,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:30:18.650085"
+    },
+    {
+      "path": "/api/company/check_domain_access",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:28:13.683566"
+    },
+    {
+      "path": "/api/captcha/config",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-18T10:28:13.683888"
+    }
+  ],
+  "session_id": "dfefe590",
+  "snapshot_ids": [
+    "snap_252f6d50b6",
+    "snap_9bcf96eac8",
+    "snap_08d127fcb1",
+    "snap_85cb205bea",
+    "snap_22d322a2c2",
+    "snap_1fa328502d",
+    "snap_370556d60e",
+    "snap_7702a40abc"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

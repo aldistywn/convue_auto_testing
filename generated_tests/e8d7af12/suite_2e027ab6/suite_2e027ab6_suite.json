@@ -1,0 +1,54 @@
+{
+  "suite_id": "suite_2e027ab6",
+  "name": "open user ftp",
+  "test_cases": [
+    {
+      "name": "open user ftp",
+      "description": "klik manage project lalu tekan user FTP untuk project milik aldi",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'Manage Projects' })",
+          "value": "",
+          "expected": "",
+          "description": "klik manage project"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='aldi').locator('button.btn-action:has(i.fa-copy)')",
+          "value": "",
+          "expected": "",
+          "description": "tekan user FTP untuk project milik aldi"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20577",
+      "test_type": "functional",
+      "id": "suite_2e027ab6_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# open user ftp \u2014 klik manage project lalu tekan user FTP untuk project milik aldi\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20577\")\n    page.wait_for_load_state('networkidle')\n\n    # klik manage project\n    page.get_by_role('link', name='Manage Projects').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # tekan user FTP untuk project milik aldi\n    page.locator('tr').filter(has_text='aldi').locator('button.btn-action:has(i.fa-copy)').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    }
+  ],
+  "created_at": "2026-05-15T13:20:23.011224",
+  "url": "https://stagging.convue.com/manage_project/20577",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 30,
+  "total_test_cases": 1,
+  "session_id": "e8d7af12",
+  "snapshot_ids": [
+    "snap_959a569be6",
+    "snap_c825c08368",
+    "snap_9c793f2882",
+    "snap_f95d5ea3ca",
+    "snap_e2db00632e"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

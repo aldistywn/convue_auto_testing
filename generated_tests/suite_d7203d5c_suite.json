@@ -1,0 +1,92 @@
+{
+  "suite_id": "suite_d7203d5c",
+  "name": "edit nama",
+  "test_cases": [
+    {
+      "name": "edit nama",
+      "description": "klik menu view profile, ganti first name menjadi Aldi, last name menjadi Mahendra, lalu klik tombol Update dan verifikasi data tersimpan",
+      "steps": [
+        {
+          "action": "click",
+          "target": "div:nth-child(5) > .q-item__section",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to user via sidebar"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'View Profile' })",
+          "value": null,
+          "expected": null,
+          "description": "Click View Profile"
+        },
+        {
+          "action": "check",
+          "target": "getByRole('checkbox', { name: 'Apply this profile to all companies and projects I belong to' })",
+          "value": null,
+          "expected": null,
+          "description": "Check Apply this profile to all companies and projects I belong to"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'First Name' })",
+          "value": "aldi",
+          "expected": null,
+          "description": "Fill First Name"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Last Name' })",
+          "value": "mahendra",
+          "expected": null,
+          "description": "Fill Last Name"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Update' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Update"
+        },
+        {
+          "action": "wait",
+          "target": "page",
+          "value": null,
+          "expected": null,
+          "description": "Wait for action to complete"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": "loaded",
+          "expected": null,
+          "description": "Verify expected result"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/account/change_profile",
+      "test_type": "functional",
+      "id": "suite_d7203d5c_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# edit nama \u2014 klik menu view profile, ganti first name menjadi Aldi, last name menjadi Mahendra, lalu klik tombol Update dan verifikasi data tersimpan\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/account/change_profile\")\n    page.wait_for_load_state('networkidle')\n\n    # Navigate to user via sidebar\n    page.locator('div:nth-child(5) > .q-item__section').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Click View Profile\n    page.get_by_role('link', name='View Profile').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Check Apply this profile to all companies and projects I belong to\n    # Fill First Name\n    page.get_by_role('textbox', name='First Name').fill('aldi')\n\n    # Fill Last Name\n    page.get_by_role('textbox', name='Last Name').fill('mahendra')\n\n    # Click Update\n    page.get_by_role('button', name='Update').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for action to complete\n    # Verify expected result\n"
+    }
+  ],
+  "created_at": "2026-05-13T15:16:08.666961",
+  "url": "https://stagging.convue.com/account/change_profile",
+  "page_title": "",
+  "generation_model": "gemma4",
+  "total_elements": 25,
+  "total_test_cases": 1,
+  "session_id": "f6231004",
+  "snapshot_ids": [
+    "snap_c8972664c2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

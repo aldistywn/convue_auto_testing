@@ -1,0 +1,73 @@
+{
+  "suite_id": "suite_7239fac1",
+  "name": "edit password",
+  "test_cases": [
+    {
+      "name": "edit password",
+      "description": "klik menu view profile, isi current password dengan ayudya12 dan new password dengan 12345 lalu klik tombol change dan verifikasi pesan berhasil muncul",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'View Profile' })",
+          "value": "",
+          "expected": "",
+          "description": "klik menu view profile"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Current Password' })",
+          "value": "ayudya12",
+          "expected": "",
+          "description": "isi current password dengan ayudya12"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'New Password' })",
+          "value": "12345",
+          "expected": "",
+          "description": "isi new password dengan 12345"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Change' })",
+          "value": "",
+          "expected": "",
+          "description": "klik tombol change"
+        },
+        {
+          "action": "verify",
+          "target": "text=berhasil",
+          "value": "",
+          "expected": "pesan berhasil muncul",
+          "description": "verifikasi pesan berhasil muncul"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/account/change_profile",
+      "test_type": "functional",
+      "id": "suite_28877599_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# edit password \u2014 klik menu view profile, isi current password dengan ayudya12 dan new password dengan 12345 lalu klik tombol change dan verifikasi pesan berhasil muncul\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/account/change_profile\")\n    page.wait_for_load_state('networkidle')\n\n    # klik menu view profile\n    page.get_by_role('link', name='View Profile').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # isi current password dengan ayudya12\n    page.get_by_role('textbox', name='Current Password').fill('ayudya12')\n\n    # isi new password dengan 12345\n    page.get_by_role('textbox', name='New Password').fill('12345')\n\n    # klik tombol change\n    page.get_by_role('button', name='Change').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # verifikasi pesan berhasil muncul\n"
+    }
+  ],
+  "created_at": "2026-05-15T13:09:57.834965",
+  "url": "https://stagging.convue.com/account/change_profile",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 25,
+  "total_test_cases": 1,
+  "session_id": "f6231004",
+  "snapshot_ids": [
+    "snap_b442d3a818",
+    "snap_5c87af466f",
+    "snap_c8972664c2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

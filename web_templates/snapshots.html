@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+
+{% block title %}Snapshot Manager - ConVue Test Engine{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-images"></i> Snapshot Manager
+    </h1>
+    <p class="page-description">Browse, preview, and manage recorded snapshots</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-9">
+        <!-- Session Selection -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-list"></i> Recording Sessions
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <select id="sessionFilter" class="form-select" onchange="loadSnapshots(this.value)">
+                            <option value="">-- Select a session --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search snapshots..." onkeyup="filterSnapshots()">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Snapshots Grid -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-th"></i> Snapshots</span>
+                <span id="snapshotCount" class="badge bg-primary">0</span>
+            </div>
+            <div class="card-body">
+                <div id="snapshotsGrid" class="row g-3">
+                    <div class="col-12 text-center text-muted py-5">
+                        <i class="fas fa-inbox fa-2x mb-2"></i>
+                        <p>Select a session to view snapshots</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Sidebar -->
+    <div class="col-lg-3">
+        <!-- Snapshot Preview -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-eye"></i> Preview
+            </div>
+            <div class="card-body">
+                <div id="previewContainer" style="background: #f5f5f5; height: 300px; display: flex; align-items: center; justify-content: center; border-radius: 4px; margin-bottom: 15px; overflow:hidden;">
+                    <div class="text-center text-muted">
+                        <i class="fas fa-image fa-2x mb-2"></i>
+                        <p class="small">Click a snapshot to preview</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Snapshot Details -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-info-circle"></i> Details
+            </div>
+            <div class="card-body small" id="detailsPanel">
+                <div class="text-center text-muted py-3">
+                    <small>No snapshot selected</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Batch Actions -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cogs"></i> Actions
+            </div>
+            <div class="card-body">
+                <button class="btn btn-sm btn-primary w-100 mb-2" onclick="generateFromSession()">
+                    <i class="fas fa-wand-sparkles"></i> Generate Tests
+                </button>
+                <button class="btn btn-sm btn-info w-100 mb-2" onclick="exportSnapshots()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn btn-sm btn-danger w-100" onclick="clearSnapshots()">
+                    <i class="fas fa-trash"></i> Delete All
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preview Modal -->
+<div class="modal fade" id="previewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-image"></i> Snapshot Preview
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="modalPreview" style="max-height: 600px; overflow-y: auto;">
+                    <!-- Preview content -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger btn-sm" id="deleteSnapBtn" onclick="deleteSnapshot()">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let allSnapshots = [];
+let selectedSnapshot = null;
+let currentSession = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionParam = urlParams.get('session');
+    
+    loadSessions();
+    
+    if (sessionParam) {
+        setTimeout(() => {
+            document.getElementById('sessionFilter').value = sessionParam;
+            loadSnapshots(sessionParam);
+        }, 500);
+    }
+});
+
+function loadSessions() {
+    fetch('/api/recording/sessions')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const select = document.getElementById('sessionFilter');
+                const options = '<option value="">-- Select a session --</option>';
+                
+                let html = options;
+                data.sessions.forEach(session => {
+                    html += `<option value="${session.session_id}" title="${session.url}">
+                        ${session.name} (${session.snapshots} snapshots)
+                    </option>`;
+                });
+                
+                select.innerHTML = html;
+            }
+        })
+        .catch(error => console.error('Error loading sessions:', error));
+}
+
+function loadSnapshots(sessionId) {
+    if (!sessionId) {
+        document.getElementById('snapshotsGrid').innerHTML = `
+            <div class="col-12 text-center text-muted py-5">
+                <i class="fas fa-inbox fa-2x mb-2"></i>
+                <p>Select a session to view snapshots</p>
+            </div>
+        `;
+        return;
+    }
+    
+    currentSession = sessionId;
+    
+    fetch(`/api/snapshots/${sessionId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.snapshots) {
+                allSnapshots = data.snapshots;
+                renderSnapshots(allSnapshots);
+                document.getElementById('snapshotCount').textContent = allSnapshots.length;
+            }
+        })
+        .catch(error => {
+            showToast('❌ Error loading snapshots: ' + error.message, 'danger');
+        });
+}
+
+function renderSnapshots(snapshots) {
+    const grid = document.getElementById('snapshotsGrid');
+    
+    if (snapshots.length === 0) {
+        grid.innerHTML = `
+            <div class="col-12 text-center text-muted py-5">
+                <i class="fas fa-inbox fa-2x mb-2"></i>
+                <p>No snapshots in this session</p>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = '';
+    snapshots.forEach((snapshot, index) => {
+        const elementCount = snapshot.elements ? snapshot.elements.length : 0;
+        const timestamp = new Date(snapshot.timestamp);
+        const timeStr = timestamp.toLocaleTimeString();
+        const pageTitle = snapshot.title || snapshot.page_title || `Page ${index + 1}`;
+        const snapUrl = snapshot.url || '';
+        const imgSrc = `/api/snapshots/${currentSession}/${snapshot.snapshot_id}/screenshot`;
+        
+        html += `
+            <div class="col-md-6 col-lg-4">
+                <div class="snapshot-card" onclick="selectSnapshot('${snapshot.snapshot_id}', ${index})">
+                    <div class="snapshot-thumb" style="height:160px;overflow:hidden;background:#f0f0f0;display:flex;align-items:center;justify-content:center">
+                        <img src="${imgSrc}" alt="${pageTitle}" 
+                             style="width:100%;height:100%;object-fit:cover"
+                             onerror="this.style.display='none';this.parentNode.innerHTML='<i class=\\'fas fa-image\\' style=\\'font-size:2rem;color:#999\\'></i>'">
+                    </div>
+                    <div class="snapshot-info p-2">
+                        <div class="snapshot-title fw-bold text-truncate" title="${pageTitle}">${pageTitle}</div>
+                        <div class="text-muted small text-truncate" title="${snapUrl}">${snapUrl}</div>
+                        <div class="d-flex justify-content-between text-muted small mt-1">
+                            <span>#${index + 1}</span>
+                            <span>${timeStr}</span>
+                            <span>${elementCount} elements</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    grid.innerHTML = html;
+}
+
+function selectSnapshot(snapshotId, index) {
+    selectedSnapshot = snapshotId;
+    
+    const snapshot = allSnapshots[index];
+    const timestamp = new Date(snapshot.timestamp);
+    const pageTitle = snapshot.title || snapshot.page_title || `Page ${index + 1}`;
+    const imgSrc = `/api/snapshots/${currentSession}/${snapshotId}/screenshot`;
+    
+    // Update preview sidebar
+    document.getElementById('previewContainer').innerHTML = `
+        <img src="${imgSrc}" alt="${pageTitle}" 
+             style="width:100%;height:100%;object-fit:contain;background:#fff"
+             onerror="this.outerHTML='<div class=\\'text-center text-muted p-3\\'><i class=\\'fas fa-image fa-2x mb-2\\'></i><p class=\\'small\\'>No screenshot available</p></div>'">
+    `;
+    
+    // Update details panel
+    const details = `
+        <div class="mb-2">
+            <strong>Title:</strong><br>
+            ${pageTitle}
+        </div>
+        <div class="mb-2">
+            <strong>ID:</strong><br>
+            <code class="text-break">${snapshotId}</code>
+        </div>
+        <div class="mb-2">
+            <strong>Time:</strong><br>
+            ${timestamp.toLocaleString()}
+        </div>
+        <div class="mb-2">
+            <strong>URL:</strong><br>
+            <small class="text-break">${snapshot.url || 'N/A'}</small>
+        </div>
+        <div class="mb-2">
+            <strong>Elements:</strong><br>
+            ${snapshot.elements ? snapshot.elements.length : 0}
+        </div>
+        ${snapshot.elements ? `
+            <div>
+                <strong>Element Types:</strong><br>
+                <small>${getElementTypes(snapshot.elements).join(', ')}</small>
+            </div>
+        ` : ''}
+    `;
+    
+    document.getElementById('detailsPanel').innerHTML = details;
+    
+    // Highlight selected card
+    document.querySelectorAll('.snapshot-card').forEach(card => card.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+}
+
+function getElementTypes(elements) {
+    const types = new Set();
+    elements.forEach(el => {
+        if (el.selector) {
+            const match = el.selector.match(/^([a-z]+)/i);
+            if (match) types.add(match[1].toUpperCase());
+        }
+    });
+    return Array.from(types).slice(0, 5);
+}
+
+function filterSnapshots() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = allSnapshots.filter(snap => {
+        return snap.url.toLowerCase().includes(query) || 
+               (snap.elements && snap.elements.some(e => 
+                   (e.text && e.text.toLowerCase().includes(query)) ||
+                   (e.selector && e.selector.toLowerCase().includes(query))
+               ));
+    });
+    renderSnapshots(filtered);
+}
+
+function generateFromSession() {
+    if (!currentSession) {
+        showToast('⚠️ Please select a session first', 'warning');
+        return;
+    }
+    
+    const btn = event.target;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loading-spinner me-2"></span>Generating...';
+    
+    const selectedSnapshots = allSnapshots.map(s => s.snapshot_id);
+    
+    fetch('/api/generate/test-cases', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            session_id: currentSession,
+            snapshot_ids: selectedSnapshots,
+            options: { framework: 'playwright', language: 'javascript' }
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showToast('✅ Test cases generated successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '/tests';
+            }, 1500);
+        } else {
+            showToast('❌ ' + data.error, 'danger');
+        }
+    })
+    .catch(error => {
+        showToast('❌ Error generating tests: ' + error.message, 'danger');
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-wand-sparkles"></i> Generate Tests';
+    });
+}
+
+function exportSnapshots() {
+    if (!currentSession) {
+        showToast('⚠️ Please select a session first', 'warning');
+        return;
+    }
+    
+    showToast('📦 Export feature coming soon!', 'info');
+}
+
+function clearSnapshots() {
+    if (!currentSession) {
+        showToast('⚠️ Please select a session first', 'warning');
+        return;
+    }
+    
+    if (!confirm('Are you sure you want to delete all snapshots in this session? This action cannot be undone.')) {
+        return;
+    }
+    
+    // Delete all snapshots
+    const deletePromises = allSnapshots.map(snap => 
+        fetch(`/api/snapshot/${snap.snapshot_id}`, { method: 'DELETE' })
+    );
+    
+    Promise.all(deletePromises)
+        .then(() => {
+            showToast('✅ Snapshots deleted', 'success');
+            loadSnapshots(currentSession);
+        })
+        .catch(error => {
+            showToast('❌ Error deleting snapshots: ' + error.message, 'danger');
+        });
+}
+
+function deleteSnapshot() {
+    if (!selectedSnapshot) return;
+    
+    fetch(`/api/snapshot/${selectedSnapshot}`, { method: 'DELETE' })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                bootstrap.Modal.getInstance(document.getElementById('previewModal')).hide();
+                showToast('✅ Snapshot deleted', 'success');
+                loadSnapshots(currentSession);
+            } else {
+                showToast('❌ ' + data.error, 'danger');
+            }
+        })
+        .catch(error => {
+            showToast('❌ Error deleting snapshot: ' + error.message, 'danger');
+        });
+}
+</script>
+
+<style>
+.snapshot-card {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.snapshot-card:hover {
+    border-color: #007bff;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.snapshot-card.selected {
+    border-color: #007bff;
+    background: #e7f1ff;
+}
+
+.snapshot-thumb {
+    text-align: center;
+    font-size: 2rem;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.snapshot-info {
+    text-align: center;
+}
+
+.snapshot-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+</style>
+{% endblock %}

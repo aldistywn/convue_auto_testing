@@ -1,0 +1,19 @@
+{
+  "session_id": "a215e8ac",
+  "name": "Testing Manage Project",
+  "created_at": "2026-05-18T09:07:16.841089",
+  "updated_at": "2026-05-18T09:08:28.456212",
+  "snapshot_ids": [
+    "snap_6b581599d9",
+    "snap_27d80e0e1b",
+    "snap_47fa6efe2c",
+    "snap_e305bff950",
+    "snap_595cb97482",
+    "snap_bfdc01e423",
+    "snap_8043e2e6c2"
+  ],
+  "total_snapshots": 7,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}
