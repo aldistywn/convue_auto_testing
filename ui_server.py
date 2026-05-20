@@ -1,6 +1,7 @@
 import os
 import re
 import json
+import time
 import html as html_lib
 import urllib.request
 import urllib.parse
@@ -29,7 +30,7 @@ from utils.test_generator import (
     build_cross_validation_code
 )
 from utils.snapshot_storage import SnapshotStorage
-from utils.snapshot_to_testcase_generator import SnapshotToTestCaseConverter
+from utils.snapshot_to_testcase_generator import SnapshotToTestCaseConverter, SnapshotAnalyzer, GeneratedTestSuite, TestCaseGenerator
 from utils.snapshot_storage import SnapshotMetadata
 from utils.template_manager import TemplateManager, TestFlowBuilder
 from utils.template_renderer import TemplateRenderer, TestCodeGenerator, TemplateRenderRequest
@@ -83,12 +84,16 @@ TEST_CASE_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "test_case"))
 LOG_BASE_URL = os.environ.get("LOG_BASE_URL", "http://localhost/ConVue")
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 
+# Optional
 OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "google/gemma-4-31b-it:free")
 
+# Model alias mapping
 MODEL_ALIASES = {
     "gemma4": "google/gemma-4-31b-it:free",
     "gemma-4": "google/gemma-4-31b-it:free",
-    "gemini": "google/gemini-2.0-flash-001",
+    "gemma-4-31b-it": "google/gemma-4-31b-it:free",
+    "gemma2": "google/gemma-2-27b-it",
+    "gemma-2": "google/gemma-2-27b-it",
 }
 
 def _normalize_endpoint(endpoint):
@@ -1906,6 +1911,7 @@ def _suite_output_dir(session_id, suite_id):
 
 
 def _suite_summary(suite_data):
+    agent = suite_data.get("agent_stats") or {}
     return {
         "suite_id": suite_data.get("suite_id"),
         "name": suite_data.get("name"),
@@ -1914,6 +1920,8 @@ def _suite_summary(suite_data):
         "page_title": suite_data.get("page_title", ""),
         "test_count": len(suite_data.get("test_cases", [])),
         "status": "Ready",
+        "agent_refined": agent.get("cases_refined", 0) if agent.get("total_cases", 0) > 0 else None,
+        "agent_quality_improvement": round(agent.get("quality_improvement", 0) * 100, 1) if agent.get("total_cases", 0) > 0 else None,
     }
 
 
@@ -1937,6 +1945,7 @@ def _suite_detail(suite_data):
         "created": suite_data.get("created_at"),
         "url": suite_data.get("url", ""),
         "tests": tests,
+        "agent_stats": suite_data.get("agent_stats"),
     }
 
 
@@ -2466,6 +2475,30 @@ def api_recording_proxy():
             resolved_url = upstream.geturl()
 
             if "text/html" not in content_type:
+                # Capture API endpoint from proxy-forwarded requests
+                try:
+                    parsed_upstream = urllib.parse.urlparse(resolved_url)
+                    upstream_path = parsed_upstream.path
+                    if "/api/" in upstream_path:
+                        api_path = upstream_path[upstream_path.find("/api/"):]
+                        method = request.method or "GET"
+                        status_code = upstream.status or 0
+                        if session_id in playwright_sessions:
+                            endpoints = playwright_sessions[session_id].setdefault("captured_endpoints", {})
+                            key = f"{method}:{api_path}"
+                            if key not in endpoints:
+                                endpoints[key] = {
+                                    "path": api_path,
+                                    "method": method,
+                                    "count": 0,
+                                    "last_status": status_code,
+                                    "last_seen": datetime.now().isoformat(),
+                                }
+                            endpoints[key]["count"] += 1
+                            endpoints[key]["last_status"] = status_code
+                            endpoints[key]["last_seen"] = datetime.now().isoformat()
+                except Exception:
+                    pass
                 resp = Response(body, status=upstream.status, content_type=content_type)
                 resp.headers["X-Convue-Proxy-Target"] = resolved_url
                 resp.headers["Access-Control-Allow-Origin"] = "*"
@@ -2563,13 +2596,13 @@ def api_recording_capture():
             session_id=session_id,
         )
 
-        # Attach captured endpoints from active Playwright session (if any)
+        # Attach captured endpoints from active Playwright session + proxy captures
         captured_endpoints = []
         if session_id in playwright_sessions:
             endpoints_map = playwright_sessions[session_id].get("captured_endpoints", {})
             endpoints_list = list(endpoints_map.values())
             endpoints_list.sort(key=lambda e: (-e.get("count", 0), -int(e.get("last_status", 0))))
-            captured_endpoints = endpoints_list[:10]
+            captured_endpoints = endpoints_list[:50]  # Increased from 10 to 50
         # Attach captured_endpoints only if we actually captured any
         if captured_endpoints:
             try:
@@ -2968,14 +3001,99 @@ def api_templates_render():
         return jsonify({"success": False, "error": str(e)}), 500
 
 
+@app.route("/api/sessions/<session_id>/recommendations", methods=["GET"])
+def api_session_recommendations(session_id):
+    """Generate recommended test scenarios from session snapshots
+    
+    Analyzes all snapshots in the session and returns suggestions
+    with priority labels for the user to select via checkboxes.
+    """
+    try:
+        snapshot_ids = request.args.get("snapshot_ids", "")
+        if snapshot_ids:
+            ids_to_load = [s.strip() for s in snapshot_ids.split(",") if s.strip()]
+        else:
+            session_data = active_sessions.get(session_id, {})
+            ids_to_load = session_data.get("snapshot_ids", [])
+            if not ids_to_load:
+                snaps_dir = Path(SNAPSHOTS_DIR) / session_id
+                if snaps_dir.exists():
+                    ids_to_load = sorted(
+                        f.stem.replace("snap_", "") for f in snaps_dir.glob("snap_*.json")
+                    )
+
+        snapshots = []
+        for sid in ids_to_load:
+            entry = storage.load_snapshot(sid, session_id=session_id)
+            if entry and "snapshot" in entry:
+                snapshots.append(entry["snapshot"])
+
+        if not snapshots:
+            return jsonify({"success": False, "error": "No snapshots found"}), 404
+
+        # Merge elements from all snapshots (same logic as generate endpoint)
+        merged_elements = []
+        seen_keys = set()
+        for snap in snapshots:
+            for el in snap.get("elements", []):
+                sel = el.get("selector", "")
+                row_ctx = el.get("row_context", [])
+                key = sel + '|' + '|'.join(str(c) for c in row_ctx) if row_ctx else sel
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    merged_elements.append(el)
+        primary = dict(snapshots[-1])
+        primary["elements"] = merged_elements
+
+        # Use AI to generate recommendations when API key is available
+        generator = TestCaseGenerator(
+            gemma_api_key=OPENROUTER_API_KEY,
+            model=MODEL_ALIASES.get(OPENROUTER_MODEL, OPENROUTER_MODEL or "google/gemma-4-31b-it:free")
+        )
+        page_structure = primary.get("page_structure", {})
+        ai_scenarios = generator._ai_generate_recommendations(
+            merged_elements,
+            url=snapshots[-1].get("url", ""),
+            page_structure=page_structure
+        )
+
+        if ai_scenarios:
+            scenarios = ai_scenarios
+        else:
+            # Fallback to hardcoded analysis
+            analyzer = SnapshotAnalyzer(primary)
+            scenarios = analyzer.generate_scenarios(url=snapshots[-1].get("url", ""))
+
+        recommendations = []
+        for i, sc in enumerate(scenarios):
+            recommendations.append({
+                "index": i,
+                "name": sc.get("name", f"Scenario {i+1}"),
+                "description": sc.get("description", ""),
+                "type": sc.get("type", "functional"),
+                "priority": sc.get("priority", "medium"),
+            })
+
+        return jsonify({
+            "success": True,
+            "session_id": session_id,
+            "snapshot_count": len(snapshots),
+            "element_count": len(merged_elements),
+            "recommendations": recommendations,
+        })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
 @app.route("/api/generate/test-cases", methods=["POST"])
 def api_generate_test_cases():
-     """Generate test cases from stored snapshots with template support"""
+     """Generate test cases from stored snapshots with template support and agentic refinement"""
      try:
          data = request.get_json() or {}
          session_id = data.get("session_id", "").strip()
          snapshot_ids = data.get("snapshot_ids") or []
          template_id = data.get("template_id", "playwright_standard").strip()
+         enable_agent = data.get("enable_agent", True)  # NEW: Agent enabled by default
 
          if not session_id or session_id not in storage.session_index:
              return jsonify({"success": False, "error": "Invalid session ID"}), 400
@@ -2993,7 +3111,7 @@ def api_generate_test_cases():
          model_raw = data.get("model") or OPENROUTER_MODEL or "google/gemma-4-31b-it:free"
          model = MODEL_ALIASES.get(model_raw, model_raw)
 
-         converter = SnapshotToTestCaseConverter(gemma_api_key=api_key if api_key else None, model=model)
+         converter = SnapshotToTestCaseConverter(gemma_api_key=api_key if api_key else None, model=model, enable_agent=enable_agent)
          snapshots = []
          urls = []
          loaded_snapshot_ids = []
@@ -3009,9 +3127,91 @@ def api_generate_test_cases():
          if not snapshots:
              return jsonify({"success": False, "error": "No valid snapshots found"}), 404
 
-         primary_snapshot = snapshots[-1]
+         # Merge elements from ALL snapshots so AI sees elements across multi-page flows.
+         # Keep the last snapshot's URL as the page.goto() starting point.
+         merged_elements = []
+         seen_keys = set()
+         for snap in snapshots:
+             for el in snap.get("elements", []):
+                 sel = el.get("selector", "")
+                 row_ctx = el.get("row_context", [])
+                 key = sel + '|' + '|'.join(str(c) for c in row_ctx) if row_ctx else sel
+                 if key not in seen_keys:
+                     seen_keys.add(key)
+                     merged_elements.append(el)
+         primary_snapshot = dict(snapshots[-1])
+         primary_snapshot["elements"] = merged_elements
+         primary_snapshot["total_elements"] = len(merged_elements)
          primary_url = urls[-1] if urls else active_sessions.get(session_id, {}).get("url", "")
-         suite = converter.convert_snapshot(primary_snapshot, primary_url, scenario=scenario, scenario_name=scenario_name)
+         print(f"[Merge] Merged {len(merged_elements)} elements from {len(snapshots)} snapshots, start URL: {primary_url}", flush=True)
+
+         # NEW: Handle selected_scenarios (from recommendation checkboxes)
+         selected_scenarios = data.get("selected_scenarios")
+         if selected_scenarios and isinstance(selected_scenarios, list) and len(selected_scenarios) > 0:
+             # Build suite with one test case per selected scenario
+             gem = converter.generator
+             analyzer = SnapshotAnalyzer(primary_snapshot)
+             suite_name = selected_scenarios[0].get("name", "Recommended Test Suite")
+             url_str = str(primary_url)
+             suite_id = f"suite_{hashlib.md5(str(url_str + str(selected_scenarios)).encode()).hexdigest()[:8]}"
+
+             suite = GeneratedTestSuite(
+                 suite_id=suite_id,
+                 name=suite_name,
+                 url=primary_url,
+                 total_elements=len(merged_elements)
+             )
+
+             # Rate-limit: cap at 20 scenarios to avoid RPM limit
+             MAX_BATCH = 20
+             total_scenarios = len(selected_scenarios)
+             if total_scenarios > MAX_BATCH:
+                 selected_scenarios = selected_scenarios[:MAX_BATCH]
+                 print(f"[Generate] Capped to {MAX_BATCH} scenarios (user selected {total_scenarios})", flush=True)
+
+             progress_info = {
+                 'total': len(selected_scenarios),
+                 'completed': 0,
+                 'failed': 0,
+                 'skipped': 0,
+                 'per_scenario': []
+             }
+
+             for i, sc in enumerate(selected_scenarios):
+                 sc_desc = sc.get("description", "").strip()
+                 sc_name = sc.get("name", "")
+                 if not sc_desc:
+                     progress_info['skipped'] += 1
+                     continue
+
+                 print(f"[Generate] Scenario {i+1}/{len(selected_scenarios)}: {sc_name}", flush=True)
+
+                 scenario_dict = gem._build_custom_scenario(sc_desc, analyzer, primary_url, sc_name)
+                 test_case = gem._generate_test_case(scenario_dict, analyzer, use_mock=False, enable_agent=enable_agent)
+
+                 if test_case:
+                     suite.test_cases.append(test_case)
+                     progress_info['completed'] += 1
+                     progress_info['per_scenario'].append({'name': sc_name, 'status': 'success'})
+                 else:
+                     progress_info['failed'] += 1
+                     progress_info['per_scenario'].append({'name': sc_name, 'status': 'failed'})
+
+                 # Delay between scenarios to respect RPM limits
+                 if i < len(selected_scenarios) - 1:
+                     time.sleep(1.5)
+
+             if enable_agent and gem.agent:
+                 suite.agent_stats = gem.agent.get_statistics()
+             else:
+                 suite.agent_stats = {
+                     'total_cases': 0, 'cases_refined': 0,
+                     'avg_initial_quality': 0.0, 'avg_final_quality': 0.0,
+                     'quality_improvement': 0.0, 'per_case_details': []
+                 }
+         else:
+             # Existing flow: single scenario string
+             suite = converter.convert_snapshot(primary_snapshot, primary_url, scenario=scenario, scenario_name=scenario_name)
 
          suite_data = suite.to_dict()
          suite_data["session_id"] = session_id
@@ -3021,6 +3221,8 @@ def api_generate_test_cases():
          suite_data["api_key_configured"] = bool(api_key)
          suite_data["template_id"] = template_id
          suite_data["template_name"] = template.name
+         if selected_scenarios and isinstance(selected_scenarios, list) and len(selected_scenarios) > 0:
+             suite_data["generation_progress"] = progress_info
 
          for idx, test_case in enumerate(suite_data.get("test_cases", [])):
              test_case["id"] = f"{suite_data['suite_id']}_test_{idx + 1}"
@@ -3091,12 +3293,19 @@ def api_generate_test_cases():
 
          generated_suites[suite_data["suite_id"]] = suite_data
 
+         # Include agent statistics if agent was used
+         agent_stats = None
+         if enable_agent and converter.generator.agent:
+             agent_stats = converter.generator.agent.get_statistics()
+         suite_data["agent_stats"] = agent_stats
+
          return jsonify({
              "success": True,
              "suite_id": suite_data["suite_id"],
              "suite": _suite_detail(suite_data),
              "test_cases": suite_data.get("test_cases", []),
-             "template_used": template.to_dict()
+             "template_used": template.to_dict(),
+             "agent_stats": agent_stats
          })
      except Exception as e:
          return jsonify({"success": False, "error": str(e)}), 500

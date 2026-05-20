@@ -1,0 +1,17 @@
+{
+  "session_id": "4493acc0",
+  "name": "Profile",
+  "created_at": "2026-05-18T16:58:09.778344",
+  "updated_at": "2026-05-18T16:59:02.961519",
+  "snapshot_ids": [
+    "snap_c433364ef7",
+    "snap_ff3d3e5f5b",
+    "snap_8d7da82da4",
+    "snap_bb331f3be8",
+    "snap_28be01798c"
+  ],
+  "total_snapshots": 5,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

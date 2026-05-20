@@ -1,0 +1,95 @@
+{
+  "suite_id": "suite_d67ae5b1",
+  "name": "SQL Injection Attempt",
+  "test_cases": [
+    {
+      "name": "SQL Injection Attempt",
+      "description": "Verifikasi keamanan input email dan password terhadap percobaan SQL injection.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "' OR '1'='1",
+          "expected": "",
+          "description": "Input SQL injection payload ke field Email"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "' OR '1'='1",
+          "expected": "",
+          "description": "Input SQL injection payload ke field Password"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('body')",
+          "value": "",
+          "expected": "keamanan",
+          "description": "Verifikasi keamanan sistem terhadap percobaan SQL injection"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_d67ae5b1_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# SQL Injection Attempt \u2014 Verifikasi keamanan input email dan password terhadap percobaan SQL injection.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Input SQL injection payload ke field Email\n    page.get_by_role('textbox', name='Email').fill('' OR '1'='1')\n\n    # Input SQL injection payload ke field Password\n    page.get_by_role('textbox', name='Password').fill('' OR '1'='1')\n\n    # Verifikasi keamanan sistem terhadap percobaan SQL injection\n"
+    },
+    {
+      "name": "XSS Attempt on Inputs",
+      "description": "Verifikasi bahwa input field tidak mengeksekusi script HTML/JS (Cross-Site Scripting).",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "<script>alert('XSS')</script>",
+          "expected": "",
+          "description": "Fill the Email input field with a script tag to test for XSS"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "",
+          "expected": "The script should be treated as plain text and not executed",
+          "description": "Verify that the input field does not execute the HTML/JS script"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "<script>alert('XSS')</script>",
+          "expected": "",
+          "description": "Input script XSS ke field Password"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_d67ae5b1_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# XSS Attempt on Inputs \u2014 Verifikasi bahwa input field tidak mengeksekusi script HTML/JS (Cross-Site Scripting).\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Fill the Email input field with a script tag to test for XSS\n    page.get_by_role('textbox', name='Email').fill('<script>alert('XSS')</script>')\n\n    # Verify that the input field does not execute the HTML/JS script\n    # Input script XSS ke field Password\n    page.get_by_role('textbox', name='Password').fill('<script>alert('XSS')</script>')\n"
+    }
+  ],
+  "created_at": "2026-05-19T16:08:02.471104",
+  "url": "https://stagging.convue.com/",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 4,
+  "total_test_cases": 2,
+  "captured_endpoints": [],
+  "session_id": "2e57637d",
+  "snapshot_ids": [
+    "snap_54a8bf27a8"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

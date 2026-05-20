@@ -1,0 +1,574 @@
+{
+  "suite_id": "suite_62a74a75",
+  "name": "Test Suite for 20627",
+  "test_cases": [
+    {
+      "name": "Form Submission",
+      "description": "Test filling out and submitting a form",
+      "steps": [
+        {
+          "action": "verify",
+          "target": "form",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify form is visible on page"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Name' })",
+          "value": "test_text",
+          "expected": null,
+          "description": "Fill text field: Name"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search Location (e.g. -7.342960, 112.763432)' })",
+          "value": "test_text",
+          "expected": null,
+          "description": "Fill text field: Search Location (e.g. -7.342960, 112.763432)"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search' })",
+          "value": "test_text",
+          "expected": null,
+          "description": "Fill text field: "
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Back' })",
+          "value": null,
+          "expected": "form_submitted",
+          "description": "Click Back button"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "functional",
+      "id": "suite_62a74a75_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Form Submission \u2014 Test filling out and submitting a form\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Verify form is visible on page\n    expect(page.locator(\"form\")).to_be_visible()\n\n    # Fill text field: Name\n    page.get_by_role('textbox', name='Name').fill('test_text')\n\n    # Fill text field: Search Location (e.g. -7.342960, 112.763432)\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('test_text')\n\n    # Fill text field: \n    page.get_by_role('textbox', name='Search').fill('test_text')\n\n    # Click Back button\n    page.get_by_role('button', name='Back').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    },
+    {
+      "name": "Form Validation",
+      "description": "Test form validation with empty fields and invalid data",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Back' })",
+          "value": null,
+          "expected": "validation_shown",
+          "description": "Click Back with empty fields"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Name' })",
+          "value": "!@#$%^&*()",
+          "expected": null,
+          "description": "Fill Name with special chars"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search Location (e.g. -7.342960, 112.763432)' })",
+          "value": "!@#$%^&*()",
+          "expected": null,
+          "description": "Fill Search Location (e.g. -7.342960, 112.763432) with special chars"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search' })",
+          "value": "!@#$%^&*()",
+          "expected": null,
+          "description": "Fill  with special chars"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Back' })",
+          "value": null,
+          "expected": null,
+          "description": "Submit with invalid data"
+        }
+      ],
+      "tags": [
+        "negative",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "negative",
+      "id": "suite_62a74a75_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Form Validation \u2014 Test form validation with empty fields and invalid data\n# Type: negative  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Click Back with empty fields\n    page.get_by_role('button', name='Back').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Fill Name with special chars\n    page.get_by_role('textbox', name='Name').fill('!@#$%^&*()')\n\n    # Fill Search Location (e.g. -7.342960, 112.763432) with special chars\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('!@#$%^&*()')\n\n    # Fill  with special chars\n    page.get_by_role('textbox', name='Search').fill('!@#$%^&*()')\n\n    # Submit with invalid data\n    page.get_by_role('button', name='Back').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    },
+    {
+      "name": "Input Field Interaction",
+      "description": "Test filling input fields and verifying placeholder labels",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Name' })",
+          "value": "test_value",
+          "expected": null,
+          "description": "Fill Name with test value"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Name' })",
+          "value": "",
+          "expected": null,
+          "description": "Clear Name field"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search Location (e.g. -7.342960, 112.763432)' })",
+          "value": "test_value",
+          "expected": null,
+          "description": "Fill Search Location (e.g. -7.342960, 112.763432) with test value"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search Location (e.g. -7.342960, 112.763432)' })",
+          "value": "",
+          "expected": null,
+          "description": "Clear Search Location (e.g. -7.342960, 112.763432) field"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search' })",
+          "value": "test_value",
+          "expected": null,
+          "description": "Fill Search with test value"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Search' })",
+          "value": "",
+          "expected": null,
+          "description": "Clear Search field"
+        }
+      ],
+      "tags": [
+        "ui",
+        "medium"
+      ],
+      "priority": "medium",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "ui",
+      "id": "suite_62a74a75_test_3",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Input Field Interaction \u2014 Test filling input fields and verifying placeholder labels\n# Type: ui  Priority: medium\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Fill Name with test value\n    page.get_by_role('textbox', name='Name').fill('test_value')\n\n    # Clear Name field\n    page.get_by_role('textbox', name='Name').fill('test_value')\n\n    # Fill Search Location (e.g. -7.342960, 112.763432) with test value\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('test_value')\n\n    # Clear Search Location (e.g. -7.342960, 112.763432) field\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('test_value')\n\n    # Fill Search with test value\n    page.get_by_role('textbox', name='Search').fill('test_value')\n\n    # Clear Search field\n    page.get_by_role('textbox', name='Search').fill('test_value')\n"
+    },
+    {
+      "name": "Navigation",
+      "description": "Test clicking navigation links",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: '3.86 GB' })",
+          "value": null,
+          "expected": "page_loaded",
+          "description": "Click link: 3.86 GB"
+        }
+      ],
+      "tags": [
+        "functional",
+        "medium"
+      ],
+      "priority": "medium",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "functional",
+      "id": "suite_62a74a75_test_4",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Navigation \u2014 Test clicking navigation links\n# Type: functional  Priority: medium\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Click link: 3.86 GB\n    page.get_by_role('link', name='3.86 GB').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    },
+    {
+      "name": "Link Interaction Chain",
+      "description": "Test clicking multiple links sequentially",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: '3.86 GB' })",
+          "value": null,
+          "expected": "page_loaded",
+          "description": "Click link: 3.86 GB"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": null,
+          "expected": "loaded",
+          "description": "Wait for page to load"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('button.btn-action:has(i.fa-envelope)')",
+          "value": null,
+          "expected": "page_loaded",
+          "description": "Click link: envelope"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": null,
+          "expected": "loaded",
+          "description": "Wait for page to load"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('button.btn-action:has(i.fa-comments)')",
+          "value": null,
+          "expected": "navigation_complete",
+          "description": "Click link: comments"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": null,
+          "expected": "loaded",
+          "description": "Wait for page to load"
+        }
+      ],
+      "tags": [
+        "functional",
+        "medium"
+      ],
+      "priority": "medium",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "functional",
+      "id": "suite_62a74a75_test_5",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Link Interaction Chain \u2014 Test clicking multiple links sequentially\n# Type: functional  Priority: medium\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Click link: 3.86 GB\n    page.get_by_role('link', name='3.86 GB').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for page to load\n    # Click link: envelope\n    page.locator('button.btn-action:has(i.fa-envelope)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for page to load\n    # Click link: comments\n    page.locator('button.btn-action:has(i.fa-comments)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for page to load\n"
+    },
+    {
+      "name": "Element Visibility",
+      "description": "Test that all key elements are visible on page",
+      "steps": [
+        {
+          "action": "verify",
+          "target": "getByRole('button', { name: 'Back' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('button', { name: 'Create' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('button.btn-action:has-text(\"chat\")')",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('button.btn-action:has(i.fa-align-left)')",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('link', { name: '3.86 GB' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify A is visible"
+        }
+      ],
+      "tags": [
+        "smoke",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "smoke",
+      "id": "suite_62a74a75_test_6",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Element Visibility \u2014 Test that all key elements are visible on page\n# Type: smoke  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Verify BUTTON is visible\n    expect(page.get_by_role('button', name='Back')).to_be_visible()\n\n    # Verify BUTTON is visible\n    expect(page.get_by_role('button', name='Create')).to_be_visible()\n\n    # Verify BUTTON is visible\n    expect(page.locator('button.btn-action:has-text(\"chat\")')).to_be_visible()\n\n    # Verify BUTTON is visible\n    expect(page.locator('button.btn-action:has(i.fa-align-left)')).to_be_visible()\n\n    # Verify A is visible\n    expect(page.get_by_role('link', name='3.86 GB')).to_be_visible()\n"
+    },
+    {
+      "name": "Button & Link Interaction",
+      "description": "Test clicking various buttons and links on page",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Back' })",
+          "value": null,
+          "expected": "clicked",
+          "description": "Click Back"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Create' })",
+          "value": null,
+          "expected": "clicked",
+          "description": "Click Create"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('button.btn-action:has-text(\"chat\")')",
+          "value": null,
+          "expected": "clicked",
+          "description": "Click chat"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('button.btn-action:has(i.fa-align-left)')",
+          "value": null,
+          "expected": "clicked",
+          "description": "Click align left"
+        }
+      ],
+      "tags": [
+        "functional",
+        "medium"
+      ],
+      "priority": "medium",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "functional",
+      "id": "suite_62a74a75_test_7",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Button & Link Interaction \u2014 Test clicking various buttons and links on page\n# Type: functional  Priority: medium\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Click Back\n    page.get_by_role('button', name='Back').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Click Create\n    page.get_by_role('button', name='Create').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Click chat\n    page.locator('button.btn-action:has-text(\"chat\")').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Click align left\n    page.locator('button.btn-action:has(i.fa-align-left)').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "description": "Test navigating through sidebar menu items",
+      "steps": [
+        {
+          "action": "click",
+          "target": "a.q-item:has-text('Maintenance')",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to Maintenance"
+        },
+        {
+          "action": "click",
+          "target": "a.q-item:has-text('Manage Groups')",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to Manage Groups"
+        },
+        {
+          "action": "click",
+          "target": "a.q-item:has-text('Manage Holidays')",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to Manage Holidays"
+        },
+        {
+          "action": "click",
+          "target": "locator(\"a:nth-child(2) > .q-item__section i\").first",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to Manage Projects"
+        },
+        {
+          "action": "click",
+          "target": "a.q-item:has-text('Manage Users')",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to Manage Users"
+        },
+        {
+          "action": "click",
+          "target": "a.q-item:has-text('Support Tickets')",
+          "value": null,
+          "expected": null,
+          "description": "Navigate to Support Tickets"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "functional",
+      "id": "suite_62a74a75_test_8",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Sidebar Navigation \u2014 Test navigating through sidebar menu items\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Navigate to Maintenance\n    page.locator(\"a.q-item:has-text('Maintenance')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Groups\n    page.locator(\"a.q-item:has-text('Manage Groups')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Holidays\n    page.locator(\"a.q-item:has-text('Manage Holidays')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Projects\n    page.locator(\"a:nth-child(2) > .q-item__section i\").first.click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Users\n    page.locator(\"a.q-item:has-text('Manage Users')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Support Tickets\n    page.locator(\"a.q-item:has-text('Support Tickets')\").click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    }
+  ],
+  "created_at": "2026-05-20T09:20:55.491236",
+  "url": "https://stagging.convue.com/manage_project/20627",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 73,
+  "total_test_cases": 8,
+  "captured_endpoints": [
+    {
+      "path": "/api/project/fetch_by_id",
+      "method": "POST",
+      "count": 9,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:21:02.135618"
+    },
+    {
+      "path": "/api/project/fetch_list_available",
+      "method": "POST",
+      "count": 6,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:39.065813"
+    },
+    {
+      "path": "/api/user/fetch_my_profile",
+      "method": "POST",
+      "count": 4,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:39.066522"
+    },
+    {
+      "path": "/api/company/fetch_list_my_company",
+      "method": "POST",
+      "count": 3,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:39.067588"
+    },
+    {
+      "path": "/api/project/fetch_list_my_project",
+      "method": "POST",
+      "count": 3,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:39.098945"
+    },
+    {
+      "path": "/api/plot/generate_report_data_v5",
+      "method": "POST",
+      "count": 2,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:57.404837"
+    },
+    {
+      "path": "/api/project/create",
+      "method": "POST",
+      "count": 2,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:19:54.279857"
+    },
+    {
+      "path": "/api/captcha/config",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:38.122070"
+    },
+    {
+      "path": "/api/company/check_domain_access",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:38.122859"
+    },
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:50.039239"
+    },
+    {
+      "path": "/api/group/fetch_list_enabled",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:51.943476"
+    },
+    {
+      "path": "/api/plot/fetch_list_enabled_result_dashboard",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:51.944596"
+    },
+    {
+      "path": "/api/coordinate/fetch_list_enabled",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:52.041317"
+    },
+    {
+      "path": "/api/camera/fetch_qrcode_without_token",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:17:52.742448"
+    },
+    {
+      "path": "/api/report/fetch_timezone",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:18:07.320596"
+    },
+    {
+      "path": "/api/user/fetch_list_enabled_for_project",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:18:07.341130"
+    },
+    {
+      "path": "/api/company/fetch_list_enabled",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:18:31.784085"
+    },
+    {
+      "path": "/api/sensor/upload_sensor_file",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:19:14.488825"
+    },
+    {
+      "path": "/api/project/save_work_day",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:15.859481"
+    },
+    {
+      "path": "/api/user/add_or_update_user_to_project",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:23.137757"
+    },
+    {
+      "path": "/api/coordinate/create_or_update_project_coordinate",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:37.094963"
+    },
+    {
+      "path": "/api/project/fetch_user_ftp_by_id",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-19T16:20:53.563640"
+    }
+  ],
+  "session_id": "22725633",
+  "snapshot_ids": [
+    "snap_489422626c",
+    "snap_d97a4acc77",
+    "snap_e75fcd792a",
+    "snap_f847210f63",
+    "snap_15cf1f0cf2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

@@ -7,10 +7,13 @@ Parses snapshots, analyzes UI patterns, and generates ConVue-compatible test cas
 
 import json
 import re
+import time
 from typing import List, Dict, Optional, Any, Tuple
 from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib
+
+from .logging_config import logger, LogCollector
 
 
 
@@ -576,16 +579,19 @@ class SnapshotAnalyzer:
 class TestCaseGenerator:
     """Generates test cases from snapshots"""
 
-    def __init__(self, gemma_api_key: Optional[str] = None, model: str = "google/gemma-4-31b-it:free"):
+    def __init__(self, gemma_api_key: Optional[str] = None, model: str = "google/gemma-4-31b-it:free", enable_agent: bool = True):
         """Initialize test case generator
         
         Args:
             gemma_api_key: API key for Gemma 4 (optional for mock mode)
             model: OpenRouter model identifier
+            enable_agent: Use agentic loop for test generation refinement (default True)
         """
         self.gemma_api_key = gemma_api_key
         self.model = model
         self.api_endpoint = "https://openrouter.ai/api/v1/chat/completions"
+        self.enable_agent = enable_agent
+        self.agent = None  # Will be lazy-initialized when needed
 
     def _extract_edit_fields(self, text: str) -> list:
         fields = []
@@ -675,11 +681,10 @@ class TestCaseGenerator:
     def _fix_target_locator(target: str, elements: List[Dict], desc: str = "") -> str:
         """Replace AI-generated locator selector with correct one from element data.
         
-        Prioritizes:
-        1. Exact selector match
-        2. Text content match (for has-text buttons like edit/delete)
-        3. Tooltip match (for icon buttons)
-        4. Row context + description matching
+        Corrects when AI guesses wrong selectors (e.g. fa-trash instead of has-text("delete"),
+        button.btn-edit instead of has-text("edit"), fa-ftp instead of fa-upload).
+        
+        Uses scoring: text/tooltip match (+3), action keyword match (+2), row match (+2).
         """
         if not target:
             return target
@@ -689,18 +694,143 @@ class TestCaseGenerator:
                 return target
             target = f"page.locator('{target}')"
             was_wrapped = True
-        
-        # Find the LAST .locator('...') in target
-        matches = list(re.finditer(r"\\.locator\\(['\"]([^'\"]+)['\"]\\)", target))
+        # Find the LAST .locator('...') in target (the button locator, not the row 'tr' locator)
+        matches = list(re.finditer(r"\.locator\('([^']+)'\)", target))
+        if not matches:
+            matches = list(re.finditer(r'\.locator\("([^"]+)"\)', target))
         if not matches:
             return TestCaseGenerator._unwrap_target(target, was_wrapped)
+        last_m = matches[-1]
+        current_sel = last_m.group(1)
+        start, end = last_m.start(), last_m.end()
+        # Extract row value from filter(has_text='X')
+        row_match = re.search(r"filter\(has_text=['\"]([^'\"]+)['\"]\)", target)
+        row_val = row_match.group(1).strip().lower() if row_match else ""
+        # Build candidates from button.btn-action elements only
+        candidates = []
+        for e in elements:
+            pw = e.get("pw", {})
+            pw_val = list(pw.values())[0] if pw else ""
+            raw_sel = TestCaseGenerator._extract_locator_selector(pw_val)
+            if not raw_sel or not raw_sel.startswith("button.btn-action"):
+                continue
+            tip = (e.get("tooltip_text", "") or "").lower()
+            txt = (e.get("text_content", "") or "").strip().lower()
+            row_ctx = e.get("row_context", [])
+            # Exact match: AI already has the right selector
+            if raw_sel == current_sel:
+                return TestCaseGenerator._unwrap_target(target, was_wrapped)
+            # Score this element
+            score = 0
+            if desc:
+                dl = desc.lower()
+                # Text content in description (e.g. "edit" in "Klik edit untuk Aldi")
+                if txt and txt in dl:
+                    score += 3
+                # Tooltip in description (e.g. "change" in "Klik change")
+                if tip and tip in dl:
+                    score += 3
+                # Action keyword matching (Indonesian → English tooltip)
+                if tip == "delete" and any(w in dl for w in ["hapus", "delete", "remove", "trash"]):
+                    score += 2
+                if tip == "change" and any(w in dl for w in ["edit", "ubah", "ganti", "change"]):
+                    score += 2
+                if tip == "upload data file" and any(w in dl for w in ["upload", "unggah", "ftp"]):
+                    score += 2
+                if tip == "copy data" and any(w in dl for w in ["copy", "salin", "duplicate", "kopi"]):
+                    score += 2
+            # Row matching
+            if row_val and any(row_val in str(c).lower() for c in row_ctx):
+                score += 2
+            candidates.append((score, raw_sel, tip))
+        if candidates:
+            candidates.sort(key=lambda x: -x[0])
+            best_score, best_sel, best_tip = candidates[0]
+            if best_score > 0 and best_sel != current_sel:
+                result = target[:start] + f".locator('{best_sel}')" + target[end:]
+                return TestCaseGenerator._unwrap_target(result, was_wrapped)
+        # Fallback: text/tooltip matching for non-row elements
+        tip_to_sel = {}
+        text_to_sel = {}
+        for e in elements:
+            pw = e.get("pw", {})
+            pw_val = list(pw.values())[0] if pw else ""
+            sel = TestCaseGenerator._extract_locator_selector(pw_val)
+            if not sel or not sel.startswith("button.btn-action"):
+                continue
+            tip = e.get("tooltip_text", "")
+            if tip:
+                tip_to_sel[tip.lower()] = sel
+            txt = e.get("text_content", "").strip().lower()
+            if txt:
+                text_to_sel[txt] = sel
+        all_sels = set(tip_to_sel.values()) | set(text_to_sel.values())
+        if current_sel in all_sels:
+            return TestCaseGenerator._unwrap_target(target, was_wrapped)
+        if desc:
+            desc_lower = desc.lower()
+            for tip_lower, correct_sel in tip_to_sel.items():
+                if tip_lower in desc_lower and current_sel != correct_sel:
+                    result = target[:start] + f".locator('{correct_sel}')" + target[end:]
+                    return TestCaseGenerator._unwrap_target(result, was_wrapped)
+            for txt, correct_sel in text_to_sel.items():
+                if txt in desc_lower and current_sel != correct_sel:
+                    result = target[:start] + f".locator('{correct_sel}')" + target[end:]
+                    return TestCaseGenerator._unwrap_target(result, was_wrapped)
+        return TestCaseGenerator._unwrap_target(target, was_wrapped)
         
         last_m = matches[-1]
         current_sel = last_m.group(1)
         start, end = last_m.start(), last_m.end()
         
+        # REJECT fake selectors that don't exist in snapshot (e.g. fa-ftp when only fa-users exists)
+        if current_sel not in valid_selectors:
+            # Check if this looks like a fake icon class (e.g. has(i.fa-xxx) where fa-xxx doesn't exist)
+            if "has(i.fa-" in current_sel:
+                icon_match = re.search(r"has\(i\.fa-([a-z-]+)\)", current_sel)
+                if icon_match:
+                    # Try to find the BEST matching button by scoring description vs button attributes
+                    candidates = []
+                    desc_lower = (desc or "").lower()
+                    
+                    for e in elements:
+                        pw = e.get("pw", {})
+                        pw_val = list(pw.values())[0] if pw else ""
+                        raw_sel = TestCaseGenerator._extract_locator_selector(pw_val)
+                        if not raw_sel or not raw_sel.startswith("button.btn-action"):
+                            continue
+                        
+                        score = 0
+                        tip = (e.get("tooltip_text", "") or "").lower()
+                        txt = (e.get("text_content", "") or "").strip().lower()
+                        
+                        # Strong match: tooltip contains description text
+                        if tip and tip in desc_lower:
+                            score += 10
+                        # Medium match: description contains tooltip
+                        if tip and any(word in desc_lower for word in tip.split()):
+                            score += 5
+                        # Weak match: just has an icon button
+                        if "has(i.fa-" in raw_sel:
+                            score += 1
+                        
+                        candidates.append((score, raw_sel))
+                    
+                    if candidates:
+                        candidates.sort(key=lambda x: -x[0])
+                        best_score, best_sel = candidates[0]
+                        if best_sel:
+                            result = target[:start] + f".locator('{best_sel}')" + target[end:]
+                            return TestCaseGenerator._unwrap_target(result, was_wrapped)
+                # If no fallback, return the original (will show error in test)
+                return TestCaseGenerator._unwrap_target(target, was_wrapped)
+        
+        # Perfect match
+        if current_sel in valid_selectors:
+            return TestCaseGenerator._unwrap_target(target, was_wrapped)
+        
         # Extract row value from filter(has_text='...')
-        row_match = re.search(r"filter\\(has_text=[\'\"]([ ^ '\"]+)[\'\"]\\)\\)", target)
+        row_match = re.search(r"filter\(has_text=['\"]([^'\"]+)['\"]\)", target)
         row_val = row_match.group(1).strip().lower() if row_match else ""
         
         # Build scoring candidates
@@ -715,10 +845,6 @@ class TestCaseGenerator:
             tip = (e.get("tooltip_text", "") or "").lower()
             txt = (e.get("text_content", "") or "").strip().lower()
             row_ctx = e.get("row_context", [])
-            
-            # Perfect match
-            if raw_sel == current_sel:
-                return TestCaseGenerator._unwrap_target(target, was_wrapped)
             
             score = 0
             desc_lower = (desc or "").lower()
@@ -866,7 +992,8 @@ class TestCaseGenerator:
         return result
 
     def _build_custom_scenario(self, scenario_text: str, analyzer: SnapshotAnalyzer, url: str, scenario_name: Optional[str] = None) -> Dict[str, Any]:
-        relevant = self._filter_elements_by_scenario(analyzer.elements[:25], scenario_text)
+        # Search through ALL elements for ones relevant to the scenario, not just first 25
+        relevant = self._filter_elements_by_scenario(analyzer.elements, scenario_text)
         return {
             "name": scenario_name if scenario_name else self._summarize_scenario_title(scenario_text),
             "description": scenario_text,
@@ -881,7 +1008,8 @@ class TestCaseGenerator:
                               url: str = "", 
                               use_mock: bool = True,
                               custom_scenario: Optional[str] = None,
-                              scenario_name: Optional[str] = None) -> GeneratedTestSuite:
+                              scenario_name: Optional[str] = None,
+                              enable_agent: Optional[bool] = None) -> GeneratedTestSuite:
         """Generate test cases from a snapshot
         
         Args:
@@ -890,10 +1018,14 @@ class TestCaseGenerator:
             use_mock: Use mock responses for testing
             custom_scenario: Optional user-written scenario description to guide generation
             scenario_name: Optional explicit name for the test case
+            enable_agent: Use agentic loop for refinement (overrides default, None = use self.enable_agent)
             
         Returns:
             GeneratedTestSuite with test cases
         """
+        # Use parameter if provided, otherwise use instance setting
+        agent_enabled = enable_agent if enable_agent is not None else self.enable_agent
+        
         analyzer = SnapshotAnalyzer(snapshot)
         
         if custom_scenario:
@@ -901,8 +1033,9 @@ class TestCaseGenerator:
         else:
             scenarios = analyzer.generate_scenarios(url=url)
         
-        # Generate suite ID
-        suite_id = f"suite_{hashlib.md5(str(url + (custom_scenario or '')).encode()).hexdigest()[:8]}"
+        # Generate suite ID - handle url as string or list
+        url_str = str(url) if isinstance(url, str) else str(url[0]) if isinstance(url, list) and len(url) > 0 else "unknown"
+        suite_id = f"suite_{hashlib.md5(str(url_str + (custom_scenario or '')).encode()).hexdigest()[:8]}"
         
         # Create test suite
         name = scenario_name if scenario_name else (
@@ -925,9 +1058,23 @@ class TestCaseGenerator:
         
         # Generate test cases from scenarios
         for scenario in scenarios:
-            test_case = self._generate_test_case(scenario, analyzer, use_mock)
+            test_case = self._generate_test_case(scenario, analyzer, use_mock, enable_agent=agent_enabled)
             if test_case:
                 suite.test_cases.append(test_case)
+        
+        # Attach agent statistics if agent was used
+        if agent_enabled and self.agent is not None:
+            suite.agent_stats = self.agent.get_statistics()
+        else:
+            # No agent used - set minimal stats
+            suite.agent_stats = {
+                'total_cases': 0,
+                'cases_refined': 0,
+                'avg_initial_quality': 0.0,
+                'avg_final_quality': 0.0,
+                'quality_improvement': 0.0,
+                'per_case_details': []
+            }
         
         return suite
 
@@ -938,15 +1085,22 @@ class TestCaseGenerator:
         Builds a detailed prompt with all element data for intelligent test generation.
         Falls back to mock generation on API failure.
         """
+        print(f"[AI] _ai_generate_test_case ENTERED api_key={'set' if self.gemma_api_key else 'NONE'} scenario={scenario.get('name','?')}", flush=True)
         if not self.gemma_api_key:
+            print(f"[AI] No API key, returning None", flush=True)
             return None
 
         elements_desc = []
         is_user_scenario = scenario.get("user_scenario", False)
 
-        relevant_elements = scenario.get("elements", analyzer.elements[:25])
+        # For user scenarios, use scenario.elements which was already filtered by _build_custom_scenario
+        # For standard scenarios, use all elements so filtering can find relevant ones
+        if is_user_scenario:
+            relevant_elements = scenario.get("elements", analyzer.elements)
+        else:
+            relevant_elements = scenario.get("elements", analyzer.elements)
         if not relevant_elements:
-            relevant_elements = analyzer.elements[:25]
+            relevant_elements = analyzer.elements
         # Apply filtering for user scenarios to reduce noise
         if is_user_scenario:
             scenario_text = scenario.get("description") or ""
@@ -1039,21 +1193,25 @@ Available sidebar items:
 ## MANDATORY RULES
 - You MUST create ONE step for EACH action mentioned in the user scenario. No more, no less.
 - NEVER create a step for any element whose text does not appear in the user scenario above.
+- NEVER invent or fabricate icon classes, selectors, or elements that are NOT listed in the available elements below. 
+- If a specific button/element is requested (e.g. "fa-ftp") but does NOT appear in the available elements list, SKIP that step. Do NOT make up a selector.
 - For "ganti <field> menjadi <value>": the value is the word AFTER "menjadi" (e.g. "menjadi Aldi" → value="Aldi")
 - ORDER of steps MUST match the order of actions in the user scenario.
 - DO NOT add clicks on unrelated buttons like "Testing Project Auto Updated" or "Company Aldy" or "Dika".
 - Each element shows `→ locator: <value>`. Copy that value EXACTLY. Do NOT modify or derive your own selector.
 - If `→ locator:` starts with `page.`, use it AS-IS (already a complete Playwright expression, e.g. `page.get_by_role('link', name='...')`)
+- If `→ locator:` starts with `locator(`, use it AS-IS (already a special Playwright expression, e.g. `locator("a:nth-child(2)").first`)
 - Otherwise, wrap the value in `page.locator('...')` (e.g. `→ locator: button.btn-action:has(i.fa-copy)` → `page.locator('button.btn-action:has(i.fa-copy)')`)
 - When multiple buttons have the same text, use the `row:` info to pick the right one (e.g. `row: Project Aldi` for "milik Aldi").
 - For row context: `page.locator('tr').filter(has_text='Aldi').locator('{{locator_value}}')`
   Example: → locator: button.btn-action:has(i.fa-copy) → page.locator('tr').filter(has_text='Aldi').locator('button.btn-action:has(i.fa-copy)')
-- For sidebar navigation: match the label in SIDEBAR ICONS section and use its locator.
+- For sidebar navigation: match the label in SIDEBAR ICONS section and copy its locator value exactly (if it starts with `locator(` or `page.`, use AS-IS; otherwise wrap in `page.locator('...')`)
 - CRITICAL SYNTAX RULES (Python Playwright syntax ONLY):
   - Use `has_text='Value'` (Python snake_case) — NOT `{{ hasText: 'Value' }}`
   - Use single quotes for `.locator('...')` and `filter(has_text='...')`
   - NEVER generate JavaScript-style `filter({{ hasText: ... }})`"""
 
+        print(f"[AI] Building prompt with {len(elements_desc)} elements...", flush=True)
         prompt = f"""You are a QA test engineer generating Playwright test steps.
 
 User scenario:
@@ -1069,11 +1227,13 @@ Return ONLY valid JSON. No markdown, no code fences:
 ]}}"""
         import urllib.request
         import ssl
+        print(f"[AI] Setting up SSL context...", flush=True)
         try:
             import certifi
             ssl_context = ssl.create_default_context(cafile=certifi.where())
-        except ImportError:
+        except Exception:
             ssl_context = ssl.create_default_context()
+        print(f"[AI] SSL context OK, building request...", flush=True)
         payload = json.dumps({
             "model": self.model,
             "messages": [
@@ -1081,7 +1241,7 @@ Return ONLY valid JSON. No markdown, no code fences:
                 {"role": "user", "content": prompt}
             ],
             "temperature": 0.7,
-            "max_tokens": 1500
+            "max_tokens": 8192
         }).encode()
         req = urllib.request.Request(
             self.api_endpoint,
@@ -1094,11 +1254,11 @@ Return ONLY valid JSON. No markdown, no code fences:
         )
         import sys
         import time
-        max_retries = 3
+        max_retries = 2
         for attempt in range(max_retries):
             print(f"[AI] Calling OpenRouter model={self.model} api_key={'set' if self.gemma_api_key else 'NONE'} attempt={attempt+1}/{max_retries}", flush=True)
             try:
-                resp = urllib.request.urlopen(req, timeout=30, context=ssl_context)
+                resp = urllib.request.urlopen(req, timeout=60, context=ssl_context)
                 body = json.loads(resp.read().decode())
                 raw = body["choices"][0]["message"]["content"]
                 raw = raw.strip()
@@ -1107,6 +1267,11 @@ Return ONLY valid JSON. No markdown, no code fences:
                     if raw.startswith("json"):
                         raw = raw[4:]
                 raw = raw.strip()
+                start = raw.find('{')
+                end = raw.rfind('}')
+                if start != -1 and end > start:
+                    raw = raw[start:end+1]
+                raw = re.sub(r',\s*([\]}])', r'\1', raw)
                 data = json.loads(raw)
                 tc = TestCase(
                     name=data.get("name", scenario["name"]),
@@ -1133,30 +1298,188 @@ Return ONLY valid JSON. No markdown, no code fences:
                     print(f"[AI] Success: generated {len(tc.steps)} steps", flush=True)
                     return tc
             except urllib.error.HTTPError as e:
-                print(f"[AI] HTTP Error {e.code}: {e.reason}", flush=True)
-                if e.code == 502 and attempt < max_retries - 1:
-                    wait = (attempt + 1) * 3
+                err_body = e.read().decode()[:500]
+                print(f"[AI] HTTP Error {e.code}: {e.reason} | {err_body}", flush=True)
+                if e.code in (500, 502, 503, 504, 429) and attempt < max_retries - 1:
+                    wait = (attempt + 1) * 5
                     print(f"[AI] Retrying in {wait}s...", flush=True)
                     time.sleep(wait)
                     continue
             except Exception as e:
                 print(f"[AI] Error: {e}", flush=True)
                 if attempt < max_retries - 1:
-                    wait = (attempt + 1) * 3
+                    wait = (attempt + 1) * 5
                     time.sleep(wait)
                     continue
                 break
+            return None
+
+    def _ai_generate_recommendations(self, elements: List[Dict], url: str = "",
+                                     page_structure: Optional[Dict] = None) -> Optional[List[Dict]]:
+        """Use AI to generate smart scenario recommendations from snapshot elements.
+        
+        Args:
+            elements: Merged list of element dicts from all snapshots
+            url: Page URL
+            page_structure: Page structure analysis dict
+            
+        Returns:
+            List of scenario recommendation dicts or None on failure
+        """
+        if not self.gemma_api_key or not elements:
+            return None
+
+        # Build full element summary grouped by type (no limits — Gemma 4 has unlimited TPM)
+        buttons = []
+        inputs = []
+        links = []
+        other = []
+        for e in elements:
+            tag = (e.get("tag_name") or "").upper()
+            text = (e.get("text_content") or "").strip()[:60]
+            tooltip = e.get("tooltip_text", "")
+            selector = e.get("selector", "")[:80]
+            pw = e.get("pw", {})
+            pw_str = list(pw.values())[0] if pw else ""
+            desc = f'"{text}"' if text else selector
+            if tooltip:
+                desc += f" ({tooltip})"
+            entry = f"  {desc} → {selector}"
+            if tag in ("BUTTON", "A") or pw_str:
+                buttons.append(entry)
+            elif tag in ("INPUT", "TEXTAREA", "SELECT"):
+                inputs.append(entry)
+            elif tag == "A":
+                links.append(entry)
+            else:
+                other.append(entry)
+
+        summary_parts = []
+        if buttons:
+            summary_parts.append(f"## Buttons & Actions ({len(buttons)}):\n" + "\n".join(buttons))
+        if inputs:
+            summary_parts.append(f"\n## Inputs & Fields ({len(inputs)}):\n" + "\n".join(inputs))
+        if links:
+            summary_parts.append(f"\n## Links ({len(links)}):\n" + "\n".join(links))
+        if other:
+            summary_parts.append(f"\n## Other Elements ({len(other)}):\n" + "\n".join(other))
+        if page_structure:
+            struct = ", ".join(f"{k}={v}" for k, v in page_structure.items() if isinstance(v, int))
+            summary_parts.append(f"\n## Page Structure: {struct}")
+
+        element_summary = "\n".join(summary_parts)
+        url_display = url or "unknown"
+
+        num_elements = len(elements)
+        suggested_count = max(15, min(num_elements // 2, 40))
+        prompt = f"""You are a QA engineer analyzing a web page snapshot. Based on the elements below, suggest {suggested_count} relevant test scenarios that would provide good test coverage.
+
+Page URL: {url_display}
+
+Available page elements:
+{element_summary}
+
+For each scenario, consider:
+1. What user flows are possible? (e.g. form submit, navigation, search, CRUD operations)
+2. What edge cases should be tested? (e.g. empty fields, validation errors)
+3. What UI elements can be verified? (e.g. headings, button states)
+
+Return ONLY valid JSON array (no markdown, no code fences):
+[{{"name": "short scenario name", "description": "what to test (1 sentence, in Indonesian)", "type": "functional|negative|ui|smoke", "priority": "high|medium|low"}}]
+
+Guidelines:
+- Name should be short and descriptive (max 40 chars)
+- Description in Indonesian, brief (max 120 chars)
+- Priority: high for core user flows, medium for secondary, low for edge cases
+- Type: functional for workflows, negative for error paths, ui for UI verification, smoke for basic checks
+- Cover different aspects: don't suggest 5 form scenarios if the page has diverse elements
+- If there are table rows with data (e.g. user names, projects), suggest CRUD scenarios like "Edit Project" or "Delete User"
+- Let the page elements guide the count — more elements means more scenarios needed.
+- Do NOT abbreviate or truncate any entries. Return the COMPLETE JSON array."""
+
+        import urllib.request
+        import ssl
+        try:
+            import certifi
+            ssl_context = ssl.create_default_context(cafile=certifi.where())
+        except ImportError:
+            ssl_context = ssl.create_default_context()
+        payload = json.dumps({
+            "model": self.model,
+            "messages": [
+                {"role": "user", "content": f"You are a QA engineer analyzing page elements to suggest test scenarios. Return ONLY valid JSON.\n\n{prompt}"}
+            ],
+            "temperature": 0.8,
+            "max_tokens": 8192
+        }).encode()
+        req = urllib.request.Request(
+            self.api_endpoint,
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {self.gemma_api_key}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": "https://convue-test-engine.local",
+            }
+        )
+        import time
+        max_retries = 3
+        for attempt in range(max_retries):
+            print(f"[AI-Rec] Calling OpenRouter model={self.model} attempt={attempt+1}/{max_retries}", flush=True)
+            try:
+                resp = urllib.request.urlopen(req, timeout=60, context=ssl_context)
+                body = json.loads(resp.read().decode())
+                raw = body["choices"][0]["message"]["content"]
+                raw = raw.strip()
+                if raw.startswith("```"):
+                    raw = raw.split("```")[1]
+                    if raw.startswith("json"):
+                        raw = raw[4:]
+                raw = raw.strip()
+                # Try to extract JSON array if there's extra text
+                start = raw.find('[')
+                end = raw.rfind(']')
+                if start != -1 and end > start:
+                    raw = raw[start:end+1]
+                # Remove trailing commas before ] or }
+                import re
+                raw = re.sub(r',\s*([\]}])', r'\1', raw)
+                try:
+                    scenarios = json.loads(raw)
+                except json.JSONDecodeError as je:
+                    print(f"[AI-Rec] JSON parse error: {je}", flush=True)
+                    print(f"[AI-Rec] Raw (first 300): {raw[:300]}", flush=True)
+                    return None  # Model returned bad JSON, fallback to hardcoded
+                if isinstance(scenarios, list) and len(scenarios) > 0:
+                    print(f"[AI-Rec] Generated {len(scenarios)} recommendations", flush=True)
+                    return scenarios
+                print(f"[AI-Rec] Empty response", flush=True)
+                return None
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode()[:500]
+                print(f"[AI-Rec] HTTP Error {e.code}: {e.reason} | {err_body}", flush=True)
+                if e.code in (500, 502, 503, 504, 429) and attempt < max_retries - 1:
+                    time.sleep((attempt + 1) * 5)
+                    continue
+                return None
+            except Exception as e:
+                print(f"[AI-Rec] Error: {e}", flush=True)
+                if attempt < max_retries - 1:
+                    time.sleep((attempt + 1) * 5)
+                    continue
+                return None
         return None
 
     def _generate_test_case(self, scenario: Dict[str, Any], 
                            analyzer: SnapshotAnalyzer,
-                           use_mock: bool = True) -> Optional[TestCase]:
+                           use_mock: bool = True,
+                           enable_agent: bool = True) -> Optional[TestCase]:
         """Generate a single test case from a scenario
         
         Args:
             scenario: Scenario data
             analyzer: Snapshot analyzer
             use_mock: Use mock responses
+            enable_agent: Use agentic loop for user scenarios (optional refinement)
             
         Returns:
             Generated TestCase or None
@@ -1170,12 +1493,25 @@ Return ONLY valid JSON. No markdown, no code fences:
             url=scenario.get("url", "")
         )
         
-        # For user-written scenarios, try AI first, fall back to deterministic parser
+        # For user-written scenarios, use agent if enabled, otherwise use original method
         if scenario.get("user_scenario"):
-            if not use_mock:
-                ai_test_case = self._ai_generate_test_case(scenario, analyzer)
+            if not use_mock and self.gemma_api_key:
+                # Try agent-based generation if enabled
+                if enable_agent:
+                    ai_test_case = self._generate_with_agent(scenario, analyzer)
+                else:
+                    # Original single-call approach (Opsi A)
+                    try:
+                        ai_test_case = self._ai_generate_test_case(scenario, analyzer)
+                    except Exception as e:
+                        import traceback
+                        print(f"[AI] CRASH in _ai_generate_test_case: {e}", flush=True)
+                        traceback.print_exc()
+                        ai_test_case = None
+                
                 if ai_test_case and ai_test_case.steps:
                     test_case.steps = ai_test_case.steps
+            
             if not test_case.steps:
                 test_case.steps = self._generate_user_scenario_steps(scenario, analyzer)
         elif scenario["name"] == "Form Submission":
@@ -1202,6 +1538,24 @@ Return ONLY valid JSON. No markdown, no code fences:
             test_case.steps = self._generate_visibility_steps(analyzer)
         
         return test_case
+    
+    def _generate_with_agent(self, scenario: Dict[str, Any], 
+                            analyzer: SnapshotAnalyzer) -> Optional[TestCase]:
+        """Generate test case using agentic loop with refinement
+        
+        Args:
+            scenario: Scenario data
+            analyzer: Snapshot analyzer
+            
+        Returns:
+            TestCase with automatic refinement or None
+        """
+        # Lazy initialize agent
+        if self.agent is None:
+            self.agent = TestCaseAgent(self.gemma_api_key, self.model)
+        
+        # Use agent's refinement loop
+        return self.agent.generate_with_refinement(scenario, analyzer)
 
     def _generate_form_submission_steps(self, analyzer: SnapshotAnalyzer) -> List[TestStep]:
         """Generate steps for form submission test
@@ -1445,6 +1799,14 @@ Return ONLY valid JSON. No markdown, no code fences:
                         if ' ' in known or _re.search(r'\b' + _re.escape(known) + r'\b', label_lower):
                             is_mentioned = True
                             break
+
+            # If label didn't match, try matching by tooltip (for buttons with icons but useful tooltip)
+            if not is_mentioned:
+                tooltip = (elem.get("tooltip_text") or "").strip().lower()
+                if tooltip:
+                    # Check if any word from tooltip appears in scenario
+                    tooltip_words = tooltip.split()
+                    is_mentioned = any(word in scenario_text for word in tooltip_words if len(word) > 2)
 
             if not is_mentioned:
                 continue
@@ -1895,23 +2257,579 @@ describe('{test_case.name}', () => {{
         return template
 
 
+class TestCaseAgent:
+    """Agentic loop for test case generation with automatic quality refinement
+    
+    This agent improves upon simple prompt-based generation by:
+    1. Generating initial test case
+    2. Evaluating quality (0-1 score) across 4 dimensions:
+       - Action coverage (45%): expected vs actual step count
+       - Action variety (10%): click/fill/verify diversity
+       - Element coverage (25%): mentioned elements found in locators
+       - Locator quality (20%): selector specificity (row context, action type)
+    3. If quality < threshold (0.80), identifying missing steps
+    4. Optionally refining prompt and generating again
+    5. Merging results for final output
+    """
+    
+    # Configuration
+    MAX_REFINEMENT_ATTEMPTS = 2
+    QUALITY_THRESHOLD = 0.80
+    ENABLE_LOGGING = True
+    
+    # Quality scoring weights
+    ACTION_COVERAGE_WEIGHT = 0.45
+    ACTION_VARIETY_WEIGHT = 0.10
+    ELEMENT_COVERAGE_WEIGHT = 0.25
+    LOCATOR_QUALITY_WEIGHT = 0.20
+    
+    def __init__(self, gemma_api_key: str, model: str = "google/gemma-4-31b-it:free"):
+        """Initialize TestCaseAgent with improved quality-based test generation
+
+        Args:
+            gemma_api_key: OpenRouter API key
+            model: OpenRouter model identifier (e.g., "google/gemma-4-31b-it:free")
+        """
+        self.generator = TestCaseGenerator(gemma_api_key, model)
+        self.gemma_api_key = gemma_api_key
+        self.model = model
+        
+        # Statistics tracking
+        self.stats = {
+            'total_cases': 0,
+            'cases_refined': 0,
+            'total_ai_calls': 0,
+            'initial_scores': [],
+            'final_scores': [],
+            'per_case': []
+        }
+        self.current_case_idx = 0
+    
+    def generate_with_refinement(self, scenario: Dict[str, Any], 
+                                analyzer: SnapshotAnalyzer) -> Optional[TestCase]:
+        """Generate test case with agentic refinement loop
+        
+        Args:
+            scenario: Scenario dictionary with 'name', 'description', etc
+            analyzer: SnapshotAnalyzer instance
+            
+        Returns:
+            TestCase or None if generation fails
+        """
+        start_time = time.time()
+        self.stats['total_cases'] += 1
+        self.current_case_idx = len(self.stats['per_case'])
+        case_stats = {
+            'name': scenario.get('name', 'Unknown'),
+            'attempts': 0,
+            'initial_score': 0.0,
+            'final_score': 0.0,
+            'refined': False,
+            'refinement_reason': None,
+            'missing_steps': [],
+            'timing': {}
+        }
+        
+        # Attempt 1: Initial generation
+        logger.info(f"Starting test case generation", case_num=self.current_case_idx + 1, scenario=case_stats['name'])
+        
+        attempt1_start = time.time()
+        try:
+            test_case = self.generator._ai_generate_test_case(scenario, analyzer)
+        except Exception as e:
+            import traceback
+            print(f"[Agent] CRASH in _ai_generate_test_case: {e}", flush=True)
+            traceback.print_exc()
+            test_case = None
+        attempt1_time = time.time() - attempt1_start
+        
+        self.stats['total_ai_calls'] += 1
+        case_stats['attempts'] = 1
+        case_stats['timing']['initial_generation'] = attempt1_time
+        
+        logger.debug(f"AI call #1 completed", duration_sec=f"{attempt1_time:.2f}")
+        
+        if not test_case:
+            logger.warning(f"Failed to generate initial test case")
+            self.stats['per_case'].append(case_stats)
+            return None
+        
+        logger.info(f"Initial generation complete", steps_count=len(test_case.steps))
+        
+        # Evaluate quality
+        eval_start = time.time()
+        quality_score = self._evaluate_quality(test_case, scenario)
+        eval_time = time.time() - eval_start
+        
+        case_stats['initial_score'] = quality_score
+        case_stats['timing']['quality_evaluation'] = eval_time
+        self.stats['initial_scores'].append(quality_score)
+        
+        logger.info(f"Quality evaluation", quality_score=f"{quality_score:.3f}", threshold=self.QUALITY_THRESHOLD)
+        
+        # If quality acceptable, return
+        if quality_score >= self.QUALITY_THRESHOLD:
+            logger.info(f"Quality acceptable, test case ready", final_quality=f"{quality_score:.3f}")
+            case_stats['final_score'] = quality_score
+            self.stats['per_case'].append(case_stats)
+            self.stats['final_scores'].append(quality_score)
+            return test_case
+        
+        # Quality too low, attempt refinement
+        if case_stats['attempts'] < self.MAX_REFINEMENT_ATTEMPTS:
+            logger.info(f"Quality below threshold, attempting refinement")
+            
+            # Identify missing steps
+            gap_start = time.time()
+            missing = self._identify_missing(test_case, scenario, analyzer)
+            gap_time = time.time() - gap_start
+            
+            case_stats['missing_steps'] = missing
+            case_stats['timing']['gap_analysis'] = gap_time
+            
+            logger.debug(f"Gap analysis complete", missing_items=len(missing))
+            for item in missing[:3]:
+                logger.debug(f"  Missing: {item}")
+            
+            # Refine prompt and generate again
+            logger.info(f"Generating refined test case")
+            
+            attempt2_start = time.time()
+            refined_case = self._refine_generation(scenario, analyzer, missing, test_case)
+            attempt2_time = time.time() - attempt2_start
+            
+            self.stats['total_ai_calls'] += 1
+            case_stats['attempts'] = 2
+            case_stats['timing']['refinement_generation'] = attempt2_time
+            
+            logger.debug(f"AI call #2 completed", duration_sec=f"{attempt2_time:.2f}")
+            
+            if refined_case:
+                # Evaluate refined case
+                refined_score = self._evaluate_quality(refined_case, scenario)
+                logger.info(f"Refinement quality", quality_score=f"{refined_score:.3f}")
+                
+                # Merge initial + refined
+                test_case = self._merge_test_cases(test_case, refined_case)
+                final_score = self._evaluate_quality(test_case, scenario)
+                case_stats['refined'] = True
+                case_stats['refinement_reason'] = f"Quality {quality_score:.2f} < {self.QUALITY_THRESHOLD}"
+                case_stats['final_score'] = final_score
+                
+                logger.info(f"Merge complete", 
+                           initial_quality=f"{quality_score:.3f}",
+                           refined_quality=f"{refined_score:.3f}",
+                           final_quality=f"{final_score:.3f}",
+                           steps_count=len(test_case.steps))
+                
+                self.stats['cases_refined'] += 1
+                self.stats['final_scores'].append(final_score)
+            else:
+                # Refinement failed, use initial
+                case_stats['final_score'] = quality_score
+                case_stats['refined'] = False
+                case_stats['refinement_reason'] = "Refinement attempt failed"
+                self.stats['final_scores'].append(quality_score)
+                logger.warning(f"Refinement failed, using initial result")
+        else:
+            # Max attempts reached
+            case_stats['final_score'] = quality_score
+            case_stats['refined'] = False
+            case_stats['refinement_reason'] = f"Max attempts ({self.MAX_REFINEMENT_ATTEMPTS}) reached"
+            self.stats['final_scores'].append(quality_score)
+            logger.warning(f"Max refinement attempts reached")
+        
+        total_time = time.time() - start_time
+        case_stats['timing']['total'] = total_time
+        logger.info(f"Test case generation finished", 
+                   total_time_sec=f"{total_time:.2f}",
+                   final_quality=f"{case_stats['final_score']:.3f}",
+                   was_refined=case_stats['refined'])
+        
+        self.stats['per_case'].append(case_stats)
+        return test_case
+    
+    def _evaluate_quality(self, test_case: TestCase, scenario: Dict[str, Any]) -> float:
+        """Score test case quality 0-1 based on completeness vs scenario
+        
+        Scoring factors:
+        - Action coverage (45%): do we have expected number of actions?
+        - Action variety (10%): do we have different action types?
+        - Element coverage (25%): are mentioned elements actually used?
+        - Locator quality (20%): are selectors specific (row context, action type)?
+        
+        Args:
+            test_case: Generated TestCase
+            scenario: Original scenario
+            
+        Returns:
+            Score between 0 and 1
+        """
+        if not test_case.steps:
+            return 0.0
+        
+        scenario_text = scenario.get('description', '').lower()
+        
+        # Factor 1: Action count coverage (0-0.45)
+        expected_actions = self._count_scenario_actions(scenario_text)
+        actual_actions = len(test_case.steps)
+        
+        if expected_actions > 0:
+            action_coverage_score = min(1.0, actual_actions / expected_actions) * self.ACTION_COVERAGE_WEIGHT
+        else:
+            action_coverage_score = 0.2 if actual_actions > 0 else 0.0
+        
+        # Factor 2: Action variety (0-0.10)
+        action_types = set(s.action for s in test_case.steps)
+        expected_types = {'click', 'fill', 'verify'}
+        actual_type_count = len(action_types & expected_types)
+        action_variety_score = min(1.0, actual_type_count / 3) * self.ACTION_VARIETY_WEIGHT
+        
+        # Factor 3: Element coverage (0-0.25)
+        elements_mentioned = self._extract_element_mentions(scenario_text)
+        elements_in_steps = set()
+        
+        for step in test_case.steps:
+            target = step.target.lower()
+            for elem in elements_mentioned:
+                if elem.lower() in target:
+                    elements_in_steps.add(elem)
+        
+        if len(elements_mentioned) > 0:
+            element_coverage_score = min(1.0, len(elements_in_steps) / len(elements_mentioned)) * self.ELEMENT_COVERAGE_WEIGHT
+        else:
+            element_coverage_score = 0.1 if len(elements_in_steps) > 0 else 0.0
+        
+        # Factor 4: Locator quality (0-0.20)
+        locator_quality_score = self._evaluate_locator_quality(test_case, scenario_text) * self.LOCATOR_QUALITY_WEIGHT
+        
+        # Total score
+        total_score = action_coverage_score + action_variety_score + element_coverage_score + locator_quality_score
+        return min(1.0, total_score)
+    
+    def _count_scenario_actions(self, scenario_text: str) -> int:
+        """Count expected number of actions in scenario description
+        
+        Looks for action keywords in Indonesian/English:
+        - klik, click → click action
+        - ganti, ubah, fill → fill action
+        - verifikasi, verify → verify action
+        
+        Args:
+            scenario_text: Scenario description in lowercase
+            
+        Returns:
+            Estimated number of actions
+        """
+        action_keywords = {
+            # Click actions
+            'klik': 1, 'click': 1, 'tekan': 1, 'press': 1,
+            # Fill actions
+            'ganti': 1, 'ubah': 1, 'fill': 1, 'isi': 1, 'masukkan': 1,
+            'enter': 1, 'type': 1,
+            # Verify actions
+            'verifikasi': 1, 'verify': 1, 'lihat': 0.5, 'check': 1,
+            'cek': 0.5, 'pastikan': 1, 'ensure': 1
+        }
+        
+        action_count = 0
+        for keyword, weight in action_keywords.items():
+            count = scenario_text.count(keyword)
+            action_count += count * weight
+        
+        # Ensure minimum of 1
+        return max(1, int(action_count))
+    
+    def _extract_element_mentions(self, scenario_text: str) -> List[str]:
+        """Extract element references from scenario text
+        
+        Looks for UI element names mentioned (buttons, fields, links, etc)
+        
+        Args:
+            scenario_text: Scenario description
+            
+        Returns:
+            List of mentioned element names/descriptions
+        """
+        elements = []
+        
+        # Common patterns: "klik [element]", "ganti [field]", etc
+        patterns = [
+            r'klik\s+(?:button|icon|menu|tombol)?\s*([a-zA-Z0-9\s\-_]+?)(?:\s+(?:di|untuk|lalu|kemudian|dan|,|$))',
+            r'ganti\s+([a-zA-Z0-9\s\-_]+?)\s+(?:menjadi|dengan|ke|$)',
+            r'fill\s+([a-zA-Z0-9\s\-_]+?)\s+(?:with|dengan|$)',
+            r'verify\s+([a-zA-Z0-9\s\-_]+?)\s+(?:appears|visible|tampil|$)',
+            r'click\s+([a-zA-Z0-9\s\-_]+?)(?:\s+(?:and|then|button|$))',
+            # Also just capture words that follow action keywords
+            r'(?:klik|click|ganti|ubah|fill|verifikasi|verify)\s+([a-zA-Z0-9\s\-_]+?)(?:\s|,|$)',
+        ]
+        
+        for pattern in patterns:
+            matches = re.findall(pattern, scenario_text, re.IGNORECASE)
+            for m in matches:
+                elem = m.strip()
+                if elem and len(elem) > 1:  # Filter out single char noise
+                    elements.append(elem)
+        
+        # Remove duplicates while preserving order
+        seen = set()
+        unique_elements = []
+        for elem in elements:
+            elem_lower = elem.lower()
+            if elem_lower not in seen and len(elem_lower.split()) <= 3:  # Max 3 words
+                seen.add(elem_lower)
+                unique_elements.append(elem)
+        
+        return unique_elements
+    
+    def _evaluate_locator_quality(self, test_case: TestCase, scenario_text: str) -> float:
+        """Score locator specificity 0-1 based on selector quality
+        
+        Rewards:
+        - Row-specific filters (has_text, has-text with row identifiers)
+        - Action-specific selectors (btn-action with correct action text)
+        - Proper Playwright locator patterns
+        
+        Args:
+            test_case: Generated TestCase
+            scenario_text: Lowercase scenario description
+            
+        Returns:
+            Score between 0 and 1
+        """
+        if not test_case.steps:
+            return 0.0
+        
+        scores = []
+        row_identifiers = set()
+        
+        # Extract potential row identifiers from scenario (names, unique values)
+        row_patterns = re.findall(r'\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b', scenario_text)
+        for rp in row_patterns:
+            word_count = len(rp.split())
+            if 1 <= word_count <= 3:
+                row_identifiers.add(rp.lower())
+        
+        # Also grab standalone quoted terms
+        quoted = re.findall(r'"([^"]+)"', scenario_text)
+        for q in quoted:
+            if len(q.split()) <= 3:
+                row_identifiers.add(q.lower())
+        
+        for step in test_case.steps:
+            target = step.target.lower()
+            step_score = 0.0
+            
+            # Check 1: Has row-specific filter (has_text or has-text with identifier)
+            has_row_filter = False
+            for rid in row_identifiers:
+                rid_clean = rid.strip()
+                if len(rid_clean) > 1:
+                    if f"has_text='{rid_clean}'" in target or f'has_text="{rid_clean}"' in target:
+                        has_row_filter = True
+                        break
+                    if f"has-text('{rid_clean}')" in target or f'has-text("{rid_clean}")' in target:
+                        has_row_filter = True
+                        break
+                    if f"has_text={rid_clean}" in target:
+                        has_row_filter = True
+                        break
+            if has_row_filter:
+                step_score += 0.4
+            
+            # Check 2: Uses button.btn-action for action buttons
+            if 'btn-action' in target:
+                step_score += 0.2
+            
+            # Check 3: Action text matches step action type
+            action = step.action.lower()
+            if action == 'click':
+                if 'has-text(' in target or 'has_text=' in target:
+                    step_score += 0.2
+                if 'click' in scenario_text and ('btn-action' in target or 'button' in target):
+                    step_score += 0.1
+            elif action == 'fill':
+                if 'input' in target or 'field' in target or 'textarea' in target:
+                    step_score += 0.2
+            elif action == 'verify':
+                if 'visible' in target or 'text' in target or 'exist' in target:
+                    step_score += 0.2
+            
+            # Check 4: Uses filter() for row disambiguation
+            if 'filter(' in target or '.filter' in target:
+                step_score += 0.1
+            
+            scores.append(min(1.0, step_score))
+        
+        if not scores:
+            return 0.0
+        
+        return sum(scores) / len(scores)
+    
+    def _identify_missing(self, test_case: TestCase, scenario: Dict[str, Any],
+                         analyzer: SnapshotAnalyzer) -> List[str]:
+        """Identify gaps between generated test case and scenario requirements
+        
+        Args:
+            test_case: Generated test case
+            scenario: Original scenario
+            analyzer: Snapshot analyzer
+            
+        Returns:
+            List of missing items (action types, elements, etc)
+        """
+        missing = []
+        scenario_text = scenario.get('description', '').lower()
+        
+        # Check action types
+        scenario_has_click = any(kw in scenario_text for kw in ['klik', 'click', 'tekan', 'press'])
+        scenario_has_fill = any(kw in scenario_text for kw in ['ganti', 'ubah', 'fill', 'isi'])
+        scenario_has_verify = any(kw in scenario_text for kw in ['verifikasi', 'verify', 'cek', 'check'])
+        
+        test_actions = {s.action for s in test_case.steps}
+        
+        if scenario_has_click and 'click' not in test_actions:
+            missing.append("Missing 'click' action")
+        if scenario_has_fill and 'fill' not in test_actions:
+            missing.append("Missing 'fill' action")
+        if scenario_has_verify and 'verify' not in test_actions:
+            missing.append("Missing 'verify' action")
+        
+        # Check element coverage
+        elements_mentioned = self._extract_element_mentions(scenario_text)
+        elements_used = set()
+        
+        for step in test_case.steps:
+            target = step.target.lower()
+            for elem in elements_mentioned:
+                if elem.lower() in target or target.find(elem.lower()) >= 0:
+                    elements_used.add(elem)
+        
+        for elem in elements_mentioned:
+            if elem not in elements_used:
+                missing.append(f"Element '{elem}' not covered")
+        
+        # Check step count
+        expected_steps = self._count_scenario_actions(scenario_text)
+        if len(test_case.steps) < expected_steps:
+            missing.append(f"Expected ~{expected_steps} steps, got {len(test_case.steps)}")
+        
+        return missing
+    
+    def _refine_generation(self, scenario: Dict[str, Any], analyzer: SnapshotAnalyzer,
+                          missing: List[str], initial_case: TestCase) -> Optional[TestCase]:
+        """Generate refined test case focusing on identified gaps
+        
+        Args:
+            scenario: Original scenario
+            analyzer: Snapshot analyzer
+            missing: List of identified missing items
+            initial_case: Initial generated test case
+            
+        Returns:
+            Refined TestCase or None
+        """
+        # Build enhanced scenario description highlighting what was missing
+        enhanced_scenario = dict(scenario)
+        
+        missing_str = '\n'.join(f"  - {m}" for m in missing[:5])  # Limit to 5 items
+        enhanced_description = f"""{scenario['description']}
+
+[REFINEMENT NOTE - Review and complete the following:]
+{missing_str}
+
+Previous attempt generated {len(initial_case.steps)} steps. Please ensure ALL required actions are included."""
+        
+        enhanced_scenario['description'] = enhanced_description
+        
+        # Call AI again with enhanced prompt
+        refined_case = self.generator._ai_generate_test_case(enhanced_scenario, analyzer)
+        return refined_case
+    
+    def _merge_test_cases(self, initial: TestCase, refined: TestCase) -> TestCase:
+        """Merge two test cases, deduplicating steps
+        
+        Combines steps from both cases while:
+        - Avoiding duplicate steps (same target + action)
+        - Maintaining logical order
+        - Keeping the more complete description
+        
+        Args:
+            initial: Initial test case
+            refined: Refined test case
+            
+        Returns:
+            Merged test case
+        """
+        merged = TestCase(
+            name=refined.name or initial.name,
+            description=refined.description or initial.description,
+            tags=list(set(initial.tags + refined.tags)),
+            test_type=refined.test_type or initial.test_type,
+            priority=refined.priority or initial.priority,
+            url=refined.url or initial.url
+        )
+        
+        # Track seen steps to avoid duplicates
+        seen_steps = set()
+        
+        # Add refined steps first (likely more complete)
+        for step in refined.steps:
+            step_key = (step.action, step.target)
+            if step_key not in seen_steps:
+                merged.steps.append(step)
+                seen_steps.add(step_key)
+        
+        # Add any remaining initial steps
+        for step in initial.steps:
+            step_key = (step.action, step.target)
+            if step_key not in seen_steps:
+                merged.steps.append(step)
+                seen_steps.add(step_key)
+        
+        return merged
+    
+    def get_statistics(self) -> Dict[str, Any]:
+        """Get agent execution statistics
+        
+        Returns:
+            Dictionary with execution stats
+        """
+        avg_initial = sum(self.stats['initial_scores']) / len(self.stats['initial_scores']) if self.stats['initial_scores'] else 0.0
+        avg_final = sum(self.stats['final_scores']) / len(self.stats['final_scores']) if self.stats['final_scores'] else 0.0
+        
+        return {
+            'enabled': True,
+            'total_cases': self.stats['total_cases'],
+            'cases_refined': self.stats['cases_refined'],
+            'total_ai_calls': self.stats['total_ai_calls'],
+            'avg_calls_per_case': self.stats['total_ai_calls'] / max(self.stats['total_cases'], 1),
+            'avg_initial_quality': avg_initial,
+            'avg_final_quality': avg_final,
+            'quality_improvement': avg_final - avg_initial,
+            'per_case_details': self.stats['per_case']
+        }
+
+
 class SnapshotToTestCaseConverter:
     """Main converter class orchestrating the conversion process"""
 
-    def __init__(self, gemma_api_key: Optional[str] = None, model: str = "google/gemma-4-31b-it:free"):
-        """Initialize converter
+    def __init__(self, gemma_api_key: Optional[str] = None, model: str = "google/gemma-4-31b-it:free", enable_agent: bool = True):
+        """Initialize SnapshotToTestCaseConverter
         
         Args:
-            gemma_api_key: API key for Gemma 4
-            model: OpenRouter model identifier
+            gemma_api_key: API key for Gemma 4 (optional for mock mode)
+            model: OpenRouter model identifier (e.g., "google/gemma-4-31b-it:free")
+            enable_agent: Use agentic loop for test generation refinement
         """
-        self.generator = TestCaseGenerator(gemma_api_key, model)
-
+        self.generator = TestCaseGenerator(gemma_api_key, model, enable_agent=enable_agent)
+    
     def convert_snapshot(self, snapshot: Dict[str, Any], 
                         url: str = "",
                         output_dir: Optional[str] = None,
                         scenario: Optional[str] = None,
-                        scenario_name: Optional[str] = None) -> GeneratedTestSuite:
+                        scenario_name: Optional[str] = None,
+                        enable_agent: Optional[bool] = None) -> GeneratedTestSuite:
         """Convert a snapshot to test cases
         
         Args:
@@ -1920,13 +2838,14 @@ class SnapshotToTestCaseConverter:
             output_dir: Optional directory to save results
             scenario: Optional user-written scenario description to guide test generation
             scenario_name: Optional explicit name for the test case
+            enable_agent: Use agentic loop for refinement (overrides default)
             
         Returns:
             GeneratedTestSuite with test cases
         """
         # Generate test suite — use AI when API key is configured
         use_mock = not bool(self.generator.gemma_api_key)
-        suite = self.generator.generate_from_snapshot(snapshot, url, use_mock=use_mock, custom_scenario=scenario, scenario_name=scenario_name)
+        suite = self.generator.generate_from_snapshot(snapshot, url, use_mock=use_mock, custom_scenario=scenario, scenario_name=scenario_name, enable_agent=enable_agent)
         
         # Save if output directory specified
         if output_dir:

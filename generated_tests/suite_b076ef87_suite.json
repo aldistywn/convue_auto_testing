@@ -4,28 +4,28 @@
   "test_cases": [
     {
       "name": "login",
-      "description": "login dengen username aaaa dan password 12345",
+      "description": "login dengen username aaaa, password 12345",
       "steps": [
         {
           "action": "fill",
-          "target": "page.locator('input[name=\"username\"]')",
+          "target": "page.get_by_role('textbox', name='Email')",
           "value": "aaaa",
           "expected": "",
-          "description": "Input username aaaa"
+          "description": "fill username aaaa"
         },
         {
           "action": "fill",
-          "target": "page.locator('input[name=\"password\"]')",
+          "target": "page.get_by_role('textbox', name='Password')",
           "value": "12345",
           "expected": "",
-          "description": "Input password 12345"
+          "description": "fill password 12345"
         },
         {
           "action": "click",
-          "target": "page.locator('button[type=\"submit\"]')",
+          "target": "page.get_by_role('button', name='Login')",
           "value": "",
           "expected": "",
-          "description": "Klik tombol login"
+          "description": "click login button"
         }
       ],
       "tags": [
@@ -33,95 +33,100 @@
         "high"
       ],
       "priority": "high",
-      "url": "https://stagging.convue.com/dashboard/0/1/standard",
+      "url": "https://stagging.convue.com/manage_project/20626",
       "test_type": "functional",
-      "id": "suite_e4a903c1_test_1",
+      "id": "suite_d107cd62_test_1",
       "status": "pending",
-      "code": "# Auto-generated test case\n# login \u2014 login dengen username aaaa dan password 12345\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/dashboard/0/1/standard\")\n    page.wait_for_load_state('networkidle')\n\n    # Input username aaaa\n    page.locator('input[name=\"username\"]').fill('aaaa')\n\n    # Input password 12345\n    page.locator('input[name=\"password\"]').fill('12345')\n\n    # Klik tombol login\n    page.locator('button[type=\"submit\"]').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+      "code": "# Auto-generated test case\n# login \u2014 login dengen username aaaa, password 12345\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # fill username aaaa\n    page.get_by_role('textbox', name='Email').fill('aaaa')\n\n    # fill password 12345\n    page.get_by_role('textbox', name='Password').fill('12345')\n\n    # click login button\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n"
     }
   ],
-  "created_at": "2026-05-18T11:48:12.176943",
-  "url": "https://stagging.convue.com/dashboard/0/1/standard",
+  "created_at": "2026-05-18T18:03:39.219068",
+  "url": "https://stagging.convue.com/manage_project/20626",
   "page_title": "",
   "generation_model": "google/gemma-4-31b-it:free",
-  "total_elements": 49,
+  "total_elements": 86,
   "total_test_cases": 1,
   "captured_endpoints": [
     {
+      "path": "/api/project/fetch_by_id",
+      "method": "POST",
+      "count": 8,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:19:08.117856"
+    },
+    {
+      "path": "/api/project/fetch_list_available",
+      "method": "POST",
+      "count": 6,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:54.606825"
+    },
+    {
       "path": "/api/user/fetch_my_profile",
+      "method": "POST",
+      "count": 4,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:53.746851"
+    },
+    {
+      "path": "/api/company/fetch_list_my_company",
+      "method": "POST",
+      "count": 3,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:54.301550"
+    },
+    {
+      "path": "/api/project/fetch_list_my_project",
+      "method": "POST",
+      "count": 3,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:54.589841"
+    },
+    {
+      "path": "/api/plot/generate_report_data_v5",
       "method": "POST",
       "count": 2,
       "last_status": 200,
-      "last_seen": "2026-05-18T11:46:35.784654"
+      "last_seen": "2026-05-18T11:17:47.596491"
     },
     {
       "path": "/api/company/check_domain_access",
       "method": "POST",
       "count": 1,
       "last_status": 200,
-      "last_seen": "2026-05-18T11:46:20.813869"
+      "last_seen": "2026-05-18T11:17:30.665962"
     },
     {
       "path": "/api/captcha/config",
       "method": "POST",
       "count": 1,
       "last_status": 200,
-      "last_seen": "2026-05-18T11:46:20.814881"
+      "last_seen": "2026-05-18T11:17:30.666257"
     },
     {
       "path": "/api/auth/login",
       "method": "POST",
       "count": 1,
       "last_status": 200,
-      "last_seen": "2026-05-18T11:46:33.632992"
+      "last_seen": "2026-05-18T11:17:41.144032"
     },
     {
       "path": "/api/group/fetch_list_enabled",
       "method": "POST",
       "count": 1,
       "last_status": 200,
-      "last_seen": "2026-05-18T11:46:35.784843"
-    },
-    {
-      "path": "/api/plot/fetch_list_enabled_result_dashboard",
-      "method": "POST",
-      "count": 1,
-      "last_status": 200,
-      "last_seen": "2026-05-18T11:46:35.785401"
-    },
-    {
-      "path": "/api/company/fetch_list_my_company",
-      "method": "POST",
-      "count": 1,
-      "last_status": 200,
-      "last_seen": "2026-05-18T11:46:35.785561"
-    },
-    {
-      "path": "/api/project/fetch_list_my_project",
-      "method": "POST",
-      "count": 1,
-      "last_status": 200,
-      "last_seen": "2026-05-18T11:46:35.785714"
-    },
-    {
-      "path": "/api/coordinate/fetch_list_enabled",
-      "method": "POST",
-      "count": 1,
-      "last_status": 200,
-      "last_seen": "2026-05-18T11:46:35.785880"
-    },
-    {
-      "path": "/api/camera/fetch_qrcode_without_token",
-      "method": "POST",
-      "count": 1,
-      "last_status": 200,
-      "last_seen": "2026-05-18T11:46:35.976108"
+      "last_seen": "2026-05-18T11:17:43.106493"
     }
   ],
-  "session_id": "0934eac1",
+  "session_id": "ceb8f068",
   "snapshot_ids": [
-    "snap_0ef97ac19d",
-    "snap_8d11e5eb2e"
+    "snap_c705db7fbf",
+    "snap_7534b7e856",
+    "snap_83383735ba",
+    "snap_26adba04cb",
+    "snap_185d9e6ebf",
+    "snap_3c77180887",
+    "snap_95556041bc"
   ],
   "status": "Ready",
   "api_key_configured": true,

@@ -1,0 +1,152 @@
+{
+  "suite_id": "suite_a7eb6c01",
+  "name": "Login Success",
+  "test_cases": [
+    {
+      "name": "Login Success",
+      "description": "Verifikasi pengguna dapat login dengan email dan password yang valid.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "valid_email@example.com",
+          "expected": "",
+          "description": "Fill email field"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "valid_password",
+          "expected": "",
+          "description": "Fill password field"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": "",
+          "expected": "",
+          "description": "Click login button"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": "",
+          "expected": "visible",
+          "description": "Verify user is logged in"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20626",
+      "test_type": "functional",
+      "id": "suite_3efec23f_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Login Success \u2014 Verifikasi pengguna dapat login dengan email dan password yang valid.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # Fill email field\n    page.get_by_role('textbox', name='Email').fill('valid_email@example.com')\n\n    # Fill password field\n    page.get_by_role('textbox', name='Password').fill('valid_password')\n\n    # Click login button\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verify user is logged in\n    expect(page.get_by_role('button', name='Login')).to_be_visible()\n"
+    },
+    {
+      "name": "Login Failed - Invalid Creds",
+      "description": "Verifikasi pesan error saat login dengan email atau password salah.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "wrongemail@example.com",
+          "expected": "",
+          "description": "Fill in the email field with an incorrect email"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "wrongpassword",
+          "expected": "",
+          "description": "Fill in the password field with an incorrect password"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": "",
+          "expected": "",
+          "description": "Click the Login button"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=pesan')",
+          "value": "",
+          "expected": "pesan",
+          "description": "Verify the error message appears"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "pesan error",
+          "description": "Verifikasi pesan error muncul"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20626",
+      "test_type": "functional",
+      "id": "suite_3efec23f_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Login Failed - Invalid Creds \u2014 Verifikasi pesan error saat login dengan email atau password salah.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # Fill in the email field with an incorrect email\n    page.get_by_role('textbox', name='Email').fill('wrongemail@example.com')\n\n    # Fill in the password field with an incorrect password\n    page.get_by_role('textbox', name='Password').fill('wrongpassword')\n\n    # Click the Login button\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verify the error message appears\n    # Verifikasi pesan error muncul\n"
+    },
+    {
+      "name": "Forgot Password Flow",
+      "description": "Memastikan link Forgot Password mengarahkan pengguna ke halaman pemulihan.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Forgot Password?')",
+          "value": "",
+          "expected": "",
+          "description": "Klik link Forgot Password?"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "",
+          "expected": "Halaman pemulihan password terbuka dengan input Email",
+          "description": "Verifikasi pengguna diarahkan ke halaman pemulihan"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20626",
+      "test_type": "functional",
+      "id": "suite_3efec23f_test_3",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Forgot Password Flow \u2014 Memastikan link Forgot Password mengarahkan pengguna ke halaman pemulihan.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik link Forgot Password?\n    page.get_by_role('link', name='Forgot Password?').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi pengguna diarahkan ke halaman pemulihan\n"
+    }
+  ],
+  "created_at": "2026-05-19T15:04:54.125455",
+  "url": "https://stagging.convue.com/manage_project/20626",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 86,
+  "total_test_cases": 3,
+  "captured_endpoints": [],
+  "session_id": "ceb8f068",
+  "snapshot_ids": [
+    "snap_c705db7fbf",
+    "snap_7534b7e856",
+    "snap_83383735ba",
+    "snap_26adba04cb",
+    "snap_185d9e6ebf",
+    "snap_3c77180887",
+    "snap_95556041bc"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

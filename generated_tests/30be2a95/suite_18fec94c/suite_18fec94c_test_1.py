@@ -33,7 +33,7 @@ from reporting_db import (
 BASE_URL = "https://stagging.convue.com"
 API_BASE = "https://api.stagging.convue.com"
 
-FILE_NAME = "Navigation"
+FILE_NAME = "Form_Submission"
 END_POINT1 = "/api/"
 END_POINT2 = ""
 if END_POINT2:
@@ -98,16 +98,19 @@ def perform_ui(page: Page):
 
     page.wait_for_load_state("domcontentloaded")
 
-    # Navigate to gauge via sidebar
+    # Fill email field: Email
 
-    page.locator('div:nth-child(1) > .q-item__section').click()
-
-    page.wait_for_load_state('domcontentloaded')
+    page.get_by_role('textbox', name='Email').fill('test_email')
 
 
-    # Click link: 13.42 GB
+    # Fill password field: Password
 
-    page.get_by_role('link', name='13.42 GB').click()
+    page.get_by_role('textbox', name='Password').fill('test_password')
+
+
+    # Click Login button
+
+    page.get_by_role('button', name='Login').click()
 
     page.wait_for_load_state('domcontentloaded')
 

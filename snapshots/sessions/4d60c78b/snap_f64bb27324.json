@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_f64bb27324",
+    "url": "https://stagging.convue.com/",
+    "timestamp": "2026-05-18T16:53:15.953641",
+    "page_number": 1,
+    "element_count": 4,
+    "page_hash": "006dd7f51c915575",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "4d60c78b",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T16:53:15.879803"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T16:53:15.880003"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-18T16:53:15.880572"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/",
+    "title": "Convue",
+    "timestamp": "2026-05-18T16:53:15.953641",
+    "element_count": 4,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Login",
+        "role": "button",
+        "accessible_name": "Login",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Login' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Forgot Password?')",
+        "text_content": "Forgot Password?",
+        "role": "link",
+        "accessible_name": "Forgot Password?",
+        "attributes": {
+          "href": "forgot_password"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Forgot Password?' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_85ca1696-855f-486c-a26c-cbd0331ea26a:has-text('Email')",
+        "text_content": "Email",
+        "role": "textbox",
+        "accessible_name": "Email",
+        "attributes": {
+          "aria-label": "Email",
+          "placeholder": "Please input your Email",
+          "id": "f_85ca1696-855f-486c-a26c-cbd0331ea26a",
+          "type": "email"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Email' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_fc3d0ee9-0b20-4e56-a106-fbb5e6d02e6d:has-text('Password')",
+        "text_content": "Password",
+        "role": "textbox",
+        "accessible_name": "Password",
+        "attributes": {
+          "aria-label": "Password",
+          "placeholder": "Please input your Password",
+          "id": "f_fc3d0ee9-0b20-4e56-a106-fbb5e6d02e6d",
+          "type": "password"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Password' })"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 2,
+      "buttons": 1,
+      "links": 1
+    },
+    "capture_reason": "cdp",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T16:53:15.879803"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T16:53:15.880003"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-18T16:53:15.880572"
+        }
+      ]
+    }
+  }
+}

@@ -33,7 +33,7 @@ from reporting_db import (
 BASE_URL = "https://stagging.convue.com"
 API_BASE = "https://api.stagging.convue.com"
 
-FILE_NAME = "Sidebar_Navigation"
+FILE_NAME = "Navigation"
 END_POINT1 = "/api/"
 END_POINT2 = ""
 if END_POINT2:
@@ -98,26 +98,14 @@ def perform_ui(page: Page):
 
     page.wait_for_load_state("domcontentloaded")
 
-    # Navigate to gauge via sidebar
+    # Click link:  Forgot Password?
 
-    page.locator('div:nth-child(1) > .q-item__section').click()
-
-    page.wait_for_load_state('domcontentloaded')
-
-
-    # Navigate to gauge
-
-    page.locator('div:nth-child(1) > .q-item__section').click()
+    page.get_by_role('link', name=' Forgot Password?').click()
 
     page.wait_for_load_state('domcontentloaded')
 
 
-    # Navigate to Plot
-
-    page.get_by_role('tab', name='Plot').click()
-
-    page.wait_for_load_state('domcontentloaded')
-
+    # Verify navigation to expected URL
 
 # ============================================================
 # TOKEN EXTRACTION

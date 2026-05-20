@@ -1,0 +1,15 @@
+{
+  "session_id": "8ff0cb89",
+  "name": "Profile",
+  "created_at": "2026-05-18T16:56:32.249420",
+  "updated_at": "2026-05-18T16:57:52.005817",
+  "snapshot_ids": [
+    "snap_d2b64c9621",
+    "snap_5a04233aa8",
+    "snap_86a4c4bd20"
+  ],
+  "total_snapshots": 3,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

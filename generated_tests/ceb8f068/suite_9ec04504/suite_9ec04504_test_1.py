@@ -15,7 +15,7 @@ def test_ui(page: Page):
     page.wait_for_load_state('domcontentloaded')
 
     # klik manage project
-    page.locator('a.q-item:has-text('Manage Projects')').click()
+    page.locator("a.q-item:has-text('Manage Projects')").click()
     page.wait_for_load_state('domcontentloaded')
 
     # tekan Set Location untuk project milik dika

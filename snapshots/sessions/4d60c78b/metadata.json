@@ -1,0 +1,18 @@
+{
+  "session_id": "4d60c78b",
+  "name": "Project Holiday",
+  "created_at": "2026-05-18T16:53:02.062191",
+  "updated_at": "2026-05-18T16:54:21.539681",
+  "snapshot_ids": [
+    "snap_f64bb27324",
+    "snap_3caa676b54",
+    "snap_5c8c4c16d4",
+    "snap_6c31407775",
+    "snap_5d960dbc2a",
+    "snap_6cba5d863e"
+  ],
+  "total_snapshots": 6,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

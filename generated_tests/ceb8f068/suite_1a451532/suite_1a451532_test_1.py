@@ -11,7 +11,7 @@ def test_ui(page: Page):
     page.wait_for_load_state('networkidle')
 
     # klik icon fa-gear
-    page.locator('locator("a:nth-child(2) > .q-item__section i").first').click()
+    page.locator("a:nth-child(2) > .q-item__section i").first.click()
     page.wait_for_load_state('domcontentloaded')
 
     # klik manage project
@@ -19,5 +19,5 @@ def test_ui(page: Page):
     page.wait_for_load_state('domcontentloaded')
 
     # tekan edit milik aldi
-    page.locator('tr').filter(has_text='aldi').locator('button.btn-action:has(i.fa-edit)').click()
+    page.locator('tr').filter(has_text='Aldi').locator('button.btn-action:has-text("edit")').click()
     page.wait_for_load_state('domcontentloaded')

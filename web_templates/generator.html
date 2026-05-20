@@ -53,34 +53,66 @@
                     </div>
                 </div>
 
-                <div class="mb-2">
-                    <label for="scenarioName" class="form-label fw-bold">
-                        <i class="fas fa-tag"></i> Nama Skenario
-                        <span class="text-muted fw-normal small">(Gunakan sebagai nama test case)</span>
-                    </label>
-                    <input id="scenarioName" class="form-control" type="text"
-                        placeholder="e.g. Edit profile, Login invalid, Navigasi sidebar">
-                </div>
-
                 <div class="mb-3">
-                    <label for="scenarioDesc" class="form-label fw-bold">
-                        <i class="fas fa-pen"></i> What do you want to test?
-                        <span class="text-muted fw-normal small">(Describe briefly — AI will use your snapshots)</span>
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-lightbulb"></i> Rekomendasi Skenario
+                        <span class="text-muted fw-normal small">(Dari analisis snapshot — centang yang ingin dibuatkan test)</span>
+                        <button type="button" class="btn btn-sm btn-outline-primary ms-2" onclick="loadRecommendations(currentSession)" id="btnLoadRec" title="Muat rekomendasi dari AI">
+                            <i class="fas fa-sync"></i> Load
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-info" onclick="openFullscreenRecommendations()" title="Fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
                     </label>
-                    <textarea id="scenarioDesc" class="form-control" rows="3"
-                        placeholder="e.g. Ubah profile: ganti first name dan last name lalu simpan&#10;atau: Test login flow with invalid email and verify error message&#10;atau: Click all navigation links and verify each page loads"></textarea>
-                    <div class="d-flex gap-2 mt-2">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadExample('profile')">Contoh Profile</button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadExample('login')">Contoh Login</button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadExample('nav')">Contoh Navigasi</button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('scenarioDesc').value=''">Clear</button>
+                    <div id="recommendationsContainer" class="border rounded p-2 bg-light" style="min-height:120px;max-height:380px;overflow-y:auto">
+                        <div class="text-center text-muted py-3 small">
+                            Pilih session & snapshot, lalu klik <strong>Load</strong> untuk melihat rekomendasi
+                        </div>
                     </div>
                 </div>
 
-                <div class="form-check mb-3">
+                <div class="mb-2">
+                    <a class="small text-decoration-none" data-bs-toggle="collapse" href="#manualSection" role="button">
+                        <i class="fas fa-pen"></i> Tulis skenario manual <span class="text-muted"></span>
+                        <i class="fas fa-chevron-down small"></i>
+                    </a>
+                </div>
+
+                <div class="collapse" id="manualSection">
+                    <div class="mb-2">
+                        <label for="scenarioName" class="form-label fw-bold small">
+                            <i class="fas fa-tag"></i> Nama Skenario
+                        </label>
+                        <input id="scenarioName" class="form-control form-control-sm" type="text"
+                            placeholder="e.g. Edit profile, Login invalid, Navigasi sidebar">
+                    </div>
+                    <div class="mb-3">
+                        <label for="scenarioDesc" class="form-label fw-bold small">
+                            <i class="fas fa-pen"></i> Deskripsi skenario
+                        </label>
+                        <textarea id="scenarioDesc" class="form-control" rows="2"
+                            placeholder="e.g. Ubah profile: ganti first name dan last name lalu simpan&#10;atau: Test login flow with invalid email and verify error message"></textarea>
+                        <div class="d-flex gap-2 mt-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadExample('profile')">Contoh Profile</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadExample('login')">Contoh Login</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadExample('nav')">Contoh Navigasi</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('scenarioDesc').value=''">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-check mb-2" style="margin-top: 30px;">
                     <input class="form-check-input" type="checkbox" id="crossValidate" checked>
                     <label class="form-check-label" for="crossValidate">
                         Enable Cross-Validation
+                    </label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="enableAgent" checked>
+                    <label class="form-check-label" for="enableAgent">
+                        <i class="fas fa-robot"></i> AI Agent Refinement
+                        <span class="text-muted fw-normal small">(auto-evaluate &amp; improve quality)</span>
                     </label>
                 </div>
 
@@ -188,6 +220,36 @@
     </div>
 </div>
 
+<!-- Fullscreen Recommendations Modal -->
+<div class="modal fade" id="recFullscreenModal" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-lightbulb"></i> Semua Rekomendasi Skenario
+                    <span class="text-muted small ms-2 fw-normal" id="recFullscreenCount"></span>
+                </h5>
+                <button type="button" class="btn btn-sm btn-outline-secondary me-2" onclick="toggleFullscreenSelectAll()">
+                    <i class="fas fa-check-double"></i> Select All
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger me-2" onclick="clearFullscreenRecommendations()">
+                    <i class="fas fa-times"></i> Clear
+                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="recFullscreenBody">
+                <div class="text-center text-muted py-5">Memuat...</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="syncFullscreenToContainer()">
+                    <i class="fas fa-check"></i> Terapkan Pilihan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Success Modal -->
 <div class="modal fade" id="successModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
@@ -290,6 +352,14 @@ let currentSession = null;
 let currentSnapshotIds = [];
 let generationInProgress = false;
 let allSnapshotsData = [];
+let _lastRecommendations = [];
+
+function escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.appendChild(document.createTextNode(text));
+    return div.innerHTML;
+}
 
 document.addEventListener('DOMContentLoaded', function() {
     loadSessions();
@@ -336,6 +406,12 @@ function loadSessionSnapshots(sessionId) {
                 <small>Click a snapshot to preview</small>
             </div>
         `;
+        document.getElementById('recommendationsContainer').innerHTML = `
+            <div class="text-center text-muted py-3 small">
+                Pilih session & snapshot untuk melihat rekomendasi
+            </div>
+        `;
+        _lastRecommendations = [];
         return;
     }
 
@@ -414,6 +490,7 @@ function loadSessionSnapshots(sessionId) {
                 document.getElementById('snapshotList').innerHTML = snapshotHtml;
                 document.getElementById('snapshotCount').textContent = snapshots.length;
                 updateSelectedSnapshots();
+                // Don't auto-load recommendations — user clicks manual button
 
                 if (snapshots.length > 0 && snapshots[0].snapshot_id) {
                     previewSnapshot(snapshots[0].snapshot_id);
@@ -491,12 +568,145 @@ function updateSelectedSnapshots() {
     const el = document.getElementById('selectedCount');
     el.textContent = currentSnapshotIds.length + ' selected';
     el.style.display = currentSnapshotIds.length ? 'inline' : 'none';
+    // Don't auto-load recommendations — user clicks manual button
 }
 
 function toggleAllSnapshots() {
     const allChecked = document.getElementById('toggleAllCheck').checked;
     document.querySelectorAll('.snapshot-check').forEach(cb => cb.checked = allChecked);
     updateSelectedSnapshots();
+}
+
+function loadRecommendations(sessionId) {
+    const container = document.getElementById('recommendationsContainer');
+    if (!sessionId || !currentSnapshotIds.length) {
+        container.innerHTML = '<div class="text-center text-muted py-3 small">Pilih session & snapshot untuk melihat rekomendasi</div>';
+        return;
+    }
+    container.innerHTML = '<div class="text-center py-2"><span class="spinner-border spinner-border-sm me-2"></span>Menganalisis snapshot...</div>';
+    const btn = document.getElementById('btnLoadRec');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>'; }
+
+    const idsParam = currentSnapshotIds.join(',');
+    fetch(`/api/sessions/${sessionId}/recommendations?snapshot_ids=${idsParam}`)
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success || !data.recommendations || data.recommendations.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted py-3 small">Tidak ada rekomendasi yang tersedia</div>';
+                _lastRecommendations = [];
+                return;
+            }
+            _lastRecommendations = data.recommendations;
+            let html = '';
+            data.recommendations.forEach((rec, idx) => {
+                const priorityBadge = rec.priority === 'high' ? 'bg-danger' : rec.priority === 'medium' ? 'bg-warning text-dark' : 'bg-secondary';
+                const checked = idx < 3 ? 'checked' : '';
+                html += `
+                    <label class="d-flex align-items-start gap-2 p-1 border-bottom rec-item" style="cursor:pointer">
+                        <input type="checkbox" class="rec-check mt-1" value="${idx}" ${checked}>
+                        <div class="small flex-grow-1">
+                            <strong>${escapeHtml(rec.name)}</strong>
+                            <span class="badge ${priorityBadge} ms-1" style="font-size:9px">${rec.priority.toUpperCase()}</span>
+                            <div class="text-muted" style="font-size:11px">${escapeHtml(rec.description.substring(0, 80))}${rec.description.length > 80 ? '...' : ''}</div>
+                        </div>
+                    </label>
+                `;
+            });
+            html += `
+                <div class="d-flex gap-2 mt-2">
+                    <label class="btn btn-sm btn-outline-primary" style="cursor:pointer">
+                        <input type="checkbox" id="selectTop3" checked onchange="toggleTopRecommendations()"> Top 3
+                    </label>
+                    <label class="btn btn-sm btn-outline-secondary" style="cursor:pointer">
+                        <input type="checkbox" id="selectAllRec" onchange="toggleAllRecommendations()"> Select All
+                    </label>
+                    <button class="btn btn-sm btn-outline-danger" onclick="clearRecommendations()">Clear</button>
+                </div>
+            `;
+            container.innerHTML = html;
+        })
+        .catch(err => {
+            container.innerHTML = '<div class="text-center text-muted py-3 small">Gagal memuat rekomendasi</div>';
+            console.error('Recommendations error:', err);
+        })
+        .finally(() => {
+            const btn = document.getElementById('btnLoadRec');
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-sync"></i> Load'; }
+        });
+}
+
+function toggleTopRecommendations() {
+    const checked = document.getElementById('selectTop3').checked;
+    document.querySelectorAll('.rec-check').forEach((cb, i) => {
+        cb.checked = checked && i < 3;
+    });
+}
+
+function toggleAllRecommendations() {
+    const checked = document.getElementById('selectAllRec').checked;
+    document.querySelectorAll('.rec-check').forEach(cb => cb.checked = checked);
+}
+
+function clearRecommendations() {
+    document.querySelectorAll('.rec-check').forEach(cb => cb.checked = false);
+    document.getElementById('selectTop3').checked = false;
+    document.getElementById('selectAllRec').checked = false;
+}
+
+function openFullscreenRecommendations() {
+    const body = document.getElementById('recFullscreenBody');
+    if (!_lastRecommendations || _lastRecommendations.length === 0) {
+        body.innerHTML = '<div class="text-center text-muted py-5">Belum ada rekomendasi. Pilih snapshot terlebih dahulu.</div>';
+    } else {
+        let html = '';
+        _lastRecommendations.forEach((rec, idx) => {
+            const priorityBadge = rec.priority === 'high' ? 'bg-danger' : rec.priority === 'medium' ? 'bg-warning text-dark' : 'bg-secondary';
+            const checked = document.querySelector(`.rec-check[value="${idx}"]`)?.checked ? 'checked' : '';
+            html += `
+                <label class="d-flex align-items-start gap-3 p-2 border-bottom rec-fs-item" style="cursor:pointer">
+                    <input type="checkbox" class="rec-fs-check form-check-input mt-1" value="${idx}" ${checked}>
+                    <div class="flex-grow-1">
+                        <strong class="fs-6">${escapeHtml(rec.name)}</strong>
+                        <span class="badge ${priorityBadge} ms-2">${rec.priority.toUpperCase()}</span>
+                        <div class="text-muted mt-1" style="font-size:13px">${escapeHtml(rec.description)}</div>
+                        <span class="small text-secondary">Tipe: ${rec.type}</span>
+                    </div>
+                </label>
+            `;
+        });
+        body.innerHTML = html;
+        document.getElementById('recFullscreenCount').textContent = `(${_lastRecommendations.length} skenario)`;
+    }
+    const modal = new bootstrap.Modal(document.getElementById('recFullscreenModal'));
+    modal.show();
+}
+
+function toggleFullscreenSelectAll() {
+    const all = document.querySelectorAll('.rec-fs-check');
+    const anyUnchecked = Array.from(all).some(cb => !cb.checked);
+    all.forEach(cb => cb.checked = anyUnchecked);
+}
+
+function clearFullscreenRecommendations() {
+    document.querySelectorAll('.rec-fs-check').forEach(cb => cb.checked = false);
+}
+
+function syncFullscreenToContainer() {
+    document.querySelectorAll('.rec-check').forEach(cb => {
+        const fsCb = document.querySelector(`.rec-fs-check[value="${cb.value}"]`);
+        if (fsCb) cb.checked = fsCb.checked;
+    });
+    const top3 = document.getElementById('selectTop3');
+    const allRec = document.getElementById('selectAllRec');
+    if (top3) top3.checked = false;
+    if (allRec) allRec.checked = false;
+}
+
+function getSelectedRecommendations() {
+    const checks = document.querySelectorAll('.rec-check:checked');
+    const indices = Array.from(checks).map(cb => parseInt(cb.value));
+    if (indices.length === 0) return null;
+    return _lastRecommendations.filter((_, i) => indices.includes(i));
 }
 
 function loadExample(type) {
@@ -543,21 +753,44 @@ function generateTests() {
 
     const scenario = document.getElementById('scenarioDesc').value.trim();
     const scenarioName = document.getElementById('scenarioName').value.trim();
+    const agentEnabled = document.getElementById('enableAgent').checked;
 
-    simulateProgress();
+    // Collect selected recommendations
+    const selectedRecs = getSelectedRecommendations();
+    const requestBody = {
+        session_id: currentSession,
+        snapshot_ids: currentSnapshotIds,
+        template_id: templateId,
+        model: document.getElementById('aiModel').value,
+        test_type: document.getElementById('testType').value,
+        enable_agent: agentEnabled
+    };
+
+    if (selectedRecs && selectedRecs.length > 0) {
+        // Use selected recommendations
+        requestBody.selected_scenarios = selectedRecs.map(r => ({
+            name: r.name,
+            description: r.description,
+            type: r.type,
+            priority: r.priority
+        }));
+        if (scenarioName) {
+            requestBody.scenario_name = scenarioName;
+        }
+    } else if (scenario) {
+        // Fall back to manual scenario
+        requestBody.scenario = scenario;
+        requestBody.scenario_name = scenarioName || undefined;
+    }
+
+    // Replace fake progress with real tracking
+    const totalScenarios = selectedRecs ? selectedRecs.length : 1;
+    updateProgress(5);
 
     fetch('/api/generate/test-cases', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            session_id: currentSession,
-            snapshot_ids: currentSnapshotIds,
-            template_id: templateId,
-            model: document.getElementById('aiModel').value,
-            test_type: document.getElementById('testType').value,
-            scenario: scenario || undefined,
-            scenario_name: scenarioName || undefined
-        })
+        body: JSON.stringify(requestBody)
     })
     .then(response => response.json())
     .then(data => {
@@ -567,16 +800,49 @@ function generateTests() {
             document.getElementById('progressBar').style.width = '100%';
             document.getElementById('progressPercent').textContent = '100%';
 
-            addProgressStep('Analyzing snapshots...', 'done');
-            addProgressStep('Generating test cases' + (scenario ? ' from your description...' : '...'), 'done');
+            addProgressStep('Menganalisis snapshot...', 'done');
+
+            // Show per-scenario progress if available
+            const genProgress = data.generation_progress;
+            if (genProgress && genProgress.per_scenario && genProgress.per_scenario.length > 0) {
+                genProgress.per_scenario.forEach(s => {
+                    const status = s.status === 'success' ? 'done' : 'error';
+                    addProgressStep(`${s.name}: ${s.status === 'success' ? '✓ berhasil' : '✗ gagal'}`, status);
+                });
+                addProgressStep(`Selesai: ${genProgress.completed} berhasil, ${genProgress.failed} gagal, ${genProgress.skipped} dilewati`, 'done');
+            }
+
+            // Build agent stats display
+            const agentStats = data.agent_stats;
+            let agentHtml = '';
+            if (agentStats && agentStats.total_cases > 0) {
+                agentHtml = `
+                    <div class="mt-2 p-2 bg-light rounded border">
+                        <small class="fw-bold"><i class="fas fa-robot"></i> Agent Refinement</small>
+                        <div class="row small text-muted mt-1">
+                            <div class="col-6">Quality: <span class="fw-bold ${agentStats.quality_improvement > 0.05 ? 'text-success' : 'text-muted'}">${(agentStats.avg_initial_quality * 100).toFixed(0)}% → ${(agentStats.avg_final_quality * 100).toFixed(0)}%</span></div>
+                            <div class="col-6">Refined: ${agentStats.cases_refined}/${agentStats.total_cases} cases</div>
+                            <div class="col-6">Improvement: <span class="fw-bold text-success">+${(agentStats.quality_improvement * 100).toFixed(1)}%</span></div>
+                            <div class="col-6">AI calls: ${agentStats.total_ai_calls}</div>
+                        </div>
+                    </div>
+                `;
+                addProgressStep('AI refining test quality...', 'done');
+            } else {
+                const sourceLabel = selectedRecs && selectedRecs.length > 0 ? ` (${selectedRecs.length} rekomendasi)` : (scenario ? ' dari deskripsi manual' : '');
+                addProgressStep('Generating test cases' + sourceLabel + '...', 'done');
+            }
             addProgressStep('Tests ready!', 'done');
 
             showToast('✅ Tests generated!', 'success');
 
             const modal = new bootstrap.Modal(document.getElementById('successModal'));
-            const descHtml = scenario
-                ? `<div class="alert alert-info small">Scenario: <em>${scenario}</em></div>`
-                : '';
+            let descHtml = '';
+            if (selectedRecs && selectedRecs.length > 0) {
+                descHtml = `<div class="alert alert-info small">Rekomendasi dipilih: <em>${selectedRecs.map(r => escapeHtml(r.name)).join(', ')}</em></div>`;
+            } else if (scenario) {
+                descHtml = `<div class="alert alert-info small">Scenario: <em>${escapeHtml(scenario)}</em></div>`;
+            }
             const successContent = `
                 <div class="alert alert-success">
                     <h5><i class="fas fa-check-circle"></i> Generation Complete</h5>
@@ -596,7 +862,8 @@ function generateTests() {
                         ${templateId}
                     </div>
                 </div>
-                <div class="alert alert-info small">
+                ${agentHtml}
+                <div class="alert alert-info small mt-2">
                     <i class="fas fa-info-circle"></i>
                     View tests, preview code, and download as ZIP from the Tests page.
                 </div>
@@ -623,16 +890,6 @@ function generateTests() {
         document.getElementById('generateBtn').disabled = false;
         document.getElementById('generateBtn').innerHTML = '<i class="fas fa-play"></i> Generate Test Cases';
     });
-}
-
-function simulateProgress() {
-    let progress = 0;
-    const interval = setInterval(() => {
-        progress += Math.random() * 30;
-        if (progress > 90) progress = 90;
-        updateProgress(progress);
-        if (progress >= 90) clearInterval(interval);
-    }, 800);
 }
 
 function updateProgress(percent) {

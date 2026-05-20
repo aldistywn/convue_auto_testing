@@ -8,7 +8,7 @@
       "steps": [
         {
           "action": "click",
-          "target": "page.locator('locator(\"a:nth-child(2) > .q-item__section i\").first')",
+          "target": "locator(\"a:nth-child(2) > .q-item__section i\").first",
           "value": "",
           "expected": "",
           "description": "klik icon fa-gear"
@@ -22,7 +22,7 @@
         },
         {
           "action": "click",
-          "target": "page.locator('tr').filter(has_text='dika').locator('button.btn-action:has(i.fa-trash)')",
+          "target": "page.locator('tr').filter(has_text='Dika').locator('button.btn-action:has-text(\"delete\")')",
           "value": "",
           "expected": "",
           "description": "tekan delete untuk project milik dika"
@@ -37,14 +37,14 @@
       "test_type": "functional",
       "id": "suite_083f8e55_test_1",
       "status": "pending",
-      "code": "# Auto-generated test case\n# delete project \u2014 klik icon fa-gear, klik manage project lalu tekan delete untuk project milik dika\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # klik icon fa-gear\n    page.locator('locator(\"a:nth-child(2) > .q-item__section i\").first').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # klik manage project\n    page.get_by_role('link', name='Manage Projects').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # tekan delete untuk project milik dika\n    page.locator('tr').filter(has_text='dika').locator('button.btn-action:has(i.fa-trash)').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+      "code": "# Auto-generated test case\n# delete project \u2014 klik icon fa-gear, klik manage project lalu tekan delete untuk project milik dika\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # klik icon fa-gear\n    page.locator(\"a:nth-child(2) > .q-item__section i\").first.click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # klik manage project\n    page.get_by_role('link', name='Manage Projects').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # tekan delete untuk project milik dika\n    page.locator('tr').filter(has_text='Dika').locator('button.btn-action:has-text(\"delete\")').click()\n    page.wait_for_load_state('domcontentloaded')\n"
     }
   ],
-  "created_at": "2026-05-18T15:12:54.993833",
+  "created_at": "2026-05-18T18:02:02.295346",
   "url": "https://stagging.convue.com/manage_project/20626",
   "page_title": "",
   "generation_model": "google/gemma-4-31b-it:free",
-  "total_elements": 30,
+  "total_elements": 86,
   "total_test_cases": 1,
   "captured_endpoints": [
     {

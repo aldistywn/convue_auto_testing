@@ -249,5 +249,167 @@
     "browser_type": "chromium",
     "user_agent": "",
     "notes": ""
+  },
+  "c2699786": {
+    "session_id": "c2699786",
+    "name": "Project Holiday",
+    "created_at": "2026-05-18T16:13:19.947599",
+    "updated_at": "2026-05-18T16:15:21.857460",
+    "snapshot_ids": [
+      "snap_66d5db30bb",
+      "snap_1b22235fc3",
+      "snap_07e9a65622",
+      "snap_82ac5e4218",
+      "snap_c1ef0904d5"
+    ],
+    "total_snapshots": 5,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "4d60c78b": {
+    "session_id": "4d60c78b",
+    "name": "Project Holiday",
+    "created_at": "2026-05-18T16:53:02.062191",
+    "updated_at": "2026-05-18T16:54:40.387959",
+    "snapshot_ids": [
+      "snap_f64bb27324",
+      "snap_5c8c4c16d4",
+      "snap_6cba5d863e"
+    ],
+    "total_snapshots": 3,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "46a646a5": {
+    "session_id": "46a646a5",
+    "name": "Manage group",
+    "created_at": "2026-05-18T16:55:30.715882",
+    "updated_at": "2026-05-18T16:55:49.109348",
+    "snapshot_ids": [
+      "snap_847029a4fd"
+    ],
+    "total_snapshots": 1,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "8ff0cb89": {
+    "session_id": "8ff0cb89",
+    "name": "Profile",
+    "created_at": "2026-05-18T16:56:32.249420",
+    "updated_at": "2026-05-18T16:57:52.005817",
+    "snapshot_ids": [
+      "snap_d2b64c9621",
+      "snap_5a04233aa8",
+      "snap_86a4c4bd20"
+    ],
+    "total_snapshots": 3,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "4493acc0": {
+    "session_id": "4493acc0",
+    "name": "Profile",
+    "created_at": "2026-05-18T16:58:09.778344",
+    "updated_at": "2026-05-18T16:59:06.977465",
+    "snapshot_ids": [
+      "snap_c433364ef7",
+      "snap_8d7da82da4",
+      "snap_28be01798c"
+    ],
+    "total_snapshots": 3,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "2e57637d": {
+    "session_id": "2e57637d",
+    "name": "Login",
+    "created_at": "2026-05-19T09:31:31.728089",
+    "updated_at": "2026-05-19T10:00:49.129656",
+    "snapshot_ids": [
+      "snap_54a8bf27a8"
+    ],
+    "total_snapshots": 1,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "56d25b94": {
+    "session_id": "56d25b94",
+    "name": "Unnamed Recording",
+    "created_at": "2026-05-19T10:02:09.411922",
+    "updated_at": "2026-05-19T10:02:09.411922",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "fc3f3282": {
+    "session_id": "fc3f3282",
+    "name": "Unnamed Recording",
+    "created_at": "2026-05-19T10:16:08.184147",
+    "updated_at": "2026-05-19T10:16:08.184147",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "3be21d0b": {
+    "session_id": "3be21d0b",
+    "name": "Unnamed Recording",
+    "created_at": "2026-05-19T10:46:13.482420",
+    "updated_at": "2026-05-19T10:46:13.482420",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "a05350dc": {
+    "session_id": "a05350dc",
+    "name": "Unnamed Recording",
+    "created_at": "2026-05-19T10:55:42.843315",
+    "updated_at": "2026-05-19T10:55:42.843315",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "6bae3906": {
+    "session_id": "6bae3906",
+    "name": "Unnamed Recording",
+    "created_at": "2026-05-19T10:56:07.636171",
+    "updated_at": "2026-05-19T10:56:07.636171",
+    "snapshot_ids": [],
+    "total_snapshots": 0,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
+  },
+  "22725633": {
+    "session_id": "22725633",
+    "name": "Manage Project",
+    "created_at": "2026-05-19T16:17:24.745824",
+    "updated_at": "2026-05-19T16:21:48.837367",
+    "snapshot_ids": [
+      "snap_44ee2de7de",
+      "snap_1a734e76d2",
+      "snap_489422626c",
+      "snap_d97a4acc77",
+      "snap_e75fcd792a",
+      "snap_f847210f63",
+      "snap_15cf1f0cf2"
+    ],
+    "total_snapshots": 7,
+    "browser_type": "chromium",
+    "user_agent": "",
+    "notes": ""
   }
 }

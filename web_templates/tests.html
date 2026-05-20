@@ -159,11 +159,14 @@ function renderTestSuites(suites) {
     suites.forEach(suite => {
         const created = new Date(suite.created);
         const timeStr = created.toLocaleString();
+        const agentBadge = suite.agent_refined > 0
+            ? `<span class="badge bg-info-subtle text-info-emphasis ms-1" title="AI Agent refined ${suite.agent_refined} case(s), +${suite.agent_quality_improvement}% quality"><i class="fas fa-robot"></i></span>`
+            : '';
         
             html += `
             <div class="test-suite-item" onclick="selectSuite('${suite.suite_id}', this)">
                 <div>
-                    <div class="fw-bold">${suite.name}</div>
+                    <div class="fw-bold">${suite.name} ${agentBadge}</div>
                     <div class="text-muted small">
                         <i class="fas fa-calendar"></i> ${timeStr}
                     </div>
@@ -250,7 +253,23 @@ function selectTest(testId, index) {
                 const code = test.code || test.template || 'No code available';
                 document.getElementById('codePreview').innerHTML = `<code class="language-javascript">${escapeHtml(code)}</code>`;
                 
-                // Update details
+                // Build agent stats section from suite data
+                let agentSection = '';
+                if (data.agent_stats && data.agent_stats.total_cases > 0) {
+                    const s = data.agent_stats;
+                    agentSection = `
+                        <div class="mb-2 p-2 bg-light rounded">
+                            <strong><i class="fas fa-robot"></i> Agent Stats</strong>
+                            <div class="small mt-1">
+                                <div>Quality: ${(s.avg_initial_quality * 100).toFixed(0)}% → <span class="fw-bold text-success">${(s.avg_final_quality * 100).toFixed(0)}%</span></div>
+                                <div>Improvement: <span class="fw-bold text-success">+${(s.quality_improvement * 100).toFixed(1)}%</span></div>
+                                <div>Refined: ${s.cases_refined}/${s.total_cases} cases</div>
+                                <div>AI Calls: ${s.total_ai_calls}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
                 const details = `
                     <div class="mb-2">
                         <strong>Test Name:</strong><br>
@@ -270,6 +289,7 @@ function selectTest(testId, index) {
                             ${new Date(test.created).toLocaleString()}
                         </div>
                     ` : ''}
+                    ${agentSection}
                 `;
                 
                 document.getElementById('detailsPanel').innerHTML = details;

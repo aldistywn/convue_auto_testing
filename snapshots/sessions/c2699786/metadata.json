@@ -1,0 +1,17 @@
+{
+  "session_id": "c2699786",
+  "name": "Project Holiday",
+  "created_at": "2026-05-18T16:13:19.947599",
+  "updated_at": "2026-05-18T16:15:21.857460",
+  "snapshot_ids": [
+    "snap_66d5db30bb",
+    "snap_1b22235fc3",
+    "snap_07e9a65622",
+    "snap_82ac5e4218",
+    "snap_c1ef0904d5"
+  ],
+  "total_snapshots": 5,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

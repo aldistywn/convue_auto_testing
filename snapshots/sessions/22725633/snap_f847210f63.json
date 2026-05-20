@@ -1,0 +1,752 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_f847210f63",
+    "url": "https://stagging.convue.com/manage_project/20627/update_location",
+    "timestamp": "2026-05-19T16:20:36.064336",
+    "page_number": 13,
+    "element_count": 33,
+    "page_hash": "0efb45df0e1f5cc9",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "22725633",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/project/fetch_by_id",
+        "method": "POST",
+        "count": 6,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:20:28.876379"
+      },
+      {
+        "path": "/api/project/fetch_list_available",
+        "method": "POST",
+        "count": 5,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:20:24.353622"
+      },
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 3,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:19:55.589444"
+      },
+      {
+        "path": "/api/company/fetch_list_my_company",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:19:56.019677"
+      },
+      {
+        "path": "/api/project/fetch_list_my_project",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:19:56.056451"
+      },
+      {
+        "path": "/api/plot/generate_report_data_v5",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:57.404837"
+      },
+      {
+        "path": "/api/project/create",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:19:54.279857"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:38.122070"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:38.122859"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:50.039239"
+      },
+      {
+        "path": "/api/group/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:51.943476"
+      },
+      {
+        "path": "/api/plot/fetch_list_enabled_result_dashboard",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:51.944596"
+      },
+      {
+        "path": "/api/coordinate/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:52.041317"
+      },
+      {
+        "path": "/api/camera/fetch_qrcode_without_token",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:17:52.742448"
+      },
+      {
+        "path": "/api/report/fetch_timezone",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:18:07.320596"
+      },
+      {
+        "path": "/api/user/fetch_list_enabled_for_project",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:18:07.341130"
+      },
+      {
+        "path": "/api/company/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:18:31.784085"
+      },
+      {
+        "path": "/api/sensor/upload_sensor_file",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:19:14.488825"
+      },
+      {
+        "path": "/api/project/save_work_day",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:20:15.859481"
+      },
+      {
+        "path": "/api/user/add_or_update_user_to_project",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-19T16:20:23.137757"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/manage_project/20627/update_location",
+    "title": "Convue",
+    "timestamp": "2026-05-19T16:20:36.064336",
+    "element_count": 33,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Back",
+        "role": "button",
+        "accessible_name": "Back",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Back' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Update",
+        "role": "button",
+        "accessible_name": "Update",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Update' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"chat\")",
+        "text_content": "chat",
+        "role": "button",
+        "accessible_name": "chat",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"chat\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-align-left)",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-align-left)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('3.62 GB')",
+        "text_content": "3.62 GB",
+        "role": "link",
+        "accessible_name": "3.62 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '3.62 GB' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-envelope)",
+        "text_content": "envelope",
+        "role": "link",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-envelope)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-comments)",
+        "text_content": "comments",
+        "role": "link",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-comments)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-bell)",
+        "text_content": "bell",
+        "role": "link",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-bell)')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-search)",
+        "text_content": "search",
+        "role": "button",
+        "accessible_name": "search",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-search)')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"close\")",
+        "text_content": "close",
+        "role": "button",
+        "accessible_name": "close",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"close\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Cancel",
+        "role": "button",
+        "accessible_name": "Cancel",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Cancel' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Confirm",
+        "role": "button",
+        "accessible_name": "Confirm",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Confirm' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Change Marker",
+        "role": "button",
+        "accessible_name": "Change Marker",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Change Marker' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Projects')",
+        "text_content": "Manage Projects",
+        "role": "link",
+        "accessible_name": "Manage Projects",
+        "attributes": {
+          "href": "/manage_project"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Projects' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Holidays')",
+        "text_content": "Manage Holidays",
+        "role": "link",
+        "accessible_name": "Manage Holidays",
+        "attributes": {
+          "href": "/manage_project_holiday"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Holidays' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Groups')",
+        "text_content": "Manage Groups",
+        "role": "link",
+        "accessible_name": "Manage Groups",
+        "attributes": {
+          "href": "/manage_group"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Groups' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Users')",
+        "text_content": "Manage Users",
+        "role": "link",
+        "accessible_name": "Manage Users",
+        "attributes": {
+          "href": "/manage_user"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Users' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Maintenance')",
+        "text_content": "Maintenance",
+        "role": "link",
+        "accessible_name": "Maintenance",
+        "attributes": {
+          "href": "/manage_maintenance"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Maintenance' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Support Tickets')",
+        "text_content": "Support Tickets",
+        "role": "link",
+        "accessible_name": "Support Tickets",
+        "attributes": {
+          "href": "/support_ticket"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Support Tickets' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_4d3f81d9-809c-4c2b-9fd6-f3c2f56ee162:has-text('Search Location (e.g. -7.342960, 112.763432)')",
+        "text_content": "Search Location (e.g. -7.342960, 112.763432)",
+        "role": "textbox",
+        "accessible_name": "Search Location (e.g. -7.342960, 112.763432)",
+        "attributes": {
+          "aria-label": "Search Location (e.g. -7.342960, 112.763432)",
+          "placeholder": "Please input your Search Location (e.g. -7.342960, 112.763432)",
+          "id": "f_4d3f81d9-809c-4c2b-9fd6-f3c2f56ee162",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Search Location (e.g. -7.342960, 112.763432)' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Keyboard shortcuts",
+        "role": "button",
+        "accessible_name": "Keyboard shortcuts",
+        "attributes": {
+          "aria-label": "Keyboard shortcuts",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Keyboard shortcuts' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Toggle fullscreen view",
+        "role": "button",
+        "accessible_name": "Toggle fullscreen view",
+        "attributes": {
+          "aria-label": "Toggle fullscreen view",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Toggle fullscreen view' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Drag Pegman onto the map to open Street View",
+        "role": "button",
+        "accessible_name": "Drag Pegman onto the map to open Street View",
+        "attributes": {
+          "aria-label": "Drag Pegman onto the map to open Street View",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Drag Pegman onto the map to open Street View' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Open this area in Google Maps (opens a new window)')",
+        "text_content": "Open this area in Google Maps (opens a new window)",
+        "role": "link",
+        "accessible_name": "Open this area in Google Maps (opens a new window)",
+        "attributes": {
+          "aria-label": "Open this area in Google Maps (opens a new window)",
+          "href": "https://maps.google.com/maps?ll=23.53778,59.552492&z=5&t=h&hl=en-US&gl=US&mapclient=apiv3"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Open this area in Google Maps (opens a new window)' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Map camera controls",
+        "role": "button",
+        "accessible_name": "Map camera controls",
+        "attributes": {
+          "aria-label": "Map camera controls",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Map camera controls' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div",
+        "text_content": "",
+        "role": "button",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {}
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Keyboard shortcuts",
+        "role": "button",
+        "accessible_name": "Keyboard shortcuts",
+        "attributes": {
+          "aria-label": "Keyboard shortcuts",
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Keyboard shortcuts' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Terms (opens in new tab)')",
+        "text_content": "Terms (opens in new tab)",
+        "role": "link",
+        "accessible_name": "Terms (opens in new tab)",
+        "attributes": {
+          "aria-label": "Terms (opens in new tab)",
+          "href": "https://www.google.com/intl/en-US_US/help/terms_maps.html"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Terms (opens in new tab)' })"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(4) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(4) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(2) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(2) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-layout-tab"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(2) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 2,
+      "inputs": 1,
+      "buttons": 27,
+      "links": 13
+    },
+    "capture_reason": "cdp",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/project/fetch_by_id",
+          "method": "POST",
+          "count": 6,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:20:28.876379"
+        },
+        {
+          "path": "/api/project/fetch_list_available",
+          "method": "POST",
+          "count": 5,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:20:24.353622"
+        },
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 3,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:19:55.589444"
+        },
+        {
+          "path": "/api/company/fetch_list_my_company",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:19:56.019677"
+        },
+        {
+          "path": "/api/project/fetch_list_my_project",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:19:56.056451"
+        },
+        {
+          "path": "/api/plot/generate_report_data_v5",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:57.404837"
+        },
+        {
+          "path": "/api/project/create",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:19:54.279857"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:38.122070"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:38.122859"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:50.039239"
+        },
+        {
+          "path": "/api/group/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:51.943476"
+        },
+        {
+          "path": "/api/plot/fetch_list_enabled_result_dashboard",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:51.944596"
+        },
+        {
+          "path": "/api/coordinate/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:52.041317"
+        },
+        {
+          "path": "/api/camera/fetch_qrcode_without_token",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:17:52.742448"
+        },
+        {
+          "path": "/api/report/fetch_timezone",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:18:07.320596"
+        },
+        {
+          "path": "/api/user/fetch_list_enabled_for_project",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:18:07.341130"
+        },
+        {
+          "path": "/api/company/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:18:31.784085"
+        },
+        {
+          "path": "/api/sensor/upload_sensor_file",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:19:14.488825"
+        },
+        {
+          "path": "/api/project/save_work_day",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:20:15.859481"
+        },
+        {
+          "path": "/api/user/add_or_update_user_to_project",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-19T16:20:23.137757"
+        }
+      ]
+    }
+  }
+}

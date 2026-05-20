@@ -8,7 +8,7 @@
       "steps": [
         {
           "action": "click",
-          "target": "page.locator('locator(\"a:nth-child(2) > .q-item__section i\").first')",
+          "target": "locator(\"a:nth-child(2) > .q-item__section i\").first",
           "value": "",
           "expected": "",
           "description": "klik icon fa-gear pada sidebar"
@@ -22,7 +22,7 @@
         },
         {
           "action": "click",
-          "target": "page.locator('tr').filter(has_text='dika').locator('button.btn-action:has(i.fa-ftp)')",
+          "target": "page.locator('tr').filter(has_text='Dika').locator('button.btn-action:has(i.fa-server)')",
           "value": "",
           "expected": "",
           "description": "tekan view user FTP untuk project milik dika"
@@ -37,14 +37,14 @@
       "test_type": "functional",
       "id": "suite_7f091267_test_1",
       "status": "pending",
-      "code": "# Auto-generated test case\n# open user ftp \u2014 klik icon fa-gear pada sidebar, klik manage project lalu tekan view user FTP untuk project milik dika\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # klik icon fa-gear pada sidebar\n    page.locator('locator(\"a:nth-child(2) > .q-item__section i\").first').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # klik manage project\n    page.get_by_role('link', name='Manage Projects').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # tekan view user FTP untuk project milik dika\n    page.locator('tr').filter(has_text='dika').locator('button.btn-action:has(i.fa-ftp)').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+      "code": "# Auto-generated test case\n# open user ftp \u2014 klik icon fa-gear pada sidebar, klik manage project lalu tekan view user FTP untuk project milik dika\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # klik icon fa-gear pada sidebar\n    page.locator(\"a:nth-child(2) > .q-item__section i\").first.click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # klik manage project\n    page.get_by_role('link', name='Manage Projects').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # tekan view user FTP untuk project milik dika\n    page.locator('tr').filter(has_text='Dika').locator('button.btn-action:has(i.fa-server)').click()\n    page.wait_for_load_state('domcontentloaded')\n"
     }
   ],
-  "created_at": "2026-05-18T15:13:39.325175",
+  "created_at": "2026-05-19T11:24:35.546184",
   "url": "https://stagging.convue.com/manage_project/20626",
   "page_title": "",
   "generation_model": "google/gemma-4-31b-it:free",
-  "total_elements": 30,
+  "total_elements": 86,
   "total_test_cases": 1,
   "captured_endpoints": [
     {

@@ -1,0 +1,143 @@
+{
+  "suite_id": "suite_d695bc7c",
+  "name": "test",
+  "test_cases": [
+    {
+      "name": "test",
+      "description": "test",
+      "steps": [
+        {
+          "action": "verify",
+          "target": "getByRole('button', { name: 'Back' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('button', { name: 'Update' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('button.btn-action:has-text(\"chat\")')",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('button.btn-action:has(i.fa-align-left)')",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify BUTTON is visible"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('link', { name: '2.57 GB' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify A is visible"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20626",
+      "test_type": "functional",
+      "id": "suite_d695bc7c_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# test \u2014 test\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20626\")\n    page.wait_for_load_state('networkidle')\n\n    # Verify BUTTON is visible\n    expect(page.get_by_role('button', name='Back')).to_be_visible()\n\n    # Verify BUTTON is visible\n    expect(page.get_by_role('button', name='Update')).to_be_visible()\n\n    # Verify BUTTON is visible\n    expect(page.locator('button.btn-action:has-text(\"chat\")')).to_be_visible()\n\n    # Verify BUTTON is visible\n    expect(page.locator('button.btn-action:has(i.fa-align-left)')).to_be_visible()\n\n    # Verify A is visible\n    expect(page.get_by_role('link', name='2.57 GB')).to_be_visible()\n"
+    }
+  ],
+  "created_at": "2026-05-19T10:25:24.614633",
+  "url": "https://stagging.convue.com/manage_project/20626",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 30,
+  "total_test_cases": 1,
+  "captured_endpoints": [
+    {
+      "path": "/api/project/fetch_by_id",
+      "method": "POST",
+      "count": 8,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:19:08.117856"
+    },
+    {
+      "path": "/api/project/fetch_list_available",
+      "method": "POST",
+      "count": 6,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:54.606825"
+    },
+    {
+      "path": "/api/user/fetch_my_profile",
+      "method": "POST",
+      "count": 4,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:53.746851"
+    },
+    {
+      "path": "/api/company/fetch_list_my_company",
+      "method": "POST",
+      "count": 3,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:54.301550"
+    },
+    {
+      "path": "/api/project/fetch_list_my_project",
+      "method": "POST",
+      "count": 3,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:18:54.589841"
+    },
+    {
+      "path": "/api/plot/generate_report_data_v5",
+      "method": "POST",
+      "count": 2,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:17:47.596491"
+    },
+    {
+      "path": "/api/company/check_domain_access",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:17:30.665962"
+    },
+    {
+      "path": "/api/captcha/config",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:17:30.666257"
+    },
+    {
+      "path": "/api/auth/login",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:17:41.144032"
+    },
+    {
+      "path": "/api/group/fetch_list_enabled",
+      "method": "POST",
+      "count": 1,
+      "last_status": 200,
+      "last_seen": "2026-05-18T11:17:43.106493"
+    }
+  ],
+  "session_id": "ceb8f068",
+  "snapshot_ids": [
+    "snap_95556041bc"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct"
+}

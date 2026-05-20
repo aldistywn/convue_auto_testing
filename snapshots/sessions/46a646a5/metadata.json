@@ -1,0 +1,13 @@
+{
+  "session_id": "46a646a5",
+  "name": "Manage group",
+  "created_at": "2026-05-18T16:55:30.715882",
+  "updated_at": "2026-05-18T16:55:49.109348",
+  "snapshot_ids": [
+    "snap_847029a4fd"
+  ],
+  "total_snapshots": 1,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

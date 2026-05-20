@@ -33,7 +33,7 @@ from reporting_db import (
 BASE_URL = "https://stagging.convue.com"
 API_BASE = "https://api.stagging.convue.com"
 
-FILE_NAME = "Element_Visibility"
+FILE_NAME = "Form_Validation"
 END_POINT1 = "/api/"
 END_POINT2 = ""
 if END_POINT2:
@@ -98,36 +98,28 @@ def perform_ui(page: Page):
 
     page.wait_for_load_state("domcontentloaded")
 
-    # Navigate to gauge via sidebar
+    # Click Login with empty fields
 
-    page.locator('div:nth-child(1) > .q-item__section').click()
+    page.get_by_role('button', name='Login').click()
 
     page.wait_for_load_state('domcontentloaded')
 
 
-    # Verify BUTTON is visible
+    # Fill Email with invalid email
 
-    expect(page.get_by_role('button', name='   Standard Layout')).to_be_visible()
-
-
-    # Verify A is visible
-
-    expect(page.get_by_role('link', name='13.42 GB')).to_be_visible()
+    page.get_by_role('textbox', name='Email').fill('not-an-email')
 
 
-    # Verify DIV is visible
+    # Fill Password with too-short value
 
-    expect(page.get_by_role('tab', name='Plot')).to_be_visible()
-
-
-    # Verify DIV is visible
-
-    expect(page.get_by_role('button', name='Show date picker')).to_be_visible()
+    page.get_by_role('textbox', name='Password').fill('ab')
 
 
-    # Verify BUTTON is visible
+    # Submit with invalid data
 
-    expect(page.get_by_role('button', name='View as data table, testing trend 2')).to_be_visible()
+    page.get_by_role('button', name='Login').click()
+
+    page.wait_for_load_state('domcontentloaded')
 
 
 # ============================================================

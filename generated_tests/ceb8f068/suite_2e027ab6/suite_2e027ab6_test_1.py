@@ -11,7 +11,7 @@ def test_ui(page: Page):
     page.wait_for_load_state('networkidle')
 
     # klik icon fa-gear pada sidebar
-    page.locator('locator("a:nth-child(2) > .q-item__section i").first').click()
+    page.locator("a:nth-child(2) > .q-item__section i").first.click()
     page.wait_for_load_state('domcontentloaded')
 
     # klik manage project
@@ -19,5 +19,5 @@ def test_ui(page: Page):
     page.wait_for_load_state('domcontentloaded')
 
     # tekan view user FTP untuk project milik dika
-    page.locator('tr').filter(has_text='dika').locator('button.btn-action:has(i.fa-ftp)').click()
+    page.locator('tr').filter(has_text='Dika').locator('button.btn-action:has(i.fa-server)').click()
     page.wait_for_load_state('domcontentloaded')
