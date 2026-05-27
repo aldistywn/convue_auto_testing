@@ -1,0 +1,95 @@
+{
+  "suite_id": "suite_bcdfbac2",
+  "name": "E2E Create and Open Project",
+  "test_cases": [
+    {
+      "name": "E2E Create and Open Project",
+      "description": "Mulai dari halaman /manage_project, buat project baru menggunakan tombol Create, isi nama dan lokasi, lalu klik submit. Verifikasi bahwa user diarahkan ke halaman detail project /manage_project/20627 dan data yang diinput tampil dengan benar.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Create')",
+          "value": "",
+          "expected": "",
+          "description": "klik tombol Create"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "Project Baru",
+          "expected": "",
+          "description": "isi nama"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)')",
+          "value": "Lokasi Baru",
+          "expected": "",
+          "description": "isi lokasi"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Submit')",
+          "value": "",
+          "expected": "",
+          "description": "klik submit"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('body')",
+          "value": "",
+          "expected": "https://stagging.convue.com/manage_project/20627",
+          "description": "Verifikasi bahwa user diarahkan ke halaman detail project /manage_project/20627"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='submit')",
+          "value": "",
+          "expected": "",
+          "description": "klik submit"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "functional",
+      "id": "suite_bcdfbac2_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# E2E Create and Open Project \u2014 Mulai dari halaman /manage_project, buat project baru menggunakan tombol Create, isi nama dan lokasi, lalu klik submit. Verifikasi bahwa user diarahkan ke halaman detail project /manage_project/20627 dan data yang diinput tampil dengan benar.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # klik tombol Create\n    page.get_by_role('button', name='Create').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # isi nama\n    page.get_by_role('textbox', name='Name').fill('Project Baru')\n\n    # isi lokasi\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('Lokasi Baru')\n\n    # klik submit\n    page.get_by_role('button', name='Submit').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi bahwa user diarahkan ke halaman detail project /manage_project/20627\n    expect(page).to_have_url('https://stagging.convue.com/manage_project/20627')\n\n    # klik submit\n    page.get_by_role('button', name='submit').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    }
+  ],
+  "created_at": "2026-05-20T15:25:40.907720",
+  "url": "https://stagging.convue.com/manage_project/20627",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 73,
+  "total_test_cases": 1,
+  "captured_endpoints": [],
+  "session_id": "22725633",
+  "snapshot_ids": [
+    "snap_489422626c",
+    "snap_d97a4acc77",
+    "snap_e75fcd792a",
+    "snap_f847210f63",
+    "snap_15cf1f0cf2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 1,
+    "completed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "E2E Create and Open Project",
+        "status": "success"
+      }
+    ]
+  }
+}

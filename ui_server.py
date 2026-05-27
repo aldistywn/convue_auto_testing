@@ -35,6 +35,7 @@ from utils.snapshot_storage import SnapshotMetadata
 from utils.template_manager import TemplateManager, TestFlowBuilder
 from utils.template_renderer import TemplateRenderer, TestCodeGenerator, TemplateRenderRequest
 from utils.manual_step_converter import ManualStepConverter
+from utils.snapshot_enricher import SnapshotEnricher
 
 try:
     from playwright.sync_api import sync_playwright
@@ -73,6 +74,57 @@ playwright_sessions = {}  # {session_id: {"playwright": Playwright, "browser": B
 tooltip_cache = {}  # {"session_id:page_url": {icon_key: {tooltip: str, count: int}}, ...}
 
 SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def rebalance_recommendation_priorities(scenarios):
+    """Reassign scenario priorities to a 45/45/10-style distribution.
+
+    This is applied at the API boundary so the returned recommendation list
+    stays consistent even when the AI output or fallback heuristics are uneven.
+    """
+    if not scenarios:
+        return scenarios
+
+    total = len(scenarios)
+    priority_mix = [("high", 0.45), ("medium", 0.45), ("low", 0.10)]
+    priority_rank = {"high": 0, "medium": 1, "low": 2}
+
+    raw_counts = [(name, total * weight) for name, weight in priority_mix]
+    counts = {name: int(value) for name, value in raw_counts}
+    remainder = total - sum(counts.values())
+    fractional_parts = sorted(
+        ((value - int(value), idx, name) for idx, (name, value) in enumerate(raw_counts)),
+        key=lambda item: (-item[0], item[1]),
+    )
+    for _, _, name in fractional_parts[:remainder]:
+        counts[name] += 1
+
+    ordered = sorted(
+        enumerate(scenarios),
+        key=lambda item: (
+            priority_rank.get((item[1].get("priority") or "medium").lower(), 99),
+            item[0],
+        ),
+    )
+
+    balanced = []
+    cursor = 0
+    for priority in ("high", "medium", "low"):
+        for _ in range(counts.get(priority, 0)):
+            if cursor >= len(ordered):
+                break
+            scenario = dict(ordered[cursor][1])
+            scenario["priority"] = priority
+            balanced.append(scenario)
+            cursor += 1
+
+    while cursor < len(ordered):
+        scenario = dict(ordered[cursor][1])
+        scenario["priority"] = scenario.get("priority") or "medium"
+        balanced.append(scenario)
+        cursor += 1
+
+    return balanced
 
 CV_TYPES = [
     ("cross_validate_ui_api", "Simple API path (nested object)"),
@@ -356,11 +408,87 @@ def _get_playwright_capture_script(session_id, server_url="http://localhost:5001
         return parts.join(' > ');
     }}
 
-    document.addEventListener('click', function() {{
+    window.__cv_interaction_log = [];
+
+    function getElementText(el) {{
+        if (el.getAttribute && el.getAttribute('title')) {{
+            return el.getAttribute('title').trim();
+        }}
+        if (el.getAttribute && el.getAttribute('aria-label')) {{
+            return el.getAttribute('aria-label').trim();
+        }}
+        if (el.getAttribute && el.getAttribute('alt')) {{
+            return el.getAttribute('alt').trim();
+        }}
+        var t = (el.innerText || el.textContent || '').trim();
+        if (t && t.length < 100) {{
+            return t;
+        }}
+        if (el.className && typeof el.className === 'string') {{
+            var c = el.className.trim();
+            if (c) return c;
+        }}
+        var p = el.parentElement;
+        var d = 0;
+        while (p && d < 3) {{
+            var al = p.getAttribute && p.getAttribute('aria-label');
+            if (al) return al.trim();
+            var tt = p.getAttribute && p.getAttribute('title');
+            if (tt) return tt.trim();
+            var pt = (p.innerText || p.textContent || '').trim();
+            var tag = (p.tagName || '').toLowerCase();
+            if (['button','a','label','summary','th'].indexOf(tag) >= 0) {{
+                return pt || tag;
+            }}
+            if (p.className && typeof p.className === 'string') {{
+                var c = p.className.trim();
+                if (c) return c;
+            }}
+            if (pt && pt.length < 100) {{
+                return pt;
+            }}
+            p = p.parentElement;
+            d++;
+        }}
+        if (el.value) {{
+            return el.value.trim().substring(0, 80);
+        }}
+        return '';
+    }}
+
+    function logInteraction(type, el) {{
+        var text = '';
+        if (type === 'submit') {{
+            if (el.submitter) {{
+                text = getElementText(el.submitter);
+            }}
+            if (!text) {{
+                var btn = el.querySelector('button[type="submit"], input[type="submit"]');
+                if (btn) text = getElementText(btn);
+            }}
+            if (!text) text = 'submit';
+        }} else {{
+            text = getElementText(el);
+        }}
+        if (type !== 'submit' && !text) return;
+        var info = {{
+            t: type,
+            text: text.substring(0, 100),
+            selector: computeCssSelector(el) || ''
+        }};
+        window.__cv_interaction_log.push(info);
+    }}
+
+    document.addEventListener('click', function(e) {{
+        logInteraction('click', e.target);
         scheduleCapture('click');
     }}, true);
-    document.addEventListener('change', function() {{ scheduleCapture('change'); }}, true);
-    document.addEventListener('submit', function() {{
+    document.addEventListener('change', function(e) {{
+        logInteraction('change', e.target);
+        scheduleCapture('change');
+    }}, true);
+    document.addEventListener('submit', function(e) {{
+        logInteraction('submit', e.target);
         scheduleCapture('submit');
         setTimeout(function() {{ triggerCapture('post-submit'); }}, 2500);
     }}, true);
@@ -373,10 +501,17 @@ def _get_playwright_capture_script(session_id, server_url="http://localhost:5001
         setTimeout(function() {{ triggerCapture('load'); }}, 1000);
     }}
 
+    var modalTimer = null;
+    function scheduleModalCapture(reason) {{
+        clearTimeout(modalTimer);
+        modalTimer = setTimeout(function() {{ triggerCapture(reason); }}, 800);
+    }}
+
     var notifObserver = new MutationObserver(function(mutations) {{
         mutations.forEach(function(mutation) {{
             mutation.addedNodes.forEach(function(node) {{
                 if (node.nodeType !== Node.ELEMENT_NODE) return;
+                // Notifications
                 if ((node.getAttribute && node.getAttribute('role') === 'alert') ||
                     (node.getAttribute && node.getAttribute('role') === 'status') ||
                     (node.classList && node.classList.contains('q-notification'))) {{
@@ -387,6 +522,38 @@ def _get_playwright_capture_script(session_id, server_url="http://localhost:5001
                     var alerts = node.querySelectorAll('[role="alert"], [role="status"], .q-notification');
                     if (alerts.length > 0) {{
                         triggerCapture('notification');
+                    }}
+                }}
+                // Modals / dialogs / popups
+                if (node.getAttribute && (
+                    node.getAttribute('role') === 'dialog' ||
+                    node.getAttribute('role') === 'alertdialog' ||
+                    node.getAttribute('aria-modal') === 'true'
+                )) {{
+                    scheduleModalCapture('modal');
+                    return;
+                }}
+                if (node.tagName && node.tagName.toLowerCase() === 'dialog') {{
+                    scheduleModalCapture('dialog');
+                    return;
+                }}
+                if (node.classList && (
+                    node.classList.contains('q-dialog') ||
+                    node.classList.contains('modal') ||
+                    node.classList.contains('modal-backdrop') ||
+                    node.classList.contains('modal-dialog') ||
+                    node.classList.contains('v--modal-overlay')
+                )) {{
+                    scheduleModalCapture('modal');
+                    return;
+                }}
+                if (node.querySelectorAll) {{
+                    var dialogs = node.querySelectorAll(
+                        '[role="dialog"], [role="alertdialog"], [aria-modal="true"], ' +
+                        'dialog, .q-dialog, .modal-backdrop, .modal-dialog'
+                    );
+                    if (dialogs.length > 0) {{
+                        scheduleModalCapture('modal');
                     }}
                 }}
             }});
@@ -772,7 +939,7 @@ def _capture_sidebar_elements(page, last_click_selector=None):
     return sidebar_elements
 
 
-def _cdp_capture_snapshot(page, session_id):
+def _cdp_capture_snapshot(page, session_id, reason="cdp"):
     """Capture snapshot using CDP accessibility tree for accurate Playwright locators."""
     try:
         cdp = page.context.new_cdp_session(page)
@@ -1164,6 +1331,25 @@ def _cdp_capture_snapshot(page, session_id):
             seen_ax_selectors.add(selector)
             elements.append(sidebar_element)
 
+    # Capture interactive elements inside visible dialogs/popups (Quasar QDialog, etc.)
+    try:
+        _capture_dialog_elements(page, elements, seen_ax_selectors)
+    except Exception:
+        pass
+
+    # Read and clear interaction log from the page (tracked by injected capture script)
+    interaction_log = []
+    try:
+        interaction_log = page.evaluate("""() => {
+            var log = window.__cv_interaction_log || [];
+            window.__cv_interaction_log = [];
+            return log;
+        }""")
+        if not isinstance(interaction_log, list):
+            interaction_log = []
+    except Exception:
+        interaction_log = []
+
     snapshot = {
         "url": page_info["url"],
         "title": page_info["title"],
@@ -1176,12 +1362,98 @@ def _cdp_capture_snapshot(page, session_id):
             "buttons": page_info["buttons"],
             "links": page_info["links"],
         },
-        "capture_reason": "cdp",
+        "capture_reason": reason,
+        "interaction_log": interaction_log,
     }
 
     screenshot_bytes = page.screenshot(type="png", full_page=False)
 
     return snapshot, screenshot_bytes
+
+
+def _capture_dialog_elements(page, elements, seen_selectors):
+    """Capture interactive elements inside visible dialogs/popups (Quasar QDialog, etc.)."""
+    for dialog_selector in (".q-dialog", ".q-menu", ".q-popup"):
+        dialogs = page.query_selector_all(dialog_selector)
+        for dialog in dialogs:
+            try:
+                if not dialog.evaluate("(d) => d.getClientRects().length > 0"):
+                    continue
+            except Exception:
+                continue
+            # Query interactive children inside this visible dialog
+            child_selectors = [
+                "button", "a", "input", "textarea", "select",
+                ".q-checkbox", ".q-radio", "[role='checkbox']", "[role='radio']",
+                ".q-btn", "[role='button']",
+                "[role='tab']", "[role='switch']", "[role='slider']",
+            ]
+            for child_sel in child_selectors:
+                children = dialog.query_selector_all(child_sel)
+                for child in children:
+                    try:
+                        tag = (child.evaluate("(n) => n.tagName") or "").upper()
+                        text = (child.text_content() or "").strip()
+                        role = child.get_attribute("role") or ""
+                        aria_label = child.get_attribute("aria-label") or ""
+
+                        attrs = {}
+                        for k in ("type", "name", "id", "class", "placeholder", "data-testid"):
+                            v = child.get_attribute(k)
+                            if v:
+                                attrs[k] = v
+
+                        testid = attrs.get("data-testid", "")
+                        elem_id = attrs.get("id", "")
+                        cls = attrs.get("class", "")
+
+                        sel = ""
+                        if testid:
+                            sel = f'[data-testid="{testid}"]'
+                        elif elem_id:
+                            sel = f"#{elem_id}"
+                        elif cls:
+                            first_cls = cls.split()[0]
+                            if first_cls and first_cls.replace("-", "_").replace("_", "").isalnum():
+                                sel = f"{tag.lower()}.{first_cls}"
+                            else:
+                                sel = tag.lower()
+                        else:
+                            sel = tag.lower()
+
+                        if text and not sel.startswith("#") and not sel.startswith("[data-test") and tag.lower() in ('a', 'label', 'span', 'div', 'button', 'input'):
+                            safe_text = text.replace("'", "\\'")[:50]
+                            if len(safe_text) > 1:
+                                sel = f"{sel}:has-text('{safe_text}')"
+
+                        if sel in seen_selectors:
+                            continue
+                        seen_selectors.add(sel)
+
+                        pw = {}
+                        if role and (aria_label or text):
+                            clean = (aria_label or text).replace("'", "\\'")[:80]
+                            pw = {"role": f"getByRole('{role}', {{ name: '{clean}' }})"}
+                        elif testid:
+                            pw = {"test_id": f"getByTestId('{testid}')"}
+                        elif role:
+                            pw = {"role": f"getByRole('{role}')"}
+                        else:
+                            pw = {"css": f"page.locator('{sel}')"}
+
+                        elements.append({
+                            "tag_name": tag,
+                            "selector": sel,
+                            "text_content": text,
+                            "role": role,
+                            "accessible_name": aria_label or text,
+                            "attributes": {k: v for k, v in attrs.items() if k in (
+                                "type", "placeholder", "aria-label", "data-testid", "href", "name", "id")},
+                            "pw": pw,
+                            "in_dialog": True,
+                        })
+                    except Exception:
+                        pass
 
 
 def _start_playwright_session(session_id, url, headless=False):
@@ -1216,6 +1488,7 @@ def _start_playwright_session(session_id, url, headless=False):
             data["context"] = context
             data["capture_queue"] = []
             data["cmd_event"] = cmd_event
+            data["modal_last_trigger"] = 0.0
             playwright_sessions[sid] = data
 
             page.goto(target_url, wait_until="domcontentloaded", timeout=60000)
@@ -1236,7 +1509,8 @@ def _start_playwright_session(session_id, url, headless=False):
                     elif cmd == "capture" or (isinstance(cmd, dict) and cmd.get("cmd") == "capture_cdp"):
                         try:
                             if not page.is_closed():
-                                result = _cdp_capture_snapshot(page, sid)
+                                reason = cmd.get("reason", "cdp") if isinstance(cmd, dict) else "cdp"
+                                result = _cdp_capture_snapshot(page, sid, reason=reason)
                                 if result:
                                     snapshot_data, screenshot_bytes = result
                                     payload = json.dumps({
@@ -1268,6 +1542,22 @@ def _start_playwright_session(session_id, url, headless=False):
                                     f.write(shot_bytes)
                         except Exception:
                             pass
+
+                # Modal detection polling: check for visible q-dialog every ~2s
+                try:
+                    if not page.is_closed():
+                        now = time.time()
+                        if now - data["modal_last_trigger"] >= 3.0:
+                            modal_visible = page.evaluate("""() => {
+                                const d = document.querySelector('.q-dialog');
+                                return d && d.getClientRects().length > 0;
+                            }""")
+                            if modal_visible:
+                                data["modal_last_trigger"] = now
+                                data["capture_queue"].append({"cmd": "capture_cdp", "reason": "modal"})
+                                cmd_event.set()
+                except Exception:
+                    pass
         except Exception as e:
             import traceback
             traceback.print_exc()
@@ -1858,6 +2148,98 @@ def _proxy_fetch(session_id, target_url, method="GET", body=None, headers=None):
         return _get_session_opener(session_id, insecure=True).open(_build_request(), timeout=20)
 
 
+def _enrich_snapshot_elements(session_id: str, snapshot_id: str, elements: list, page_url: str):
+    """Background thread: enrich snapshot elements with AI roles/effects."""
+    print(f"[Enrichment] Starting enrichment for {snapshot_id} ({len(elements)} elements) url={page_url}", flush=True)
+    try:
+        enricher = SnapshotEnricher(
+            api_key=OPENROUTER_API_KEY,
+            model=MODEL_ALIASES.get(OPENROUTER_MODEL, OPENROUTER_MODEL or "google/gemma-4-31b-it:free")
+        )
+        timeline = active_sessions.get(session_id, {}).get("timeline", [])
+        last_timeline = []
+        if timeline:
+            last_timeline = timeline[-1].get("log", []) if isinstance(timeline[-1], dict) else []
+
+        enriched = enricher.enrich_elements(elements, timeline=last_timeline, url=page_url)
+        if enriched:
+            enrichment = storage.load_enrichment(session_id) or {}
+            enrichment.setdefault("element_roles", {})[snapshot_id] = enriched
+            storage.save_enrichment(session_id, enrichment)
+            print(f"[Enrichment] Saved {len(enriched)} enriched elements for {snapshot_id}", flush=True)
+        else:
+            print(f"[Enrichment] AI returned empty enrichment for {snapshot_id}", flush=True)
+    except Exception as e:
+        print(f"[Enrichment] Error enriching snapshot {snapshot_id}: {e}", flush=True)
+
+
+def _build_session_flow(session_id: str, snap_list: list = None, snapshots_data: list = None, timeline: list = None):
+    """Background thread: build flow graph from all session snapshots.
+    
+    Args:
+        session_id: Session identifier
+        snap_list: Optional pre-loaded snapshot metadata list (avoids disk race)
+        snapshots_data: Optional pre-loaded snapshot data list
+        timeline: Pre-filtered timeline entries for remaining snapshots
+    """
+    print(f"[Flow] Starting flow analysis for session {session_id}", flush=True)
+    try:
+        if snap_list is None:
+            # Fallback: load from active_sessions or storage
+            session = active_sessions.get(session_id)
+            if not session:
+                if session_id not in storage.session_index:
+                    print(f"[Flow] Session {session_id} not found", flush=True)
+                    return
+                session = storage.session_index.get(session_id, {})
+            snap_list = session.get("snapshots", [])
+            if not snap_list and session_id in storage.session_index:
+                stored = storage.session_index.get(session_id, {})
+                snap_ids = stored.get("snapshot_ids", [])
+                for sid in snap_ids:
+                    entry = storage.load_snapshot(sid, session_id=session_id)
+                    if entry:
+                        meta = entry.get("metadata", {})
+                        snap_list.append({
+                            "snapshot_id": sid,
+                            "url": meta.get("url", ""),
+                            "title": meta.get("title", ""),
+                            "element_count": meta.get("element_count", 0),
+                        })
+        if not snap_list:
+            print(f"[Flow] No snapshots for session {session_id}", flush=True)
+            return
+        if snapshots_data is None:
+            snapshots_data = []
+            for s in snap_list:
+                sid = s.get("snapshot_id", "")
+                if sid:
+                    entry = storage.load_snapshot(sid, session_id=session_id)
+                    if entry:
+                        snapshots_data.append(entry)
+        enricher = SnapshotEnricher(
+            api_key=OPENROUTER_API_KEY,
+            model=MODEL_ALIASES.get(OPENROUTER_MODEL, OPENROUTER_MODEL or "google/gemma-4-31b-it:free")
+        )
+        # Use passed timeline (pre-filtered from stop endpoint), else fallback to active_sessions
+        if not timeline:
+            timeline = active_sessions.get(session_id, {}).get("timeline", [])
+        if not timeline:
+            existing = storage.load_enrichment(session_id) or {}
+            timeline = existing.get("timeline", [])
+        flow = enricher.build_flow(session_id, snap_list, snapshots_data, timeline=timeline)
+        if flow:
+            enrichment = storage.load_enrichment(session_id) or {}
+            enrichment["flow"] = flow
+            storage.save_enrichment(session_id, enrichment)
+            flow_count = len(flow.get("flows", []))
+            print(f"[Flow] Saved {flow_count} flows for session {session_id}", flush=True)
+        else:
+            print(f"[Flow] AI returned no flow data for session {session_id}", flush=True)
+    except Exception as e:
+        print(f"[Flow] Error building flow for session {session_id}: {e}", flush=True)
+
+
 def _collect_session_summaries():
     session_ids = set(storage.session_index.keys()) | set(active_sessions.keys())
     sessions_list = []
@@ -1866,6 +2248,7 @@ def _collect_session_summaries():
         stored = storage.session_index.get(session_id, {})
         active = active_sessions.get(session_id, {})
         pw_active = session_id in playwright_sessions and playwright_sessions[session_id].get("page") and not playwright_sessions[session_id]["page"].is_closed()
+        enrichment_exists = storage.load_enrichment(session_id) is not None
         sessions_list.append({
             "session_id": session_id,
             "name": active.get("name") or stored.get("name") or "Unnamed Recording",
@@ -1877,6 +2260,7 @@ def _collect_session_summaries():
             "ssl_warning": active.get("ssl_warning", ""),
             "recorder_type": active.get("recorder_type", "proxy"),
             "playwright_active": pw_active,
+            "enrichment_ready": enrichment_exists,
         })
 
     sessions_list.sort(key=lambda item: item.get("created") or "", reverse=True)
@@ -2416,6 +2800,7 @@ def api_recording_start():
             "status": "recording",
             "last_capture_at": None,
             "recorder_type": "playwright",
+            "timeline": [],
         }
 
         playwright_ok = False
@@ -2563,6 +2948,18 @@ def api_recording_capture():
         element_count = len(snapshot.get("elements", []))
         page_url = url or snapshot.get("url") or active_sessions[session_id].get("url", "")
 
+        # Store interaction log as timeline immediately (before dedup — preserve all clicks)
+        interaction_log = snapshot.get("interaction_log", [])
+        if interaction_log:
+            session = active_sessions.get(session_id)
+            if session:
+                timeline = session.setdefault("timeline", [])
+                entry = next((e for e in timeline if e.get("snapshot_id") == snapshot_id), None)
+                if entry:
+                    entry["log"] = interaction_log
+                else:
+                    timeline.append({"snapshot_id": snapshot_id, "url": page_url, "log": interaction_log})
+
         # Content-based dedup: skip if same page state already captured
         elements = snapshot.get("elements", [])
         content_fingerprint = "|".join(
@@ -2640,6 +3037,9 @@ def api_recording_capture():
                 pw_data["cmd_event"].set()
             except Exception:
                 pass
+
+        # Enrichment moved to stop endpoint — runs after merge for accurate element count
+        print(f"[Enrichment] Deferred to stop-time for {snapshot_id} ({len(elements)} elements)", flush=True)
 
         return jsonify({
             "success": True,
@@ -2748,20 +3148,41 @@ def api_recording_stop():
         session["end_time"] = datetime.now().isoformat()
         proxy_openers.pop(session_id, None)
 
-        # Prune inferior snapshots: keep only the snapshot with most elements per unique URL
+        # Merge same-URL snapshots: combine elements (dedup by selector) into primary, delete rest
         url_groups = defaultdict(list)
         for snap in session.get("snapshots", []):
             url_groups[snap["url"]].append(snap)
 
         pruned_count = 0
         for url, snaps in url_groups.items():
+            if len(snaps) <= 1:
+                continue
+
             snaps.sort(key=lambda s: s["element_count"], reverse=True)
+            primary = snaps[0]
+
+            primary_entry = storage.load_snapshot(primary["snapshot_id"], session_id=session_id)
+            if not primary_entry:
+                continue
+            primary_snap = primary_entry.get("snapshot", {})
+            merged_elements = list(primary_snap.get("elements", []))
+            seen_selectors = {e.get("selector", "") for e in merged_elements if e.get("selector")}
+
             for surplus in snaps[1:]:
                 sid = surplus["snapshot_id"]
+                surplus_entry = storage.load_snapshot(sid, session_id=session_id)
+                if surplus_entry and surplus_entry.get("snapshot"):
+                    for elem in surplus_entry["snapshot"].get("elements", []):
+                        sel = elem.get("selector", "")
+                        if sel and sel not in seen_selectors:
+                            seen_selectors.add(sel)
+                            merged_elements.append(elem)
+
+                # Delete surplus snapshot file
                 snap_path = _snapshot_path(session_id, sid)
                 if snap_path:
                     snap_path.unlink()
-                # Remove screenshot
+                # Delete screenshot
                 screenshot = os.path.join(BASE_DIR, "..", "snapshots", "sessions", session_id, "screenshots", f"{sid}.png")
                 if os.path.exists(screenshot):
                     os.unlink(screenshot)
@@ -2773,12 +3194,62 @@ def api_recording_stop():
                     session_data["snapshot_ids"] = [s for s in session_data["snapshot_ids"] if s != sid]
                 pruned_count += 1
 
+            # Save merged primary snapshot back to disk
+            primary_snap["elements"] = merged_elements
+            primary_snap["element_count"] = len(merged_elements)
+            primary_entry["metadata"]["element_count"] = len(merged_elements)
+            primary_path = _snapshot_path(session_id, primary["snapshot_id"])
+            if primary_path:
+                with open(primary_path, "w") as f:
+                    json.dump(primary_entry, f, indent=2)
+
         if pruned_count > 0:
             session_data = storage.session_index.get(session_id)
             if session_data:
                 session_data["total_snapshots"] = len(session_data["snapshot_ids"])
                 session_data["updated_at"] = datetime.now().isoformat()
                 storage._save_index()
+
+        # Enrich all remaining snapshots after merge (one API call per snapshot)
+        enrich_threads = []
+        if OPENROUTER_API_KEY and session.get("snapshots"):
+            for snap in session.get("snapshots", []):
+                sid = snap.get("snapshot_id", "")
+                url = snap.get("url", "")
+                entry = storage.load_snapshot(sid, session_id=session_id)
+                if entry and entry.get("snapshot"):
+                    elements = entry["snapshot"].get("elements", [])
+                    if elements:
+                        print(f"[Enrichment] Post-merge enrichment for {sid} ({len(elements)} elements)", flush=True)
+                        t = threading.Thread(
+                            target=_enrich_snapshot_elements,
+                            args=(session_id, sid, elements, url),
+                            daemon=True
+                        )
+                        t.start()
+                        enrich_threads.append(t)
+
+        # Flow analysis AFTER all enrichment threads complete (coordinator thread)
+        if OPENROUTER_API_KEY and session.get("snapshots"):
+            snap_list = list(session.get("snapshots", []))
+            snapshots_data = []
+            for s in snap_list:
+                sid = s.get("snapshot_id", "")
+                if sid:
+                    entry = storage.load_snapshot(sid, session_id=session_id)
+                    if entry:
+                        snapshots_data.append(entry)
+            full_timeline = active_sessions.get(session_id, {}).get("timeline", [])
+
+            def _flow_coordinator():
+                """Wait for all enrichment threads, then run flow analysis."""
+                for et in enrich_threads:
+                    et.join(timeout=120)
+                print(f"[Flow] All enrichment done, launching flow analysis for {session_id} ({len(snap_list)} snapshots, {len(full_timeline)} timeline entries)", flush=True)
+                _build_session_flow(session_id, snap_list, snapshots_data, full_timeline)
+
+            t = threading.Thread(target=_flow_coordinator, daemon=True)
+            t.start()
 
         return jsonify({
             "success": True,
@@ -2793,6 +3264,69 @@ def api_recording_stop():
         return jsonify({"success": False, "error": str(e)}), 500
 
 
+@app.route("/api/sessions/<session_id>/timeline", methods=["POST"])
+def api_session_timeline(session_id):
+    """Store interaction log (timeline) for a snapshot within a session."""
+    try:
+        data = request.get_json() or {}
+        snapshot_id = data.get("snapshot_id", "").strip()
+        log = data.get("log", [])
+        url = data.get("url", "")
+
+        if not session_id or session_id not in active_sessions:
+            return jsonify({"success": False, "error": "Invalid session ID"}), 400
+
+        if not isinstance(log, list):
+            return jsonify({"success": False, "error": "log must be a list"}), 400
+
+        session = active_sessions[session_id]
+        timeline = session.setdefault("timeline", [])
+
+        # Replace existing entry for same snapshot_id or append
+        entry = next((e for e in timeline if e.get("snapshot_id") == snapshot_id), None)
+        if entry:
+            entry["log"] = log
+            if url:
+                entry["url"] = url
+        else:
+            timeline.append({"snapshot_id": snapshot_id, "url": url or "", "log": log})
+
+        return jsonify({"success": True, "session_id": session_id, "log_entries": len(log)})
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+@app.route("/api/sessions/<session_id>/enrichment", methods=["GET"])
+def api_session_enrichment(session_id):
+    """Return enrichment data (element roles + flow graph) for a session."""
+    try:
+        enrichment = storage.load_enrichment(session_id)
+        if enrichment:
+            return jsonify({"success": True, "enrichment": enrichment})
+        return jsonify({"success": True, "enrichment": None})
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+@app.route("/api/sessions/<session_id>/analyze-flow", methods=["POST"])
+def api_session_analyze_flow(session_id):
+    """Manually trigger flow analysis for a session (fallback)."""
+    try:
+        if session_id not in storage.session_index and session_id not in active_sessions:
+            return jsonify({"success": False, "error": "Session not found"}), 404
+        if OPENROUTER_API_KEY:
+            t = threading.Thread(
+                target=_build_session_flow,
+                args=(session_id,),
+                daemon=True
+            )
+            t.start()
+            return jsonify({"success": True, "message": "Flow analysis started"})
+        return jsonify({"success": False, "error": "No API key configured"}), 400
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
 @app.route("/api/recording/sessions", methods=["GET"])
 def api_recording_sessions():
     """List all recording sessions"""
@@ -2803,6 +3337,71 @@ def api_recording_sessions():
             "sessions": sessions_list,
             "total": len(sessions_list)
         })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+@app.route("/api/sessions/<session_id>/starting-page", methods=["GET", "POST"])
+def api_session_starting_page(session_id):
+    """Get or set the starting page for a session"""
+    try:
+        if session_id not in storage.session_index:
+            return jsonify({"success": False, "error": "Invalid session ID"}), 400
+
+        if request.method == "POST":
+            data = request.get_json() or {}
+            snapshot_id = data.get("snapshot_id")
+
+            if snapshot_id is None:
+                # Clear starting page
+                active_sessions.setdefault(session_id, {})["starting_snapshot_id"] = None
+                active_sessions[session_id]["starting_page_url"] = None
+                return jsonify({"success": True, "starting_snapshot_id": None, "starting_page_url": None})
+
+            # Validate snapshot exists
+            snap_data = storage.load_snapshot(snapshot_id, session_id=session_id)
+            if not snap_data:
+                return jsonify({"success": False, "error": "Snapshot not found"}), 404
+
+            snap_url = snap_data.get("snapshot", {}).get("url", "") or snap_data.get("metadata", {}).get("url", "")
+            active_sessions.setdefault(session_id, {})["starting_snapshot_id"] = snapshot_id
+            active_sessions[session_id]["starting_page_url"] = snap_url
+
+            return jsonify({
+                "success": True,
+                "starting_snapshot_id": snapshot_id,
+                "starting_page_url": snap_url
+            })
+
+        # GET: return current starting page info
+        session_data = active_sessions.get(session_id, {})
+        return jsonify({
+            "success": True,
+            "starting_snapshot_id": session_data.get("starting_snapshot_id"),
+            "starting_page_url": session_data.get("starting_page_url")
+        })
+
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+@app.route("/api/sessions/<session_id>", methods=["DELETE"])
+def api_session_delete(session_id):
+    """Delete a recording session and all its snapshots"""
+    try:
+        if session_id not in storage.session_index:
+            return jsonify({"success": False, "error": "Session not found"}), 404
+
+        # Remove from active_sessions
+        if session_id in active_sessions:
+            del active_sessions[session_id]
+
+        # Delete via storage (removes files + index entry)
+        success = storage.delete_session(session_id, archive=False)
+        if not success:
+            return jsonify({"success": False, "error": "Failed to delete session"}), 500
+
+        return jsonify({"success": True, "message": f"Session '{session_id}' deleted"})
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
 
@@ -3035,12 +3634,14 @@ def api_session_recommendations(session_id):
         merged_elements = []
         seen_keys = set()
         for snap in snapshots:
+            snap_url = snap.get("url", "")
             for el in snap.get("elements", []):
                 sel = el.get("selector", "")
                 row_ctx = el.get("row_context", [])
-                key = sel + '|' + '|'.join(str(c) for c in row_ctx) if row_ctx else sel
+                key = snap_url + '|' + sel + '|' + '|'.join(str(c) for c in row_ctx) if row_ctx else snap_url + '|' + sel
                 if key not in seen_keys:
                     seen_keys.add(key)
+                    el["_snapshot_url"] = snap_url
                     merged_elements.append(el)
         primary = dict(snapshots[-1])
         primary["elements"] = merged_elements
@@ -3051,10 +3652,16 @@ def api_session_recommendations(session_id):
             model=MODEL_ALIASES.get(OPENROUTER_MODEL, OPENROUTER_MODEL or "google/gemma-4-31b-it:free")
         )
         page_structure = primary.get("page_structure", {})
+        # Get starting page URL from session if set
+        starting_page_url = active_sessions.get(session_id, {}).get("starting_page_url")
+        # Load enrichment data (element roles + flow graph)
+        enrichment = storage.load_enrichment(session_id)
         ai_scenarios = generator._ai_generate_recommendations(
             merged_elements,
-            url=snapshots[-1].get("url", ""),
-            page_structure=page_structure
+            url=starting_page_url or snapshots[-1].get("url", ""),
+            page_structure=page_structure,
+            starting_page_url=starting_page_url,
+            enrichment=enrichment
         )
 
         if ai_scenarios:
@@ -3062,7 +3669,9 @@ def api_session_recommendations(session_id):
         else:
             # Fallback to hardcoded analysis
             analyzer = SnapshotAnalyzer(primary)
-            scenarios = analyzer.generate_scenarios(url=snapshots[-1].get("url", ""))
+            scenarios = analyzer.generate_scenarios(url=starting_page_url or snapshots[-1].get("url", ""))
+
+        scenarios = rebalance_recommendation_priorities(scenarios)
 
         recommendations = []
         for i, sc in enumerate(scenarios):
@@ -3111,6 +3720,12 @@ def api_generate_test_cases():
          model_raw = data.get("model") or OPENROUTER_MODEL or "google/gemma-4-31b-it:free"
          model = MODEL_ALIASES.get(model_raw, model_raw)
 
+         # Read starting page URL (halaman induk) from session
+         starting_page_url = active_sessions.get(session_id, {}).get("starting_page_url")
+
+         # Load enrichment data (element roles + flow graph)
+         enrichment = storage.load_enrichment(session_id)
+
          converter = SnapshotToTestCaseConverter(gemma_api_key=api_key if api_key else None, model=model, enable_agent=enable_agent)
          snapshots = []
          urls = []
@@ -3128,21 +3743,38 @@ def api_generate_test_cases():
              return jsonify({"success": False, "error": "No valid snapshots found"}), 404
 
          # Merge elements from ALL snapshots so AI sees elements across multi-page flows.
-         # Keep the last snapshot's URL as the page.goto() starting point.
+         # Keep elements per-page by including URL in dedup key to avoid collapsing
+         # identical selectors from different pages.
          merged_elements = []
          seen_keys = set()
-         for snap in snapshots:
+         for i, snap in enumerate(snapshots):
+             snap_url = urls[i] if i < len(urls) else ""
              for el in snap.get("elements", []):
                  sel = el.get("selector", "")
                  row_ctx = el.get("row_context", [])
-                 key = sel + '|' + '|'.join(str(c) for c in row_ctx) if row_ctx else sel
+                 key = snap_url + '|' + sel + '|' + '|'.join(str(c) for c in row_ctx) if row_ctx else snap_url + '|' + sel
                  if key not in seen_keys:
                      seen_keys.add(key)
+                     el["_snapshot_url"] = snap_url
                      merged_elements.append(el)
-         primary_snapshot = dict(snapshots[-1])
+
+         # If a starting page is set, use its snapshot as primary (instead of last snapshot)
+         # so the AI generates steps from the starting page context
+         if starting_page_url:
+             start_idx = next((i for i, u in enumerate(urls) if u == starting_page_url), -1)
+             if start_idx >= 0:
+                 primary_snapshot = dict(snapshots[start_idx])
+                 primary_url = starting_page_url
+                 print(f"[Generate] Using starting page snapshot idx={start_idx} url={starting_page_url} as primary", flush=True)
+             else:
+                 primary_snapshot = dict(snapshots[-1])
+                 primary_url = urls[-1] if urls else active_sessions.get(session_id, {}).get("url", "")
+                 print(f"[Generate] Starting page {starting_page_url} not in selected snapshots, using last as primary", flush=True)
+         else:
+             primary_snapshot = dict(snapshots[-1])
+             primary_url = urls[-1] if urls else active_sessions.get(session_id, {}).get("url", "")
          primary_snapshot["elements"] = merged_elements
          primary_snapshot["total_elements"] = len(merged_elements)
-         primary_url = urls[-1] if urls else active_sessions.get(session_id, {}).get("url", "")
          print(f"[Merge] Merged {len(merged_elements)} elements from {len(snapshots)} snapshots, start URL: {primary_url}", flush=True)
 
          # NEW: Handle selected_scenarios (from recommendation checkboxes)
@@ -3187,7 +3819,7 @@ def api_generate_test_cases():
                  print(f"[Generate] Scenario {i+1}/{len(selected_scenarios)}: {sc_name}", flush=True)
 
                  scenario_dict = gem._build_custom_scenario(sc_desc, analyzer, primary_url, sc_name)
-                 test_case = gem._generate_test_case(scenario_dict, analyzer, use_mock=False, enable_agent=enable_agent)
+                 test_case = gem._generate_test_case(scenario_dict, analyzer, use_mock=False, enable_agent=enable_agent, starting_page_url=starting_page_url, enrichment=enrichment)
 
                  if test_case:
                      suite.test_cases.append(test_case)
@@ -3199,7 +3831,7 @@ def api_generate_test_cases():
 
                  # Delay between scenarios to respect RPM limits
                  if i < len(selected_scenarios) - 1:
-                     time.sleep(1.5)
+                      time.sleep(5)
 
              if enable_agent and gem.agent:
                  suite.agent_stats = gem.agent.get_statistics()
@@ -3211,7 +3843,7 @@ def api_generate_test_cases():
                  }
          else:
              # Existing flow: single scenario string
-             suite = converter.convert_snapshot(primary_snapshot, primary_url, scenario=scenario, scenario_name=scenario_name)
+             suite = converter.convert_snapshot(primary_snapshot, primary_url, scenario=scenario, scenario_name=scenario_name, starting_page_url=starting_page_url, enrichment=enrichment)
 
          suite_data = suite.to_dict()
          suite_data["session_id"] = session_id
@@ -3229,10 +3861,17 @@ def api_generate_test_cases():
              test_case["status"] = "pending"
              test_case["url"] = test_case.get("url") or suite_data.get("url", "")
 
+             # Build starting page goto step for templates
+             start_goto_code = ""
+             if starting_page_url:
+                 start_goto_code = f"""page.goto("{starting_page_url}")
+    page.wait_for_load_state('networkidle')
+"""
+
              # Use appropriate generator based on template type
              if template_id == "playwright_direct":
                  test_case["code"] = converter.generator.generate_python_direct_template(
-                     suite.test_cases[idx]
+                     suite.test_cases[idx], starting_page_url=starting_page_url
                  )
              elif template.format_type in ["playwright", "hybrid"]:
                  try:
@@ -3245,11 +3884,12 @@ def api_generate_test_cases():
                          test_name=test_case.get("name", f"test_{idx+1}"),
                          url=test_case.get("url", primary_url),
                          test_flow=None,
-                         additional_variables={
-                             "PERFORM_UI": perform_ui_steps,
-                             "END_POINT1": data.get("endpoint1", ""),
-                             "END_POINT2": data.get("endpoint2", "")
-                         }
+                      additional_variables={
+                              "PERFORM_UI": perform_ui_steps,
+                              "STARTING_PAGE_GOTO": start_goto_code,
+                              "END_POINT1": data.get("endpoint1", ""),
+                              "END_POINT2": data.get("endpoint2", "")
+                          }
                      )
                      test_case["code"] = TemplateRenderer.render(render_request)
                  except Exception as render_err:
@@ -3324,13 +3964,32 @@ def api_generated_tests():
         return jsonify({"success": False, "error": str(e)}), 500
 
 
-@app.route("/api/generated-tests/<suite_id>", methods=["GET"])
+@app.route("/api/generated-tests/<suite_id>", methods=["GET", "DELETE"])
 def api_generated_test_detail(suite_id):
-    """Get generated suite details"""
+    """Get or delete generated suite details"""
     try:
         suite_data = generated_suites.get(suite_id)
         if not suite_data:
             return jsonify({"success": False, "error": "Suite not found"}), 404
+
+        if request.method == "DELETE":
+            # Delete from disk
+            session_id = suite_data.get("session_id", "")
+            suite_dir = _suite_output_dir(session_id, suite_id)
+            if suite_dir.exists():
+                import shutil
+                shutil.rmtree(suite_dir)
+                print(f"[Delete] Removed suite directory: {suite_dir}", flush=True)
+            # Also try flat file (legacy location)
+            flat_file = Path(GENERATED_TESTS_DIR) / f"{suite_id}_suite.json"
+            if flat_file.exists():
+                flat_file.unlink()
+                print(f"[Delete] Removed flat suite file: {flat_file}", flush=True)
+            # Remove from in-memory dict
+            del generated_suites[suite_id]
+            return jsonify({"success": True, "message": f"Suite '{suite_data.get('name', suite_id)}' deleted"})
+
+        # GET: return suite detail
         return jsonify({"success": True, **_suite_detail(suite_data)})
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500

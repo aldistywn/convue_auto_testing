@@ -1,0 +1,17 @@
+{
+  "session_id": "d95cff82",
+  "name": "Login",
+  "created_at": "2026-05-25T09:12:44.329359",
+  "updated_at": "2026-05-25T09:14:22.103980",
+  "snapshot_ids": [
+    "snap_d495cdd44e",
+    "snap_bdfc112546",
+    "snap_2c27c3b09d",
+    "snap_bff51e8fcd",
+    "snap_7d95356374"
+  ],
+  "total_snapshots": 5,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

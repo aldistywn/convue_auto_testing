@@ -1,0 +1,360 @@
+{
+  "suite_id": "suite_b3c4d9de",
+  "name": "Forgot Password Navigation",
+  "test_cases": [
+    {
+      "name": "Forgot Password Navigation",
+      "description": "Precondition: User berada di halaman login. Langkah 1: Cari dan klik link 'Forgot Password?'. Langkah 2: Pastikan halaman berpindah ke form reset password. Langkah 3: Verifikasi keberadaan field 'Email' untuk proses reset. Hasil yang diharapkan: User berhasil diarahkan ke halaman reset password dan tombol 'Reset Password' terlihat di layar.",
+      "steps": [
+        {
+          "action": "verify",
+          "target": "getByRole('alert', { name: 'Failed, User not found.' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify Failed, User not found. is visible"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'Forgot Password?' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Forgot Password?"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Password' })",
+          "value": "test_Please input your Password",
+          "expected": null,
+          "description": "Fill Password"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Reset Password' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Reset Password"
+        },
+        {
+          "action": "wait",
+          "target": "page",
+          "value": null,
+          "expected": null,
+          "description": "Wait for action to complete"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": "loaded",
+          "expected": null,
+          "description": "Verify expected result"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_68b7db93_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Forgot Password Navigation \u2014 Precondition: User berada di halaman login. Langkah 1: Cari dan klik link 'Forgot Password?'. Langkah 2: Pastikan halaman berpindah ke form reset password. Langkah 3: Verifikasi keberadaan field 'Email' untuk proses reset. Hasil yang diharapkan: User berhasil diarahkan ke halaman reset password dan tombol 'Reset Password' terlihat di layar.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Verify Failed, User not found. is visible\n    expect(page.get_by_role('alert', name='Failed, User not found.')).to_be_visible()\n\n    # Click Forgot Password?\n    page.get_by_role('link', name='Forgot Password?').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Fill Password\n    page.get_by_role('textbox', name='Password').fill('test_Please input your Password')\n\n    # Click Reset Password\n    page.get_by_role('button', name='Reset Password').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for action to complete\n    # Fill Email\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n    # Fill Email\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n    # Verify expected result\n"
+    },
+    {
+      "name": "Successful Password Reset Request",
+      "description": "Precondition: User berada di halaman Forgot Password. Langkah 1: Masukkan email yang terdaftar pada field 'Email'. Langkah 2: Klik tombol 'Reset Password'. Langkah 3: Tunggu respon dari sistem. Hasil yang diharapkan: Sistem menampilkan notifikasi sukses bahwa instruksi reset password telah dikirim ke email user.",
+      "steps": [
+        {
+          "action": "verify",
+          "target": "getByRole('alert', { name: 'Failed, User not found.' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify Failed, User not found. is visible"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'Forgot Password?' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Forgot Password?"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Password' })",
+          "value": "test_Please input your Password",
+          "expected": null,
+          "description": "Fill Password"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Reset Password' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Reset Password"
+        },
+        {
+          "action": "wait",
+          "target": "page",
+          "value": null,
+          "expected": null,
+          "description": "Wait for action to complete"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_68b7db93_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Successful Password Reset Request \u2014 Precondition: User berada di halaman Forgot Password. Langkah 1: Masukkan email yang terdaftar pada field 'Email'. Langkah 2: Klik tombol 'Reset Password'. Langkah 3: Tunggu respon dari sistem. Hasil yang diharapkan: Sistem menampilkan notifikasi sukses bahwa instruksi reset password telah dikirim ke email user.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Verify Failed, User not found. is visible\n    expect(page.get_by_role('alert', name='Failed, User not found.')).to_be_visible()\n\n    # Click Forgot Password?\n    page.get_by_role('link', name='Forgot Password?').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Fill Password\n    page.get_by_role('textbox', name='Password').fill('test_Please input your Password')\n\n    # Fill Email\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n    # Fill Email\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n    # Click Reset Password\n    page.get_by_role('button', name='Reset Password').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Wait for action to complete\n"
+    },
+    {
+      "name": "Reset Password with Unregistered Email",
+      "description": "Precondition: User berada di halaman Forgot Password. Langkah 1: Masukkan alamat email yang tidak terdaftar dalam sistem pada field 'Email'. Langkah 2: Klik tombol 'Reset Password'. Langkah 3: Amati pesan error yang muncul. Hasil yang diharapkan: Sistem menampilkan pesan 'Failed, User not found.' dan tidak mengirimkan email reset.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'Forgot Password?' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Forgot Password?"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Password' })",
+          "value": "test_Please input your Password",
+          "expected": null,
+          "description": "Fill Password"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('alert', { name: 'Failed, User not found.' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify Failed, User not found. is visible"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_68b7db93_test_3",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Reset Password with Unregistered Email \u2014 Precondition: User berada di halaman Forgot Password. Langkah 1: Masukkan alamat email yang tidak terdaftar dalam sistem pada field 'Email'. Langkah 2: Klik tombol 'Reset Password'. Langkah 3: Amati pesan error yang muncul. Hasil yang diharapkan: Sistem menampilkan pesan 'Failed, User not found.' dan tidak mengirimkan email reset.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Click Forgot Password?\n    page.get_by_role('link', name='Forgot Password?').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Fill Password\n    page.get_by_role('textbox', name='Password').fill('test_Please input your Password')\n\n    # Fill Email\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n    # Fill Email\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n    # Verify Failed, User not found. is visible\n    expect(page.get_by_role('alert', name='Failed, User not found.')).to_be_visible()\n"
+    },
+    {
+      "name": "Reset Password with Empty Email",
+      "description": "Precondition: User berada di halaman Forgot Password. Langkah 1: Kosongkan field 'Email'. Langkah 2: Klik tombol 'Reset Password'. Langkah 3: Verifikasi validasi input. Hasil yang diharapkan: Muncul pesan error yang menyatakan bahwa email harus diisi sebelum melakukan submit.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "",
+          "expected": null,
+          "description": "Kosongkan field 'Email'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Reset Password')",
+          "value": null,
+          "expected": null,
+          "description": "Klik tombol 'Reset Password'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": null,
+          "expected": "Muncul pesan error yang menyatakan bahwa email harus diisi sebelum melakukan submit",
+          "description": "Verifikasi validasi input"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_68b7db93_test_4",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Reset Password with Empty Email \u2014 Precondition: User berada di halaman Forgot Password. Langkah 1: Kosongkan field 'Email'. Langkah 2: Klik tombol 'Reset Password'. Langkah 3: Verifikasi validasi input. Hasil yang diharapkan: Muncul pesan error yang menyatakan bahwa email harus diisi sebelum melakukan submit.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Kosongkan field 'Email'\n    page.get_by_role('textbox', name='Email').fill('test_value')\n\n    # Klik tombol 'Reset Password'\n    page.get_by_role('button', name='Reset Password').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi validasi input\n"
+    },
+    {
+      "name": "Navigation from Home to Login",
+      "description": "Precondition: User berada di landing page https://stagging.convue.com/. Langkah 1: Cari elemen link 'Login'. Langkah 2: Klik link 'Login'. Langkah 3: Verifikasi URL berubah menjadi halaman login. Hasil yang diharapkan: User berpindah halaman dengan lancar dan form login muncul sepenuhnya.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Login')",
+          "value": "",
+          "expected": "",
+          "description": "Klik link 'Login'"
+        },
+        {
+          "action": "verify",
+          "target": "page.url()",
+          "value": "",
+          "expected": "URL berubah menjadi halaman login",
+          "description": "Verifikasi URL berubah menjadi halaman login"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "",
+          "expected": "Form login muncul sepenuhnya",
+          "description": "Verifikasi URL berubah menjadi halaman login dan form login muncul"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_68b7db93_test_5",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Navigation from Home to Login \u2014 Precondition: User berada di landing page https://stagging.convue.com/. Langkah 1: Cari elemen link 'Login'. Langkah 2: Klik link 'Login'. Langkah 3: Verifikasi URL berubah menjadi halaman login. Hasil yang diharapkan: User berpindah halaman dengan lancar dan form login muncul sepenuhnya.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik link 'Login'\n    page.get_by_role('link', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi URL berubah menjadi halaman login\n    # Verifikasi URL berubah menjadi halaman login dan form login muncul\n"
+    },
+    {
+      "name": "Login Attempt with SQL Injection Pattern",
+      "description": "Precondition: User berada di halaman login. Langkah 1: Masukkan string SQL injection (contoh: ' OR 1=1 --) pada field 'Email'. Langkah 2: Masukkan password sembarang. Langkah 3: Klik tombol submit login. Hasil yang diharapkan: Sistem tidak memberikan akses masuk dan menampilkan pesan error 'Failed, User not found.' atau pesan kegagalan login umum.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "' OR 1=1 --",
+          "expected": "",
+          "description": "Masukkan string SQL injection pada field 'Email'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "password123",
+          "expected": "",
+          "description": "Masukkan password sembarang"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='Failed, User not found.')",
+          "value": "",
+          "expected": "Sistem menampilkan pesan error 'Failed, User not found.'",
+          "description": "Verifikasi sistem tidak memberikan akses masuk dan menampilkan pesan error"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol submit login"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_68b7db93_test_6",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Login Attempt with SQL Injection Pattern \u2014 Precondition: User berada di halaman login. Langkah 1: Masukkan string SQL injection (contoh: ' OR 1=1 --) pada field 'Email'. Langkah 2: Masukkan password sembarang. Langkah 3: Klik tombol submit login. Hasil yang diharapkan: Sistem tidak memberikan akses masuk dan menampilkan pesan error 'Failed, User not found.' atau pesan kegagalan login umum.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Masukkan string SQL injection pada field 'Email'\n    page.get_by_role('textbox', name='Email').fill('' OR 1=1 --')\n\n    # Masukkan password sembarang\n    page.get_by_role('textbox', name='Password').fill('password123')\n\n    # Verifikasi sistem tidak memberikan akses masuk dan menampilkan pesan error\n    # Klik tombol submit login\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    }
+  ],
+  "created_at": "2026-05-20T16:52:25.196838",
+  "url": "https://stagging.convue.com/",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 7,
+  "total_test_cases": 6,
+  "captured_endpoints": [],
+  "session_id": "0d79e9b9",
+  "snapshot_ids": [
+    "snap_e76c17f6f2",
+    "snap_9c6e7d8409"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 6,
+    "completed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Forgot Password Navigation",
+        "status": "success"
+      },
+      {
+        "name": "Successful Password Reset Request",
+        "status": "success"
+      },
+      {
+        "name": "Reset Password with Unregistered Email",
+        "status": "success"
+      },
+      {
+        "name": "Reset Password with Empty Email",
+        "status": "success"
+      },
+      {
+        "name": "Navigation from Home to Login",
+        "status": "success"
+      },
+      {
+        "name": "Login Attempt with SQL Injection Pattern",
+        "status": "success"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "suite_id": "suite_f5f5d3f1",
+  "name": "Copy Project Success",
+  "test_cases": [
+    {
+      "name": "Copy Project Success",
+      "description": "Precondition: User berada di halaman induk (https://stagging.convue.com/manage_project). Langkah 1: Klik tombol 'copy' pada baris project 20622 untuk menuju halaman https://stagging.convue.com/manage_project/20622/copy. Langkah 2: Isi input 'Name' dengan nama project unik yang baru. Langkah 3: Isi input 'Search Location (e.g. -7.342960, 112.763432)' dengan koordinat lokasi yang valid. Langkah 4: Klik tombol 'Create'. Hasil yang diharapkan: Project baru berhasil dibuat sebagai salinan dari project 20622 dan user diarahkan kembali ke daftar project.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='20622').locator('button.btn-action:has-text(\"edit\")')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'copy' pada baris project 20622"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "Project Copy Unique 123",
+          "expected": "",
+          "description": "Isi input 'Name' dengan nama project unik yang baru"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)')",
+          "value": "-7.342960, 112.763432",
+          "expected": "",
+          "description": "Isi input 'Search Location' dengan koordinat lokasi yang valid"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('button:has-text(\"Create\")')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Create'"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('tr').filter(has_text='Project Copy Unique 123')",
+          "value": "",
+          "expected": "Project baru berhasil dibuat sebagai salinan dari project 20622 dan user diarahkan kembali ke daftar project",
+          "description": "Verifikasi project baru berhasil dibuat dan user kembali ke daftar project"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_f5f5d3f1_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Copy Project Success \u2014 Precondition: User berada di halaman induk (https://stagging.convue.com/manage_project). Langkah 1: Klik tombol 'copy' pada baris project 20622 untuk menuju halaman https://stagging.convue.com/manage_project/20622/copy. Langkah 2: Isi input 'Name' dengan nama project unik yang baru. Langkah 3: Isi input 'Search Location (e.g. -7.342960, 112.763432)' dengan koordinat lokasi yang valid. Langkah 4: Klik tombol 'Create'. Hasil yang diharapkan: Project baru berhasil dibuat sebagai salinan dari project 20622 dan user diarahkan kembali ke daftar project.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik tombol 'copy' pada baris project 20622\n    page.locator('tr').filter(has_text='20622').locator('button.btn-action:has-text(\"edit\")').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Isi input 'Name' dengan nama project unik yang baru\n    page.get_by_role('textbox', name='Name').fill('Project Copy Unique 123')\n\n    # Isi input 'Search Location' dengan koordinat lokasi yang valid\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('-7.342960, 112.763432')\n\n    # Klik tombol 'Create'\n    page.locator('button:has-text(\"Create\")').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi project baru berhasil dibuat dan user kembali ke daftar project\n"
+    }
+  ],
+  "created_at": "2026-05-25T09:49:48.645730",
+  "url": "https://stagging.convue.com/manage_project",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 147,
+  "total_test_cases": 1,
+  "captured_endpoints": [],
+  "session_id": "303119b0",
+  "snapshot_ids": [
+    "snap_fd9fd215c0",
+    "snap_f6c8cc2356",
+    "snap_6d25c92f02",
+    "snap_02cecfeb97"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 1,
+    "completed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Copy Project Success",
+        "status": "success"
+      }
+    ]
+  }
+}

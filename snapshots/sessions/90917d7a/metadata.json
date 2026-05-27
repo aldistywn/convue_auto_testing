@@ -1,0 +1,28 @@
+{
+  "session_id": "90917d7a",
+  "name": "Manage Project Enrichment",
+  "created_at": "2026-05-26T11:29:41.973134",
+  "updated_at": "2026-05-26T11:35:02.678624",
+  "snapshot_ids": [
+    "snap_535ee5da47",
+    "snap_9f51493303",
+    "snap_a21dcb6613",
+    "snap_90264e056a",
+    "snap_379c21574b",
+    "snap_e51c986ad8",
+    "snap_9646030ff8",
+    "snap_30a9af597b",
+    "snap_c235c83329",
+    "snap_5f17c625f0",
+    "snap_99b768d515",
+    "snap_bc5ac68e69",
+    "snap_76746ec74c",
+    "snap_edd4dbdbf4",
+    "snap_608f60b423",
+    "snap_b34916ce4a"
+  ],
+  "total_snapshots": 16,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

@@ -1,0 +1,374 @@
+{
+  "suite_id": "suite_28d7f632",
+  "name": "Reset Password Berhasil",
+  "test_cases": [
+    {
+      "name": "Reset Password Berhasil",
+      "description": "Precondition: User berada di halaman induk (https://stagging.convue.com/). Langkah 1: Klik link 'Forgot Password?'. Langkah 2: Masukkan alamat email valid yang terdaftar pada input 'Email'. Langkah 3: Klik tombol 'Reset Password'. Hasil yang diharapkan: Sistem mengirimkan email pemulihan password dan menampilkan pesan sukses di layar.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Forgot Password?')",
+          "value": "",
+          "expected": "",
+          "description": "Klik link 'Forgot Password?'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "valid-email@example.com",
+          "expected": "",
+          "description": "Masukkan alamat email valid yang terdaftar pada input 'Email'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Reset Password')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Reset Password'"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=sukses')",
+          "value": "",
+          "expected": "Sistem mengirimkan email pemulihan password dan menampilkan pesan sukses di layar",
+          "description": "Verifikasi pesan sukses ditampilkan di layar"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "Sistem mengirimkan email pemulihan password dan menampilkan pesan sukses di layar",
+          "description": "Hasil yang diharapkan: Sistem mengirimkan email pemulihan password dan menampilkan pesan sukses di layar"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_28d7f632_test_1",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport sys\nimport re\nimport json\nimport pyotp\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom utils.cross_validation import (cross_validate_ui_api)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"Reset_Password_Berhasil\"\nEND_POINT1 = \"/api/company/check_domain_access\"\nEND_POINT2 = \"/api/captcha/config\" if \"/api/captcha/config\" else \"\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        assert response_json.get(\"status_code\") == 200\n        assert \"data\" in response_json\n\n        print(\"\u2705 Validation Passed\")\n        return True\n\n    return False\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    page.goto(\"https://stagging.convue.com/\")\n\n    page.wait_for_load_state('networkidle')\n\n\n    # Klik link 'Forgot Password?'\n\n    page.get_by_role('link', name='Forgot Password?').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Masukkan alamat email valid yang terdaftar pada input 'Email'\n\n    page.get_by_role('textbox', name='Email').fill('valid-email@example.com')\n\n\n    # Klik tombol 'Reset Password'\n\n    page.get_by_role('button', name='Reset Password').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Verifikasi pesan sukses ditampilkan di layar\n\n    # Hasil yang diharapkan: Sistem mengirimkan email pemulihan password dan menampilkan pesan sukses di layar\n\n    page.wait_for_timeout(2000)\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_validate(page: Page, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def observer(request_event):\n        if request_event.url.startswith(API_BASE) and \"/api/\" in request_event.url:\n            captured_requests.append(request_event.url)\n\n    page.on(\"request\", observer)\n\n    try:\n\n        # -----------------------\n        # EXPECT MAIN API RESPONSE\n        # -----------------------\n        responses = []\n\n        def response_observer(response):\n            if response.url.startswith(API_BASE):\n                responses.append(response)\n\n        page.on(\"response\", response_observer)\n        perform_ui(page)\n\n        matched_responses = [\n            res for res in responses\n            if END_POINT1 in res.url or (END_POINT2 and END_POINT2 in res.url)\n        ]\n        if not matched_responses:\n            raise Exception(\"Configured API endpoint was not captured from UI flow.\")\n\n        preferred = [res for res in matched_responses if END_POINT2 and END_POINT2 in res.url]\n        response = preferred[-1] if preferred else matched_responses[-1]\n        response_json = response.json()\n\n        print(\"\\n\ud83d\udce6 API Response (FULL):\")\n        try:\n            print(json.dumps(response_json, indent=4))\n        except Exception:\n            print(response_json)\n\n        validate_rules(response.url, response_json)\n\n        cv_results = []\n        # __CROSS_VALIDATION__\n        cv_summary = \"\\n\".join(cv_results).strip()\n\n        unique_apis = list(set(captured_requests))\n        total_api = len(unique_apis)\n        validated_api = sum(\n            1 for api in unique_apis\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api)\n        )\n        pesan_server = response_json.get(\"message\", None)\n        cv_message = response_json.get(\"message\", \"\") or \"\"\n        if cv_summary:\n            cv_message = f\"{cv_message}\\n{cv_summary}\".strip()\n\n        for api in unique_apis:\n\n            api_name = api.replace(API_BASE, \"\")\n\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api):\n                status = \"PASS\"\n                message = cv_message\n            else:\n                status = \"SKIPPED\"\n                message = None\n\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                status,\n                message,\n                response_json if (END_POINT1 in api or (END_POINT2 and END_POINT2 in api)) else None\n            )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\ud83d\udce1 APIs triggered during UI action:\")\n        for api in unique_apis:\n            print(api)\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    },
+    {
+      "name": "Navigasi Kembali ke Login",
+      "description": "Precondition: User berada di halaman induk (https://stagging.convue.com/). Langkah 1: Klik link 'Forgot Password?'. Langkah 2: Klik link 'Login' yang berada di halaman forgot password. Hasil yang diharapkan: User diarahkan kembali ke halaman login utama dan melihat input 'Email' serta 'Password'.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'Forgot Password?' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Forgot Password?"
+        },
+        {
+          "action": "verify",
+          "target": "getByRole('alert', { name: 'Failed, Username and password not valid.' })",
+          "value": null,
+          "expected": "visible",
+          "description": "Verify Failed, Username and password not valid. is visible"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Password' })",
+          "value": "test_Please input your Password",
+          "expected": null,
+          "description": "Fill Password"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('button', { name: 'Login' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Login"
+        },
+        {
+          "action": "wait",
+          "target": "page",
+          "value": null,
+          "expected": null,
+          "description": "Wait for action to complete"
+        },
+        {
+          "action": "click",
+          "target": "getByRole('link', { name: 'Login' })",
+          "value": null,
+          "expected": null,
+          "description": "Click Login"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "fill",
+          "target": "getByRole('textbox', { name: 'Email' })",
+          "value": "test_Please input your Email",
+          "expected": null,
+          "description": "Fill Email"
+        },
+        {
+          "action": "verify",
+          "target": "page",
+          "value": "loaded",
+          "expected": null,
+          "description": "Verify expected result"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_28d7f632_test_2",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport sys\nimport re\nimport json\nimport pyotp\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom utils.cross_validation import (cross_validate_ui_api)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"Navigasi_Kembali_ke_Login\"\nEND_POINT1 = \"/api/company/check_domain_access\"\nEND_POINT2 = \"/api/captcha/config\" if \"/api/captcha/config\" else \"\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        assert response_json.get(\"status_code\") == 200\n        assert \"data\" in response_json\n\n        print(\"\u2705 Validation Passed\")\n        return True\n\n    return False\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    page.goto(\"https://stagging.convue.com/\")\n\n    page.wait_for_load_state('networkidle')\n\n\n    # Click Forgot Password?\n\n    page.get_by_role('link', name='Forgot Password?').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Verify Failed, Username and password not valid. is visible\n\n    expect(page.get_by_role('alert', name='Failed, Username and password not valid.')).to_be_visible()\n\n\n    # Fill Password\n\n    page.get_by_role('textbox', name='Password').fill('test_Please input your Password')\n\n\n    # Click Login\n\n    page.get_by_role('button', name='Login').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Wait for action to complete\n\n    # Click Login\n\n    page.get_by_role('link', name='Login').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Fill Email\n\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n\n    # Fill Email\n\n    page.get_by_role('textbox', name='Email').fill('test_Please input your Email')\n\n\n    # Verify expected result\n\n    page.wait_for_timeout(2000)\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_validate(page: Page, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def observer(request_event):\n        if request_event.url.startswith(API_BASE) and \"/api/\" in request_event.url:\n            captured_requests.append(request_event.url)\n\n    page.on(\"request\", observer)\n\n    try:\n\n        # -----------------------\n        # EXPECT MAIN API RESPONSE\n        # -----------------------\n        responses = []\n\n        def response_observer(response):\n            if response.url.startswith(API_BASE):\n                responses.append(response)\n\n        page.on(\"response\", response_observer)\n        perform_ui(page)\n\n        matched_responses = [\n            res for res in responses\n            if END_POINT1 in res.url or (END_POINT2 and END_POINT2 in res.url)\n        ]\n        if not matched_responses:\n            raise Exception(\"Configured API endpoint was not captured from UI flow.\")\n\n        preferred = [res for res in matched_responses if END_POINT2 and END_POINT2 in res.url]\n        response = preferred[-1] if preferred else matched_responses[-1]\n        response_json = response.json()\n\n        print(\"\\n\ud83d\udce6 API Response (FULL):\")\n        try:\n            print(json.dumps(response_json, indent=4))\n        except Exception:\n            print(response_json)\n\n        validate_rules(response.url, response_json)\n\n        cv_results = []\n        # __CROSS_VALIDATION__\n        cv_summary = \"\\n\".join(cv_results).strip()\n\n        unique_apis = list(set(captured_requests))\n        total_api = len(unique_apis)\n        validated_api = sum(\n            1 for api in unique_apis\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api)\n        )\n        pesan_server = response_json.get(\"message\", None)\n        cv_message = response_json.get(\"message\", \"\") or \"\"\n        if cv_summary:\n            cv_message = f\"{cv_message}\\n{cv_summary}\".strip()\n\n        for api in unique_apis:\n\n            api_name = api.replace(API_BASE, \"\")\n\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api):\n                status = \"PASS\"\n                message = cv_message\n            else:\n                status = \"SKIPPED\"\n                message = None\n\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                status,\n                message,\n                response_json if (END_POINT1 in api or (END_POINT2 and END_POINT2 in api)) else None\n            )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\ud83d\udce1 APIs triggered during UI action:\")\n        for api in unique_apis:\n            print(api)\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    },
+    {
+      "name": "Reset Password Email Kosong",
+      "description": "Precondition: User berada di halaman induk (https://stagging.convue.com/). Langkah 1: Klik link 'Forgot Password?'. Langkah 2: Kosongkan input 'Email'. Langkah 3: Klik tombol 'Reset Password'. Hasil yang diharapkan: Sistem menampilkan pesan validasi bahwa field email wajib diisi dan form tidak terkirim.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Forgot Password?')",
+          "value": null,
+          "expected": null,
+          "description": "Klik link 'Forgot Password?'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "",
+          "expected": null,
+          "description": "Kosongkan input 'Email'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Reset Password')",
+          "value": null,
+          "expected": null,
+          "description": "Klik tombol 'Reset Password'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='Email is required')",
+          "value": null,
+          "expected": "visible",
+          "description": "Sistem menampilkan pesan validasi bahwa field email wajib diisi"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "field email wajib diisi",
+          "description": "Sistem menampilkan pesan validasi bahwa field email wajib diisi dan form tidak terkirim"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_28d7f632_test_3",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport sys\nimport re\nimport json\nimport pyotp\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom utils.cross_validation import (cross_validate_ui_api)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"Reset_Password_Email_Kosong\"\nEND_POINT1 = \"/api/company/check_domain_access\"\nEND_POINT2 = \"/api/captcha/config\" if \"/api/captcha/config\" else \"\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        assert response_json.get(\"status_code\") == 200\n        assert \"data\" in response_json\n\n        print(\"\u2705 Validation Passed\")\n        return True\n\n    return False\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    page.goto(\"https://stagging.convue.com/\")\n\n    page.wait_for_load_state('networkidle')\n\n\n    # Klik link 'Forgot Password?'\n\n    page.get_by_role('link', name='Forgot Password?').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Kosongkan input 'Email'\n\n    page.get_by_role('textbox', name='Email').fill('test_value')\n\n\n    # Klik tombol 'Reset Password'\n\n    page.get_by_role('button', name='Reset Password').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Sistem menampilkan pesan validasi bahwa field email wajib diisi\n\n    expect(page.get_by_role('alert', name='Email is required')).to_be_visible()\n\n\n    # Sistem menampilkan pesan validasi bahwa field email wajib diisi dan form tidak terkirim\n\n    page.wait_for_timeout(2000)\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_validate(page: Page, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def observer(request_event):\n        if request_event.url.startswith(API_BASE) and \"/api/\" in request_event.url:\n            captured_requests.append(request_event.url)\n\n    page.on(\"request\", observer)\n\n    try:\n\n        # -----------------------\n        # EXPECT MAIN API RESPONSE\n        # -----------------------\n        responses = []\n\n        def response_observer(response):\n            if response.url.startswith(API_BASE):\n                responses.append(response)\n\n        page.on(\"response\", response_observer)\n        perform_ui(page)\n\n        matched_responses = [\n            res for res in responses\n            if END_POINT1 in res.url or (END_POINT2 and END_POINT2 in res.url)\n        ]\n        if not matched_responses:\n            raise Exception(\"Configured API endpoint was not captured from UI flow.\")\n\n        preferred = [res for res in matched_responses if END_POINT2 and END_POINT2 in res.url]\n        response = preferred[-1] if preferred else matched_responses[-1]\n        response_json = response.json()\n\n        print(\"\\n\ud83d\udce6 API Response (FULL):\")\n        try:\n            print(json.dumps(response_json, indent=4))\n        except Exception:\n            print(response_json)\n\n        validate_rules(response.url, response_json)\n\n        cv_results = []\n        # __CROSS_VALIDATION__\n        cv_summary = \"\\n\".join(cv_results).strip()\n\n        unique_apis = list(set(captured_requests))\n        total_api = len(unique_apis)\n        validated_api = sum(\n            1 for api in unique_apis\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api)\n        )\n        pesan_server = response_json.get(\"message\", None)\n        cv_message = response_json.get(\"message\", \"\") or \"\"\n        if cv_summary:\n            cv_message = f\"{cv_message}\\n{cv_summary}\".strip()\n\n        for api in unique_apis:\n\n            api_name = api.replace(API_BASE, \"\")\n\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api):\n                status = \"PASS\"\n                message = cv_message\n            else:\n                status = \"SKIPPED\"\n                message = None\n\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                status,\n                message,\n                response_json if (END_POINT1 in api or (END_POINT2 and END_POINT2 in api)) else None\n            )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\ud83d\udce1 APIs triggered during UI action:\")\n        for api in unique_apis:\n            print(api)\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    },
+    {
+      "name": "Reset Password Email Tidak Valid",
+      "description": "Precondition: User berada di halaman induk (https://stagging.convue.com/). Langkah 1: Klik link 'Forgot Password?'. Langkah 2: Masukkan teks yang bukan format email (contoh: 'user123') pada input 'Email'. Langkah 3: Klik tombol 'Reset Password'. Hasil yang diharapkan: Sistem menampilkan pesan error format email tidak valid.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Forgot Password?')",
+          "value": "",
+          "expected": "",
+          "description": "Klik link 'Forgot Password?'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "user123",
+          "expected": "",
+          "description": "Masukkan teks yang bukan format email (contoh: 'user123') pada input 'Email'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Reset Password')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Reset Password'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "format email tidak valid",
+          "description": "Sistem menampilkan pesan error format email tidak valid"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=format email tidak valid')",
+          "value": "",
+          "expected": "Sistem menampilkan pesan error format email tidak valid",
+          "description": "Hasil yang diharapkan: Sistem menampilkan pesan error format email tidak valid"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_28d7f632_test_4",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport sys\nimport re\nimport json\nimport pyotp\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom utils.cross_validation import (cross_validate_ui_api)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"Reset_Password_Email_Tidak_Valid\"\nEND_POINT1 = \"/api/company/check_domain_access\"\nEND_POINT2 = \"/api/captcha/config\" if \"/api/captcha/config\" else \"\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        assert response_json.get(\"status_code\") == 200\n        assert \"data\" in response_json\n\n        print(\"\u2705 Validation Passed\")\n        return True\n\n    return False\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    page.goto(\"https://stagging.convue.com/\")\n\n    page.wait_for_load_state('networkidle')\n\n\n    # Klik link 'Forgot Password?'\n\n    page.get_by_role('link', name='Forgot Password?').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Masukkan teks yang bukan format email (contoh: 'user123') pada input 'Email'\n\n    page.get_by_role('textbox', name='Email').fill('user123')\n\n\n    # Klik tombol 'Reset Password'\n\n    page.get_by_role('button', name='Reset Password').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Sistem menampilkan pesan error format email tidak valid\n\n    # Hasil yang diharapkan: Sistem menampilkan pesan error format email tidak valid\n\n    page.wait_for_timeout(2000)\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_validate(page: Page, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def observer(request_event):\n        if request_event.url.startswith(API_BASE) and \"/api/\" in request_event.url:\n            captured_requests.append(request_event.url)\n\n    page.on(\"request\", observer)\n\n    try:\n\n        # -----------------------\n        # EXPECT MAIN API RESPONSE\n        # -----------------------\n        responses = []\n\n        def response_observer(response):\n            if response.url.startswith(API_BASE):\n                responses.append(response)\n\n        page.on(\"response\", response_observer)\n        perform_ui(page)\n\n        matched_responses = [\n            res for res in responses\n            if END_POINT1 in res.url or (END_POINT2 and END_POINT2 in res.url)\n        ]\n        if not matched_responses:\n            raise Exception(\"Configured API endpoint was not captured from UI flow.\")\n\n        preferred = [res for res in matched_responses if END_POINT2 and END_POINT2 in res.url]\n        response = preferred[-1] if preferred else matched_responses[-1]\n        response_json = response.json()\n\n        print(\"\\n\ud83d\udce6 API Response (FULL):\")\n        try:\n            print(json.dumps(response_json, indent=4))\n        except Exception:\n            print(response_json)\n\n        validate_rules(response.url, response_json)\n\n        cv_results = []\n        # __CROSS_VALIDATION__\n        cv_summary = \"\\n\".join(cv_results).strip()\n\n        unique_apis = list(set(captured_requests))\n        total_api = len(unique_apis)\n        validated_api = sum(\n            1 for api in unique_apis\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api)\n        )\n        pesan_server = response_json.get(\"message\", None)\n        cv_message = response_json.get(\"message\", \"\") or \"\"\n        if cv_summary:\n            cv_message = f\"{cv_message}\\n{cv_summary}\".strip()\n\n        for api in unique_apis:\n\n            api_name = api.replace(API_BASE, \"\")\n\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api):\n                status = \"PASS\"\n                message = cv_message\n            else:\n                status = \"SKIPPED\"\n                message = None\n\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                status,\n                message,\n                response_json if (END_POINT1 in api or (END_POINT2 and END_POINT2 in api)) else None\n            )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\ud83d\udce1 APIs triggered during UI action:\")\n        for api in unique_apis:\n            print(api)\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    },
+    {
+      "name": "Reset Password Email Tidak Terdaftar",
+      "description": "Precondition: User berada di halaman induk (https://stagging.convue.com/). Langkah 1: Klik link 'Forgot Password?'. Langkah 2: Masukkan alamat email yang belum terdaftar di sistem pada input 'Email'. Langkah 3: Klik tombol 'Reset Password'. Hasil yang diharapkan: Sistem menampilkan pesan bahwa email tidak ditemukan dalam database.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Forgot Password?')",
+          "value": "",
+          "expected": "",
+          "description": "Klik link 'Forgot Password?'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "unregistered@email.com",
+          "expected": "",
+          "description": "Masukkan alamat email yang belum terdaftar di sistem pada input 'Email'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Reset Password')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Reset Password'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "email tidak ditemukan dalam database",
+          "description": "Sistem menampilkan pesan bahwa email tidak ditemukan dalam database"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_28d7f632_test_5",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport sys\nimport re\nimport json\nimport pyotp\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom utils.cross_validation import (cross_validate_ui_api)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"Reset_Password_Email_Tidak_Terdaftar\"\nEND_POINT1 = \"/api/company/check_domain_access\"\nEND_POINT2 = \"/api/captcha/config\" if \"/api/captcha/config\" else \"\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        assert response_json.get(\"status_code\") == 200\n        assert \"data\" in response_json\n\n        print(\"\u2705 Validation Passed\")\n        return True\n\n    return False\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    page.goto(\"https://stagging.convue.com/\")\n\n    page.wait_for_load_state('networkidle')\n\n\n    # Klik link 'Forgot Password?'\n\n    page.get_by_role('link', name='Forgot Password?').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Masukkan alamat email yang belum terdaftar di sistem pada input 'Email'\n\n    page.get_by_role('textbox', name='Email').fill('unregistered@email.com')\n\n\n    # Klik tombol 'Reset Password'\n\n    page.get_by_role('button', name='Reset Password').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Sistem menampilkan pesan bahwa email tidak ditemukan dalam database\n\n    page.wait_for_timeout(2000)\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_validate(page: Page, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def observer(request_event):\n        if request_event.url.startswith(API_BASE) and \"/api/\" in request_event.url:\n            captured_requests.append(request_event.url)\n\n    page.on(\"request\", observer)\n\n    try:\n\n        # -----------------------\n        # EXPECT MAIN API RESPONSE\n        # -----------------------\n        responses = []\n\n        def response_observer(response):\n            if response.url.startswith(API_BASE):\n                responses.append(response)\n\n        page.on(\"response\", response_observer)\n        perform_ui(page)\n\n        matched_responses = [\n            res for res in responses\n            if END_POINT1 in res.url or (END_POINT2 and END_POINT2 in res.url)\n        ]\n        if not matched_responses:\n            raise Exception(\"Configured API endpoint was not captured from UI flow.\")\n\n        preferred = [res for res in matched_responses if END_POINT2 and END_POINT2 in res.url]\n        response = preferred[-1] if preferred else matched_responses[-1]\n        response_json = response.json()\n\n        print(\"\\n\ud83d\udce6 API Response (FULL):\")\n        try:\n            print(json.dumps(response_json, indent=4))\n        except Exception:\n            print(response_json)\n\n        validate_rules(response.url, response_json)\n\n        cv_results = []\n        # __CROSS_VALIDATION__\n        cv_summary = \"\\n\".join(cv_results).strip()\n\n        unique_apis = list(set(captured_requests))\n        total_api = len(unique_apis)\n        validated_api = sum(\n            1 for api in unique_apis\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api)\n        )\n        pesan_server = response_json.get(\"message\", None)\n        cv_message = response_json.get(\"message\", \"\") or \"\"\n        if cv_summary:\n            cv_message = f\"{cv_message}\\n{cv_summary}\".strip()\n\n        for api in unique_apis:\n\n            api_name = api.replace(API_BASE, \"\")\n\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api):\n                status = \"PASS\"\n                message = cv_message\n            else:\n                status = \"SKIPPED\"\n                message = None\n\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                status,\n                message,\n                response_json if (END_POINT1 in api or (END_POINT2 and END_POINT2 in api)) else None\n            )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\ud83d\udce1 APIs triggered during UI action:\")\n        for api in unique_apis:\n            print(api)\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    },
+    {
+      "name": "Input Email Karakter Spesial",
+      "description": "Precondition: User berada di halaman induk (https://stagging.convue.com/). Langkah 1: Klik link 'Forgot Password?'. Langkah 2: Masukkan email dengan karakter spesial yang tidak lazim pada input 'Email'. Langkah 3: Klik tombol 'Reset Password'. Hasil yang diharapkan: Sistem memberikan pesan error validasi format email.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Forgot Password?')",
+          "value": "",
+          "expected": "",
+          "description": "Klik link 'Forgot Password?'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "test!@#$invalid.com",
+          "expected": "",
+          "description": "Masukkan email dengan karakter spesial yang tidak lazim pada input 'Email'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Reset Password')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Reset Password'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "Sistem memberikan pesan error validasi format email",
+          "description": "Hasil yang diharapkan: Sistem memberikan pesan error validasi format email"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_28d7f632_test_6",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport sys\nimport re\nimport json\nimport pyotp\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom utils.cross_validation import (cross_validate_ui_api)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"Input_Email_Karakter_Spesial\"\nEND_POINT1 = \"/api/company/check_domain_access\"\nEND_POINT2 = \"/api/captcha/config\" if \"/api/captcha/config\" else \"\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        assert response_json.get(\"status_code\") == 200\n        assert \"data\" in response_json\n\n        print(\"\u2705 Validation Passed\")\n        return True\n\n    return False\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    page.goto(\"https://stagging.convue.com/\")\n\n    page.wait_for_load_state('networkidle')\n\n\n    # Klik link 'Forgot Password?'\n\n    page.get_by_role('link', name='Forgot Password?').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Masukkan email dengan karakter spesial yang tidak lazim pada input 'Email'\n\n    page.get_by_role('textbox', name='Email').fill('test!@#$invalid.com')\n\n\n    # Klik tombol 'Reset Password'\n\n    page.get_by_role('button', name='Reset Password').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Hasil yang diharapkan: Sistem memberikan pesan error validasi format email\n\n    page.wait_for_timeout(2000)\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_validate(page: Page, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def observer(request_event):\n        if request_event.url.startswith(API_BASE) and \"/api/\" in request_event.url:\n            captured_requests.append(request_event.url)\n\n    page.on(\"request\", observer)\n\n    try:\n\n        # -----------------------\n        # EXPECT MAIN API RESPONSE\n        # -----------------------\n        responses = []\n\n        def response_observer(response):\n            if response.url.startswith(API_BASE):\n                responses.append(response)\n\n        page.on(\"response\", response_observer)\n        perform_ui(page)\n\n        matched_responses = [\n            res for res in responses\n            if END_POINT1 in res.url or (END_POINT2 and END_POINT2 in res.url)\n        ]\n        if not matched_responses:\n            raise Exception(\"Configured API endpoint was not captured from UI flow.\")\n\n        preferred = [res for res in matched_responses if END_POINT2 and END_POINT2 in res.url]\n        response = preferred[-1] if preferred else matched_responses[-1]\n        response_json = response.json()\n\n        print(\"\\n\ud83d\udce6 API Response (FULL):\")\n        try:\n            print(json.dumps(response_json, indent=4))\n        except Exception:\n            print(response_json)\n\n        validate_rules(response.url, response_json)\n\n        cv_results = []\n        # __CROSS_VALIDATION__\n        cv_summary = \"\\n\".join(cv_results).strip()\n\n        unique_apis = list(set(captured_requests))\n        total_api = len(unique_apis)\n        validated_api = sum(\n            1 for api in unique_apis\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api)\n        )\n        pesan_server = response_json.get(\"message\", None)\n        cv_message = response_json.get(\"message\", \"\") or \"\"\n        if cv_summary:\n            cv_message = f\"{cv_message}\\n{cv_summary}\".strip()\n\n        for api in unique_apis:\n\n            api_name = api.replace(API_BASE, \"\")\n\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api):\n                status = \"PASS\"\n                message = cv_message\n            else:\n                status = \"SKIPPED\"\n                message = None\n\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                status,\n                message,\n                response_json if (END_POINT1 in api or (END_POINT2 and END_POINT2 in api)) else None\n            )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\ud83d\udce1 APIs triggered during UI action:\")\n        for api in unique_apis:\n            print(api)\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    }
+  ],
+  "created_at": "2026-05-26T16:05:52.499970",
+  "url": "https://stagging.convue.com/",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 8,
+  "total_test_cases": 6,
+  "captured_endpoints": [],
+  "session_id": "9c1c8a2a",
+  "snapshot_ids": [
+    "snap_74a8946e49",
+    "snap_27abdaf262"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_hybrid",
+  "template_name": "Playwright Hybrid",
+  "generation_progress": {
+    "total": 6,
+    "completed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Reset Password Berhasil",
+        "status": "success"
+      },
+      {
+        "name": "Navigasi Kembali ke Login",
+        "status": "success"
+      },
+      {
+        "name": "Reset Password Email Kosong",
+        "status": "success"
+      },
+      {
+        "name": "Reset Password Email Tidak Valid",
+        "status": "success"
+      },
+      {
+        "name": "Reset Password Email Tidak Terdaftar",
+        "status": "success"
+      },
+      {
+        "name": "Input Email Karakter Spesial",
+        "status": "success"
+      }
+    ]
+  }
+}

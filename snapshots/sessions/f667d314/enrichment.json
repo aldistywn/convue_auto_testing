@@ -1,0 +1,1663 @@
+{
+  "element_roles": {
+    "snap_95cb9156ba": {
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_ae2eb4b4-9e20-43df-b205-21f47911c7c7:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_3a38d4e7-38c6-45a9-9127-d20f6d9722d1:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_3eb0dc9e03": {
+      "button[type=\"button\"]": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "project_management"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-item:has-text('0.82 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "storage_management"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "a.q-btn:has-text('format_align_left')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('format_align_center')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('format_align_right')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('format_align_justify')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('format_bold')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('format_italic')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('format_underlined')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('strikethrough_s')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('undo')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-btn:has-text('redo')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "text_editor"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "#f_eedad8ab-bbcc-41ab-9ce1-0fa581a447fe:has-text('Name')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      ".q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(4) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(4) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(2) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(2) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      }
+    },
+    "snap_c840ff8ede": {
+      "button[type=\"button\"]": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "map_controls"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "update_location"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('1.1 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has(i.fa-search)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "search"
+      },
+      "button.btn-action:has-text(\"close\")": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "#f_606c3087-647d-4977-8d09-c9b8c5302bbb:has-text('Search Location (e.g. -7.342960, 112.763432)')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "search"
+      },
+      "a:has-text('Open this area in Google Maps (opens a new window)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "map_controls"
+      },
+      "div": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "other"
+      },
+      "a:has-text('Terms (opens in new tab)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      ".q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(4) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(4) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(2) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(2) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "button.q-btn:has-text('close')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "update_location"
+      },
+      "button.q-btn:has-text('Cancel')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "update_location"
+      },
+      "button.q-btn:has-text('Confirm')": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "update_location"
+      }
+    },
+    "snap_fda3af13bd": {
+      "button[type=\"button\"]": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "map_controls"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "layout_settings"
+      },
+      "a.q-item:has-text('1.1 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has-text(\"fullscreen\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_settings"
+      },
+      "div.q-tab:has-text('Plot')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('View')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Group')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Setting')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "button.btn-action:has-text(\"visibility\")": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "layout_settings"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "user_management"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "user_management"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "user_management"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "user_management"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "user_management"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "user_management"
+      },
+      "a:has-text('Open this area in Google Maps (opens a new window)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "map_controls"
+      },
+      "a:has-text('Terms (opens in new tab)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "#picker:has-text('Show date picker')": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "search"
+      },
+      "#hc-linkto-highcharts-data-table-0": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "chart_controls"
+      },
+      "input[type=\"range\"]:has-text('Start, percent')": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "input[type=\"range\"]:has-text('End, percent')": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "button.highcharts-a11y-proxy-element": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "chart_controls"
+      },
+      "span:has-text('Day Day')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "span:has-text('Month Month')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "span:has-text('Year Year')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "g.highcharts-no-tooltip": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "a.q-item:has-text('Dashboard')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Plots')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Views')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has-text(\"add\")": {
+        "role": "popup_trigger",
+        "effect": "opens_modal",
+        "group": "navigation"
+      }
+    },
+    "snap_959f74c53d": {
+      "button[type=\"button\"]": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "map_controls"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "project_management"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-item:has-text('0.73 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "storage"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has(i.fa-search)": {
+        "role": "search_field",
+        "effect": "opens_form",
+        "group": "search"
+      },
+      "button.btn-action:has-text(\"close\")": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "ui_control"
+      },
+      "a.q-btn:has-text('format_align_left')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('format_align_center')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('format_align_right')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('format_align_justify')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('format_bold')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('format_italic')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('format_underlined')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('strikethrough_s')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('undo')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-btn:has-text('redo')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "#f_4e24f8e4-e24b-423c-bd3b-9369370ad03d:has-text('Name')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "#f_b1f089ff-b920-456d-a8c0-e62ca43a0a6b:has-text('Search Location (e.g. -7.342960, 112.763432)')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "map_search"
+      },
+      "a:has-text('Open this area in Google Maps (opens a new window)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "map_controls"
+      },
+      "button.q-btn:has-text('close')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "ui_control"
+      },
+      "button.q-btn:has-text('Cancel')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "ui_control"
+      },
+      "button.q-btn:has-text('Confirm')": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "project_management"
+      },
+      "a.q-item:has-text('0.76 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "storage"
+      },
+      "#f_c9581211-1a19-4507-a003-3fea1a76dd1d:has-text('Name')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "#f_e673c1e5-483c-4db4-88fc-56f2bb095396:has-text('Search Location (e.g. -7.342960, 112.763432)')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "map_search"
+      }
+    },
+    "snap_bf59a6eb15": {
+      "button[type=\"button\"]": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "map_controls"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "copy_project"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-item:has-text('1.1 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has(i.fa-search)": {
+        "role": "search_field",
+        "effect": "opens_form",
+        "group": "search"
+      },
+      "button.btn-action:has-text(\"close\")": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "navigation"
+      },
+      "a.q-btn:has-text('format_align_left')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('format_align_center')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('format_align_right')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('format_align_justify')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('format_bold')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('format_italic')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('format_underlined')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('strikethrough_s')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('undo')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-btn:has-text('redo')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "editor_tools"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "#f_5ac05aa6-2c98-4092-b878-bc555a4c2def:has-text('Name')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "copy_project"
+      },
+      "#f_c5a98c24-69a4-4818-8120-ecbc8b79b9ad:has-text('Search Location (e.g. -7.342960, 112.763432)')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "map_search"
+      },
+      "a:has-text('Open this area in Google Maps (opens a new window)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "map_controls"
+      },
+      "div": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "other"
+      },
+      "a:has-text('Terms (opens in new tab)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      ".q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(4) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(4) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(2) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(2) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "button.q-btn:has-text('close')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "copy_project"
+      },
+      "button.q-btn:has-text('Cancel')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "copy_project"
+      },
+      "button.q-btn:has-text('Confirm')": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "copy_project"
+      }
+    },
+    "snap_6b2b366df5": {
+      "button[type=\"button\"]:has-text(\"+ Create\")": {
+        "role": "popup_trigger",
+        "effect": "opens_modal",
+        "group": "create_project"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "table_row_action",
+        "effect": "opens_popup",
+        "group": "project_communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "a.q-item:has-text('0.67 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "storage_management"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div.q-tab:has-text('Active')": {
+        "role": "tab_control",
+        "effect": "filters_data",
+        "group": "project_filtering"
+      },
+      "div.q-tab:has-text('Archived')": {
+        "role": "tab_control",
+        "effect": "filters_data",
+        "group": "project_filtering"
+      },
+      "button.btn-action:has-text(\"first_page\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "pagination"
+      },
+      "button.btn-action:has-text(\"chevron_left\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "pagination"
+      },
+      "button.btn-action:has-text(\"chevron_right\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "pagination"
+      },
+      "button.btn-action:has-text(\"last_page\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "pagination"
+      },
+      "button.btn-action:has-text(\"close\")": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "common"
+      },
+      "button[type=\"button\"]:has-text(\"Cancel\")": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "common"
+      },
+      "button[type=\"submit\"]:has-text(\"Confirm\")": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "common"
+      },
+      "button[type=\"button\"]:has-text(\"Download\")": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "div.q-checkbox:has-text('All')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "div.q-checkbox:has-text('Monday')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "div.q-checkbox:has-text('Tuesday')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "div.q-checkbox:has-text('Wednesday')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "div.q-checkbox:has-text('Thursday')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "div.q-checkbox:has-text('Friday')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "div.q-checkbox:has-text('Saturday')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "div.q-checkbox:has-text('Sunday')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "day_filter"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-upload)": {
+        "role": "table_row_action",
+        "effect": "opens_modal",
+        "group": "project_management"
+      },
+      "button.btn-action:has(i.fa-copy)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "button.btn-action:has(i.fa-calendar)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "button.btn-action:has(i.fa-users)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "button.btn-action:has(i.fa-map-marker-alt)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "button.btn-action:has(i.fa-server)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "button.btn-action:has-text(\"edit\")": {
+        "role": "table_row_action",
+        "effect": "opens_modal",
+        "group": "project_management"
+      },
+      "button.btn-action:has(i.fa-archive)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "project_management"
+      },
+      "button.btn-action:has-text(\"delete\")": {
+        "role": "table_row_action",
+        "effect": "opens_popup",
+        "group": "project_management"
+      },
+      "#f_1664cb57-41fa-4c96-9c39-61e093ad207e:has-text('Search')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "search"
+      },
+      "button.q-btn:has-text('close')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "common"
+      },
+      "button.q-btn:has-text('Cancel')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "common"
+      },
+      "button.q-btn:has-text('Confirm')": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "common"
+      },
+      "div.q-notification:has-text('User Project Successfully Changed')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "feedback"
+      },
+      "a.q-item:has-text('1.1 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "storage_management"
+      },
+      "#f_28714d5d-0ae6-4309-9e6e-9441b99eb41d:has-text('Search')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "search"
+      },
+      "#f_6f5d3d4a-6d6b-48d8-895d-fb042016f32b:has-text('Search')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "search"
+      },
+      "#f_5219be81-1044-4130-8bdf-bc5fe432da30:has-text('Search')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "search"
+      },
+      "#f_988a3a97-48ce-4c5a-9d6d-4804092b9ae7:has-text('Upload Data File Please Upload file with extension')": {
+        "role": "form_input",
+        "effect": "triggers_validation",
+        "group": "upload_data"
+      }
+    }
+  },
+  "flow": {
+    "flows": [
+      {
+        "id": "batch1_click_email",
+        "name": "Focus Email Field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_95cb9156ba",
+            "to_snapshot_id": "snap_95cb9156ba",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_password",
+        "name": "Focus Password Field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_95cb9156ba",
+            "to_snapshot_id": "snap_95cb9156ba",
+            "trigger": "Password",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_submit_login",
+        "name": "Login Submission",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_95cb9156ba",
+            "to_snapshot_id": "snap_fda3af13bd",
+            "trigger": "Login",
+            "effect": "page_transition"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_empty_dashboard",
+        "name": "Dashboard Action",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_fda3af13bd",
+            "to_snapshot_id": "snap_fda3af13bd",
+            "trigger": "",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_manage_projects",
+        "name": "Navigate to Manage Projects",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Manage Projects",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_cancel_upload",
+        "name": "Cancel Data File Upload",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Cancel",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_button_copy_project",
+        "name": "Click button on copy project page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_bf59a6eb15",
+            "to_snapshot_id": "snap_bf59a6eb15",
+            "trigger": "button",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_submit_confirm_create_project",
+        "name": "Create and confirm project copy",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_bf59a6eb15",
+            "to_snapshot_id": "snap_bf59a6eb15",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_back_copy_project",
+        "name": "Go back from copy project page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_bf59a6eb15",
+            "to_snapshot_id": "snap_bf59a6eb15",
+            "trigger": "Back",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_manage_projects_nav",
+        "name": "Navigate to Manage Projects",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_bf59a6eb15",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Manage Projects",
+            "effect": "page_transition"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_button_manage_projects",
+        "name": "Click button on manage projects page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "button",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_monday_manage_projects",
+        "name": "Select Monday on manage projects page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Monday",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch3_click_saturday",
+        "name": "Select Saturday",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Saturday",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch3_submit_confirm_1",
+        "name": "Confirm Action 1",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch3_click_button_1",
+        "name": "Click Generic Button 1",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "button",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch3_submit_confirm_2",
+        "name": "Confirm Action 2",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch3_click_sunday",
+        "name": "Select Sunday",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Sunday",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch3_submit_confirm_3",
+        "name": "Confirm Action 3",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch4_map_interaction_update_location",
+        "name": "Interact with map on update location page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_c840ff8ede",
+            "to_snapshot_id": "snap_c840ff8ede",
+            "trigger": "Map\nSatellite\nKeyboard shortcuts\nMap data \u00a92026 Google Imagery \u00a92026 NASA\nTerms",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch4_submit_update_location",
+        "name": "Submit location update",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_c840ff8ede",
+            "to_snapshot_id": "snap_c840ff8ede",
+            "trigger": "Update",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch4_confirm_update_location",
+        "name": "Confirm location update",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_c840ff8ede",
+            "to_snapshot_id": "snap_3eb0dc9e03",
+            "trigger": "Confirm",
+            "effect": "page_transition"
+          }
+        ]
+      },
+      {
+        "id": "batch4_button_click_manage_project",
+        "name": "Click generic button on manage project page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "button",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch4_click_password_field",
+        "name": "Focus password field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Password",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch4_submit_password_confirmation",
+        "name": "Change password and confirm",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch5_close_popup_manage_project",
+        "name": "Close popup on manage project page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Close",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch5_edit_project_name",
+        "name": "Edit project name",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_3eb0dc9e03",
+            "to_snapshot_id": "snap_3eb0dc9e03",
+            "trigger": "Name",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch5_update_project_details",
+        "name": "Update project details",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_3eb0dc9e03",
+            "to_snapshot_id": "snap_3eb0dc9e03",
+            "trigger": "Update",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch5_create_project",
+        "name": "Create new project",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_959f74c53d",
+            "to_snapshot_id": "snap_959f74c53d",
+            "trigger": "Create",
+            "effect": "opens_popup"
+          }
+        ]
+      },
+      {
+        "id": "batch5_input_project_name",
+        "name": "Input project name",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_959f74c53d",
+            "to_snapshot_id": "snap_959f74c53d",
+            "trigger": "Name",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch5_search_location_on_map",
+        "name": "Search location on map",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_959f74c53d",
+            "to_snapshot_id": "snap_959f74c53d",
+            "trigger": "Map\nSatellite\nKeyboard shortcuts\nMap data \u00a92026 Google Imagery \u00a92026 NASA\nTerms",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch6_create_project_from_manage_0",
+        "name": "Create project from manage_project/0",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_959f74c53d",
+            "to_snapshot_id": "snap_959f74c53d",
+            "trigger": "Create",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch6_confirm_action_manage_0",
+        "name": "Confirm action on manage_project/0",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_959f74c53d",
+            "to_snapshot_id": "snap_959f74c53d",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch6_delete_project_manage",
+        "name": "Delete project from manage_project",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "delete",
+            "effect": "opens_popup"
+          }
+        ]
+      },
+      {
+        "id": "batch6_confirm_delete_manage",
+        "name": "Confirm deletion on manage_project",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch6_select_days_manage",
+        "name": "Select days on manage_project",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Sunday",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch6_confirm_days_selection_manage",
+        "name": "Confirm days selection on manage_project",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch7_click_button_manage_project",
+        "name": "Click button on manage project page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "button",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch7_confirm_manage_project_1",
+        "name": "Confirm action on manage project page 1",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch7_click_archived_manage_project",
+        "name": "Click Archived on manage project page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Archived",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch7_click_button_manage_project_2",
+        "name": "Click button on manage project page 2",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "button",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch7_confirm_manage_project_2",
+        "name": "Confirm action on manage project page 2",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6b2b366df5",
+            "to_snapshot_id": "snap_6b2b366df5",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      }
+    ],
+    "entry_point": "snap_95cb9156ba",
+    "page_groups": {
+      "home_login": [
+        "snap_95cb9156ba"
+      ],
+      "dashboard": [
+        "snap_fda3af13bd"
+      ],
+      "manage_project_list": [
+        "snap_6b2b366df5",
+        "snap_959f74c53d"
+      ],
+      "project_details": [
+        "snap_3eb0dc9e03",
+        "snap_959f74c53d"
+      ],
+      "home": [
+        "snap_95cb9156ba"
+      ],
+      "copy_project": [
+        "snap_bf59a6eb15"
+      ],
+      "update_location": [
+        "snap_c840ff8ede"
+      ],
+      "manage_projects": [
+        "snap_6b2b366df5"
+      ],
+      "project_copy": [
+        "snap_bf59a6eb15"
+      ],
+      "project_location": [
+        "snap_c840ff8ede"
+      ],
+      "project_manage": [
+        "snap_6b2b366df5"
+      ],
+      "project_create": [
+        "snap_959f74c53d"
+      ],
+      "project_management": [
+        "snap_bf59a6eb15",
+        "snap_c840ff8ede",
+        "snap_3eb0dc9e03",
+        "snap_959f74c53d",
+        "snap_6b2b366df5"
+      ]
+    },
+    "_session_id": "f667d314"
+  }
+}

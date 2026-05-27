@@ -1,0 +1,25 @@
+{
+  "session_id": "4e9be7e4",
+  "name": "Manage Project",
+  "created_at": "2026-05-25T11:42:08.929087",
+  "updated_at": "2026-05-25T11:44:53.337230",
+  "snapshot_ids": [
+    "snap_a7e250731b",
+    "snap_9818b361bf",
+    "snap_f1728143fe",
+    "snap_13e8787756",
+    "snap_e5c658b475",
+    "snap_fa6c037678",
+    "snap_48f24a1488",
+    "snap_66fe2fd524",
+    "snap_3144a51deb",
+    "snap_b7d5e23755",
+    "snap_bcd7151cde",
+    "snap_9e172e6e9d",
+    "snap_8f1cfb7382"
+  ],
+  "total_snapshots": 13,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

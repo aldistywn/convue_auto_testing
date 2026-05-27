@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_e1f507abfc",
+    "url": "https://stagging.convue.com/forgot_password",
+    "timestamp": "2026-05-22T13:12:54.779068",
+    "page_number": 2,
+    "element_count": 3,
+    "page_hash": "85f272efdf4f5f7a",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "c7ecf2dc",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-22T13:12:54.733784"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-22T13:12:54.735814"
+      },
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-22T13:12:44.089085"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/forgot_password",
+    "title": "Convue",
+    "timestamp": "2026-05-22T13:12:54.779068",
+    "element_count": 3,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Reset Password",
+        "role": "button",
+        "accessible_name": "Reset Password",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Reset Password' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.text-secondary:has-text('Login')",
+        "text_content": "Login",
+        "role": "link",
+        "accessible_name": "Login",
+        "attributes": {
+          "href": "login"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Login' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_4fbe050d-6bdf-4f9b-a580-6cced9613dab:has-text('Email')",
+        "text_content": "Email",
+        "role": "textbox",
+        "accessible_name": "Email",
+        "attributes": {
+          "aria-label": "Email",
+          "placeholder": "Please input your Email",
+          "id": "f_4fbe050d-6bdf-4f9b-a580-6cced9613dab",
+          "type": "email"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Email' })"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 1,
+      "buttons": 1,
+      "links": 1
+    },
+    "capture_reason": "cdp",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-22T13:12:54.733784"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-22T13:12:54.735814"
+        },
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-22T13:12:44.089085"
+        }
+      ]
+    }
+  }
+}

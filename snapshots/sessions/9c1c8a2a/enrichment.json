@@ -1,0 +1,321 @@
+{
+  "element_roles": {
+    "snap_74a8946e49": {
+      "div.q-notification:has-text('Failed, Username and password not valid.')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_bc816114-9f73-45a0-9d15-209b3566ed7b:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_99088fb9-35c7-494e-b612-1a5ddc5e5f43:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_b0b2965840": {
+      "button[type=\"button\"]": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "group_selection"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "layout_management"
+      },
+      "a.q-item:has-text('1.04 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has-text(\"fullscreen\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_management"
+      },
+      "div.q-tab:has-text('Plot')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('View')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Group')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Setting')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "button.btn-action:has-text(\"visibility\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_management"
+      },
+      "a.q-item:has-text('Dashboard')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Plots')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Views')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has-text(\"add\")": {
+        "role": "popup_trigger",
+        "effect": "opens_modal",
+        "group": "layout_management"
+      },
+      "div.text-subtitle2:has-text('Average: 1 Minute')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "status_info"
+      },
+      "#picker:has-text('Show date picker')": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "date_filter"
+      },
+      "#hc-linkto-highcharts-data-table-0": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "chart_data"
+      },
+      "input[type=\"range\"]": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_zoom"
+      },
+      "button.highcharts-a11y-proxy-element": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "chart_menu"
+      },
+      "span:has-text('Day Day')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "span:has-text('Month Month')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "span:has-text('Year Year')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "g.highcharts-no-tooltip": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_range"
+      }
+    }
+  },
+  "flow": {
+    "flows": [
+      {
+        "id": "batch1_click_email_home",
+        "name": "Click Email field on home",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_74a8946e49",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_password_home",
+        "name": "Click Password field on home",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_74a8946e49",
+            "trigger": "Password",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_submit_login",
+        "name": "Submit Login form",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_b0b2965840",
+            "trigger": "Login",
+            "effect": "page_transition"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_email_forgot_password",
+        "name": "Click Email field on forgot password page",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_27abdaf262",
+            "to_snapshot_id": "snap_27abdaf262",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_submit_reset_password",
+        "name": "Submit Reset Password form",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_27abdaf262",
+            "to_snapshot_id": "snap_27abdaf262",
+            "trigger": "Reset Password",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_email_home_alt",
+        "name": "Click Email field on home (alt)",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_74a8946e49",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_password",
+        "name": "Focus Password Field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_74a8946e49",
+            "trigger": "Password",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_email_focus",
+        "name": "Focus Email Field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_74a8946e49",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_submit_login_1",
+        "name": "Login Submission 1",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_b0b2965840",
+            "trigger": "Login",
+            "effect": "page_transition"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_email_generic",
+        "name": "Click Email Field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_74a8946e49",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_submit_login_2",
+        "name": "Login Submission 2",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_74a8946e49",
+            "to_snapshot_id": "snap_b0b2965840",
+            "trigger": "Login",
+            "effect": "page_transition"
+          }
+        ]
+      }
+    ],
+    "entry_point": "snap_74a8946e49",
+    "page_groups": {
+      "home_page": [
+        "snap_74a8946e49"
+      ],
+      "forgot_password_page": [
+        "snap_27abdaf262"
+      ],
+      "dashboard_page": [
+        "snap_b0b2965840"
+      ],
+      "home_login": [
+        "snap_74a8946e49"
+      ],
+      "forgot_password": [
+        "snap_27abdaf262"
+      ],
+      "dashboard": [
+        "snap_b0b2965840"
+      ]
+    },
+    "_session_id": "9c1c8a2a"
+  }
+}

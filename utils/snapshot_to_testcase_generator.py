@@ -643,7 +643,39 @@ class TestCaseGenerator:
             if pw_str.startswith(js):
                 result = pw_str.replace(js, py, 1)
                 return f"page.{result}"
+        role_display = TestCaseGenerator._css_has_text_to_role(pw_str)
+        if role_display:
+            return role_display
         return pw_str
+
+    @staticmethod
+    def _css_has_text_to_role(target: str) -> str:
+        """Convert simple CSS text selectors back to role locators when possible."""
+        if not target:
+            return ""
+
+        normalized = target.strip()
+        suffix = ""
+
+        wrapper_match = re.match(r"^(?:page\.)?locator\((['\"])(.*?)\1\)(.*)$", normalized)
+        if wrapper_match:
+            normalized = wrapper_match.group(2).strip()
+            suffix = wrapper_match.group(3) or ""
+
+        role_map = {
+            "button": "button",
+            "a": "link",
+            "link": "link",
+        }
+
+        for css_tag, role_name in role_map.items():
+            pattern = rf"^{css_tag}(?:\.[\w-]+)*:has-text\((['\"])(.*?)\1\)$"
+            text_match = re.match(pattern, normalized)
+            if text_match:
+                text_value = text_match.group(2).replace("\\", "\\\\").replace("'", "\\'")
+                return f"page.get_by_role('{role_name}', name='{text_value}'){suffix}"
+
+        return ""
 
     @staticmethod
     def _fix_ai_target(target: str) -> str:
@@ -664,6 +696,9 @@ class TestCaseGenerator:
         )
         # Fix nested single quotes in :has-text('...') inside .locator('...')
         target = re.sub(r":has-text\('([^']*)'\)", r':has-text("\1")', target)
+        role_target = TestCaseGenerator._css_has_text_to_role(target)
+        if role_target:
+            target = role_target
         # Fix AI wrapping getByRole in page.locator('...') 
         # e.g. page.locator('getByRole("link", { name: "Manage Projects" })') 
         #   → page.get_by_role('link', name='Manage Projects')
@@ -1009,7 +1044,9 @@ class TestCaseGenerator:
                               use_mock: bool = True,
                               custom_scenario: Optional[str] = None,
                               scenario_name: Optional[str] = None,
-                              enable_agent: Optional[bool] = None) -> GeneratedTestSuite:
+                              enable_agent: Optional[bool] = None,
+                              starting_page_url: str = "",
+                              enrichment: Optional[Dict] = None) -> GeneratedTestSuite:
         """Generate test cases from a snapshot
         
         Args:
@@ -1019,6 +1056,7 @@ class TestCaseGenerator:
             custom_scenario: Optional user-written scenario description to guide generation
             scenario_name: Optional explicit name for the test case
             enable_agent: Use agentic loop for refinement (overrides default, None = use self.enable_agent)
+            starting_page_url: URL of the starting page (halaman induk)
             
         Returns:
             GeneratedTestSuite with test cases
@@ -1058,7 +1096,7 @@ class TestCaseGenerator:
         
         # Generate test cases from scenarios
         for scenario in scenarios:
-            test_case = self._generate_test_case(scenario, analyzer, use_mock, enable_agent=agent_enabled)
+            test_case = self._generate_test_case(scenario, analyzer, use_mock, enable_agent=agent_enabled, starting_page_url=starting_page_url, enrichment=enrichment)
             if test_case:
                 suite.test_cases.append(test_case)
         
@@ -1079,7 +1117,9 @@ class TestCaseGenerator:
         return suite
 
     def _ai_generate_test_case(self, scenario: Dict[str, Any],
-                               analyzer: SnapshotAnalyzer) -> Optional[TestCase]:
+                               analyzer: SnapshotAnalyzer,
+                               starting_page_url: str = "",
+                               enrichment: Optional[Dict] = None) -> Optional[TestCase]:
         """Use OpenRouter AI to generate a test case with rich steps.
         
         Builds a detailed prompt with all element data for intelligent test generation.
@@ -1095,65 +1135,104 @@ class TestCaseGenerator:
 
         # For user scenarios, use scenario.elements which was already filtered by _build_custom_scenario
         # For standard scenarios, use all elements so filtering can find relevant ones
-        if is_user_scenario:
-            relevant_elements = scenario.get("elements", analyzer.elements)
-        else:
-            relevant_elements = scenario.get("elements", analyzer.elements)
+        # Already pre-filtered by _build_custom_scenario for user scenarios
+        relevant_elements = scenario.get("elements", analyzer.elements)
         if not relevant_elements:
             relevant_elements = analyzer.elements
-        # Apply filtering for user scenarios to reduce noise
-        if is_user_scenario:
-            scenario_text = scenario.get("description") or ""
-            relevant_elements = self._filter_elements_by_scenario(relevant_elements, scenario_text)
 
         # Clean icon chars from element text for AI prompt
         icon_clean = re.compile(r'[\ue000-\uf8ff\u00a0\u200b\ufeff]')
         def _clean(t):
             return icon_clean.sub('', t).strip()
 
+        # Group elements by source URL so AI can distinguish same-selector elements
+        # from different pages
+        from collections import defaultdict
+        elements_by_url = defaultdict(list)
         for e in relevant_elements:
-            tag = e.get("tag_name", "").capitalize()
-            text = _clean((e.get("text_content", "") or ""))[:80]
-            tooltip = e.get("tooltip_text", "")
-            row_ctx = e.get("row_context", [])
-            pw = e.get("pw", {})
-            pw_str = list(pw.values())[0] if pw else ""
-            # Build context info
-            ctx_parts = [f'"{text}"']
-            if tooltip:
-                ctx_parts.append(f"({tooltip})")
-            desc = " ".join(ctx_parts)
-            
-            # Build locator info - USE ACTUAL SELECTOR FROM SNAPSHOT
-            locator_info = ""
-            if pw_str:
-                display_val = TestCaseGenerator._pw_to_display(pw_str)
-                raw_sel = TestCaseGenerator._extract_locator_selector(display_val)
-                if raw_sel:
-                    locator_info = f"→ locator: {raw_sel}"
+            url = e.get("_snapshot_url", "")
+            elements_by_url[url].append(e)
+
+        for page_url, elems in elements_by_url.items():
+            if page_url:
+                elements_desc.append(f"\n  --- Page: {page_url} ---")
+            for e in elems:
+                tag = e.get("tag_name", "").capitalize()
+                text = _clean((e.get("text_content", "") or ""))[:80]
+                tooltip = e.get("tooltip_text", "")
+                row_ctx = e.get("row_context", [])
+                pw = e.get("pw", {})
+                pw_str = list(pw.values())[0] if pw else ""
+                # Build context info
+                ctx_parts = [f'"{text}"']
+                if tooltip:
+                    ctx_parts.append(f"({tooltip})")
+                desc = " ".join(ctx_parts)
+                
+                # Build locator info - USE ACTUAL SELECTOR FROM SNAPSHOT
+                locator_info = ""
+                if pw_str:
+                    display_val = TestCaseGenerator._pw_to_display(pw_str)
+                    raw_sel = TestCaseGenerator._extract_locator_selector(display_val)
+                    if raw_sel:
+                        locator_info = f"→ locator: {raw_sel}"
+                    else:
+                        locator_info = f"→ locator: {display_val}"
                 else:
-                    locator_info = f"→ locator: {display_val}"
-            else:
-                # Fallback to selector from snapshot if available
-                snapshot_sel = e.get("selector", "")
-                if snapshot_sel:
-                    locator_info = f"→ locator: {snapshot_sel}"
-                else:
-                    role = e.get("role", "")
-                    aname = _clean((e.get("accessible_name", "") or ""))[:80]
-                    if role:
-                        if aname:
-                            locator_info = f"→ locator: page.get_by_role('{role}', name='{aname}')"
-                        else:
-                            locator_info = f"→ locator: page.get_by_role('{role}')"
-            
-            # Build row info
-            row_info = ""
-            if row_ctx:
-                ctx = ' | '.join(str(c) for c in row_ctx if c)[:120]
-                if ctx:
-                    row_info = f" row: {ctx}"
-            elements_desc.append(f"  {tag} {desc}{row_info} {locator_info}")
+                    # Fallback to selector from snapshot if available
+                    snapshot_sel = e.get("selector", "")
+                    if snapshot_sel:
+                        locator_info = f"→ locator: {snapshot_sel}"
+                    else:
+                        role = e.get("role", "")
+                        aname = _clean((e.get("accessible_name", "") or ""))[:80]
+                        if role:
+                            if aname:
+                                locator_info = f"→ locator: page.get_by_role('{role}', name='{aname}')"
+                            else:
+                                locator_info = f"→ locator: page.get_by_role('{role}')"
+                
+                # Build row info
+                row_info = ""
+                if row_ctx:
+                    ctx = ' | '.join(str(c) for c in row_ctx if c)[:120]
+                    if ctx:
+                        row_info = f" row: {ctx}"
+                # Inject enrichment (AI role/effect) if available
+                enrichment_tag = ""
+                if enrichment:
+                    element_roles = enrichment.get("element_roles", {})
+                    for snap_id, roles in element_roles.items():
+                        if e.get("selector", "") in roles:
+                            r = roles[e.get("selector", "")]
+                            enrichment_tag = f"[{r.get('role','?')}]"
+                            break
+                elements_desc.append(f"  {enrichment_tag} {tag} {desc}{row_info} {locator_info}")
+        
+        # Build flow context section if enrichment has flow data
+        flow_section = ""
+        if enrichment and enrichment.get("flow"):
+            flow = enrichment["flow"]
+            flow_lines = []
+            flows = flow.get("flows", [])
+            if flows:
+                flow_lines.append("\nFLOW CONTEXT (navigation relationships between snapshots):")
+                for f in flows:
+                    flow_lines.append(f"  Flow: {f.get('name', f.get('id', 'unknown'))}")
+                    for step in f.get("steps", []):
+                        trigger = step.get("trigger", "?")
+                        effect = step.get("effect", "?")
+                        from_snap = step.get("from_snapshot_id", "?")[:12]
+                        to_snap = step.get("to_snapshot_id", "?")[:12]
+                        flow_lines.append(f"    {from_snap} → [{trigger}] ({effect}) → {to_snap}")
+            page_groups = flow.get("page_groups", {})
+            if page_groups:
+                flow_lines.append("  Page groups:")
+                for pg_url, pg_snaps in page_groups.items():
+                    short_ids = [s[:12] for s in pg_snaps]
+                    flow_lines.append(f"    {pg_url}: {', '.join(short_ids)}")
+            if flow_lines:
+                flow_section = "\n".join(flow_lines)
         
         # Build sidebar icon context
         sidebar_desc = []
@@ -1199,6 +1278,7 @@ Available sidebar items:
 - ORDER of steps MUST match the order of actions in the user scenario.
 - DO NOT add clicks on unrelated buttons like "Testing Project Auto Updated" or "Company Aldy" or "Dika".
 - Each element shows `→ locator: <value>`. Copy that value EXACTLY. Do NOT modify or derive your own selector.
+- Do NOT replace a provided locator with `page.get_by_role(...)` or any other selector. The `→ locator:` from the snapshot is the ONLY correct locator.
 - If `→ locator:` starts with `page.`, use it AS-IS (already a complete Playwright expression, e.g. `page.get_by_role('link', name='...')`)
 - If `→ locator:` starts with `locator(`, use it AS-IS (already a special Playwright expression, e.g. `locator("a:nth-child(2)").first`)
 - Otherwise, wrap the value in `page.locator('...')` (e.g. `→ locator: button.btn-action:has(i.fa-copy)` → `page.locator('button.btn-action:has(i.fa-copy)')`)
@@ -1212,14 +1292,37 @@ Available sidebar items:
   - NEVER generate JavaScript-style `filter({{ hasText: ... }})`"""
 
         print(f"[AI] Building prompt with {len(elements_desc)} elements...", flush=True)
+        starting_section = ""
+        # Only inject starting_page_url if it's DIFFERENT from the current page
+        # This prevents confusing the AI when generating tests for other pages
+        current_page_url = scenario.get("url", "").strip()
+        if starting_page_url and starting_page_url != current_page_url:
+            starting_section = f"""
+STARTING PAGE URL: {starting_page_url}
+CRITICAL: The test begins from this URL, NOT from the target page.
+The first step MUST navigate from the starting page to the target page. Do NOT assume the user is already on the target page.
+
+RULES:
+- STARTING PAGE: The test MUST begin from the STARTING PAGE URL above. Include navigation steps to reach the target page.
+- Do NOT use the STARTING PAGE URL as the target page itself — navigate FROM it TO the target.
+"""
         prompt = f"""You are a QA test engineer generating Playwright test steps.
 
 User scenario:
 \"\"\"{scenario['description']}\"\"\"
-{user_guide}
-Available elements (each shows → locator: <value> to copy):
+
+RULES:
+- CRITICAL: "Hasil yang diharapkan" / "Expected result" / "alert" describes what to VERIFY only (use action "verify") — do NOT generate any click/fill action steps for it.
+- An "alert" or "popup" message in expected result must use action "verify", NOT "click".
+- NEVER repeat any action. Generate each click/fill action ONLY ONCE — do NOT duplicate.
+- For verification, use action "verify" with an "expected" value.
+- Copy locators from Available elements below exactly as shown.
+
+{starting_section}{user_guide}
+Available elements grouped by page (use elements from the target scenario's page; only use other pages for navigation context):
 {chr(10).join(elements_desc)}
 {sidebar_section}
+{flow_section}
 
 Return ONLY valid JSON. No markdown, no code fences:
 {{"name": "...", "description": "...", "steps": [
@@ -1241,7 +1344,6 @@ Return ONLY valid JSON. No markdown, no code fences:
                 {"role": "user", "content": prompt}
             ],
             "temperature": 0.7,
-            "max_tokens": 8192
         }).encode()
         req = urllib.request.Request(
             self.api_endpoint,
@@ -1254,9 +1356,11 @@ Return ONLY valid JSON. No markdown, no code fences:
         )
         import sys
         import time
-        max_retries = 2
+        max_retries = 5
         for attempt in range(max_retries):
-            print(f"[AI] Calling OpenRouter model={self.model} api_key={'set' if self.gemma_api_key else 'NONE'} attempt={attempt+1}/{max_retries}", flush=True)
+            delay = (attempt + 1) * 5
+            print(f"[AI] Calling OpenRouter model={self.model} api_key={'set' if self.gemma_api_key else 'NONE'} attempt={attempt+1}/{max_retries} (wait={delay}s)", flush=True)
+            time.sleep(delay)
             try:
                 resp = urllib.request.urlopen(req, timeout=60, context=ssl_context)
                 body = json.loads(resp.read().decode())
@@ -1272,7 +1376,15 @@ Return ONLY valid JSON. No markdown, no code fences:
                 if start != -1 and end > start:
                     raw = raw[start:end+1]
                 raw = re.sub(r',\s*([\]}])', r'\1', raw)
-                data = json.loads(raw)
+                try:
+                    data = json.loads(raw)
+                except json.JSONDecodeError as je:
+                    repaired_raw = self._repair_ai_json(raw)
+                    if repaired_raw != raw:
+                        print(f"[AI] Repairing malformed JSON response: {je}", flush=True)
+                        data = json.loads(repaired_raw)
+                    else:
+                        raise
                 tc = TestCase(
                     name=data.get("name", scenario["name"]),
                     description=data.get("description", scenario["description"]),
@@ -1294,34 +1406,40 @@ Return ONLY valid JSON. No markdown, no code fences:
                         expected=s.get("expected"),
                         description=s.get("description", "")
                     ))
+                # Dedup: remove sequential duplicate steps with same action+description
+                seen = set()
+                unique = []
+                for step in tc.steps:
+                    key = (step.action, step.description)
+                    if key not in seen:
+                        seen.add(key)
+                        unique.append(step)
+                tc.steps = unique
                 if tc.steps:
                     print(f"[AI] Success: generated {len(tc.steps)} steps", flush=True)
                     return tc
-            except urllib.error.HTTPError as e:
-                err_body = e.read().decode()[:500]
-                print(f"[AI] HTTP Error {e.code}: {e.reason} | {err_body}", flush=True)
-                if e.code in (500, 502, 503, 504, 429) and attempt < max_retries - 1:
-                    wait = (attempt + 1) * 5
-                    print(f"[AI] Retrying in {wait}s...", flush=True)
-                    time.sleep(wait)
-                    continue
+                else:
+                    print(f"[AI] API returned valid JSON but steps array is empty, retrying...", flush=True)
             except Exception as e:
                 print(f"[AI] Error: {e}", flush=True)
-                if attempt < max_retries - 1:
-                    wait = (attempt + 1) * 5
-                    time.sleep(wait)
-                    continue
-                break
-            return None
+            if attempt < max_retries - 1:
+                print(f"[AI] Retrying attempt {attempt+2}/{max_retries}...", flush=True)
+            else:
+                print(f"[AI] All {max_retries} attempts failed", flush=True)
+        return None
 
     def _ai_generate_recommendations(self, elements: List[Dict], url: str = "",
-                                     page_structure: Optional[Dict] = None) -> Optional[List[Dict]]:
+                                     page_structure: Optional[Dict] = None,
+                                     starting_page_url: Optional[str] = None,
+                                     enrichment: Optional[Dict] = None) -> Optional[List[Dict]]:
         """Use AI to generate smart scenario recommendations from snapshot elements.
         
         Args:
             elements: Merged list of element dicts from all snapshots
             url: Page URL
             page_structure: Page structure analysis dict
+            starting_page_url: Optional starting/home page URL (halaman induk)
+            enrichment: Optional enrichment data with AI roles and flow graph
             
         Returns:
             List of scenario recommendation dicts or None on failure
@@ -1329,40 +1447,36 @@ Return ONLY valid JSON. No markdown, no code fences:
         if not self.gemma_api_key or not elements:
             return None
 
-        # Build full element summary grouped by type (no limits — Gemma 4 has unlimited TPM)
-        buttons = []
-        inputs = []
-        links = []
-        other = []
+        # Build enrichment lookup: selector → role/effect/group
+        enrichment_lookup = {}
+        if enrichment and enrichment.get("element_roles"):
+            for snap_id, roles in enrichment["element_roles"].items():
+                for sel, info in roles.items():
+                    enrichment_lookup[sel] = info
+
+        # Build element summary grouped by page URL so AI can distinguish elements from different pages/modals
+        from collections import defaultdict
+        elements_by_url = defaultdict(list)
         for e in elements:
-            tag = (e.get("tag_name") or "").upper()
-            text = (e.get("text_content") or "").strip()[:60]
-            tooltip = e.get("tooltip_text", "")
-            selector = e.get("selector", "")[:80]
-            pw = e.get("pw", {})
-            pw_str = list(pw.values())[0] if pw else ""
-            desc = f'"{text}"' if text else selector
-            if tooltip:
-                desc += f" ({tooltip})"
-            entry = f"  {desc} → {selector}"
-            if tag in ("BUTTON", "A") or pw_str:
-                buttons.append(entry)
-            elif tag in ("INPUT", "TEXTAREA", "SELECT"):
-                inputs.append(entry)
-            elif tag == "A":
-                links.append(entry)
-            else:
-                other.append(entry)
+            url = e.get("_snapshot_url", "") or "unknown"
+            elements_by_url[url].append(e)
 
         summary_parts = []
-        if buttons:
-            summary_parts.append(f"## Buttons & Actions ({len(buttons)}):\n" + "\n".join(buttons))
-        if inputs:
-            summary_parts.append(f"\n## Inputs & Fields ({len(inputs)}):\n" + "\n".join(inputs))
-        if links:
-            summary_parts.append(f"\n## Links ({len(links)}):\n" + "\n".join(links))
-        if other:
-            summary_parts.append(f"\n## Other Elements ({len(other)}):\n" + "\n".join(other))
+        for page_url, elems in elements_by_url.items():
+            summary_parts.append(f"\n--- Page: {page_url} ---")
+            for e in elems:
+                tag = (e.get("tag_name") or "").upper()
+                text = (e.get("text_content") or "").strip()[:60]
+                selector = e.get("selector", "")[:80]
+                pw = e.get("pw", {})
+                pw_str = list(pw.values())[0] if pw else ""
+                locator_part = f" → {pw_str}" if pw_str else f" → {selector}"
+                # Inject enrichment role tag (helps AI understand element function)
+                enrich_tag = ""
+                enrich_info = enrichment_lookup.get(e.get("selector", ""), {})
+                if enrich_info:
+                    enrich_tag = f"[{enrich_info.get('role','')}]"
+                summary_parts.append(f"  {enrich_tag}[{tag}] \"{text}\"{locator_part}")
         if page_structure:
             struct = ", ".join(f"{k}={v}" for k, v in page_structure.items() if isinstance(v, int))
             summary_parts.append(f"\n## Page Structure: {struct}")
@@ -1370,32 +1484,76 @@ Return ONLY valid JSON. No markdown, no code fences:
         element_summary = "\n".join(summary_parts)
         url_display = url or "unknown"
 
+        # Build flow context section if enrichment has flow data
+        flow_section = ""
+        if enrichment and enrichment.get("flow"):
+            flow = enrichment["flow"]
+            flow_lines = []
+            flows = flow.get("flows", [])
+            if flows:
+                flow_lines.append("\n## FLOW CONTEXT (navigation relationships between snapshots):")
+                for f in flows:
+                    flow_lines.append(f"  Flow: {f.get('name', f.get('id', 'unknown'))}")
+                    for step in f.get("steps", []):
+                        trigger = step.get("trigger", "?")
+                        effect = step.get("effect", "?")
+                        flow_lines.append(f"    [{trigger}] → ({effect})")
+            page_groups = flow.get("page_groups", {})
+            if page_groups:
+                flow_lines.append("  Page groups:")
+                for pg_url, pg_snaps in page_groups.items():
+                    flow_lines.append(f"    {pg_url}")
+            if flow_lines:
+                flow_section = "\n".join(flow_lines)
+        
+        # Build starting page context if provided (only if different from target page)
+        starting_page_context = ""
+        if starting_page_url and starting_page_url != url_display:
+            starting_page_context = f"""
+STARTING PAGE (Halaman Induk):
+The test journey begins FROM: {starting_page_url}
+Navigate from this starting page TO: {url_display}
+Precondition: "User berada di halaman induk ({starting_page_url})".
+Include navigation steps from starting page to target page in the description."""
+
         num_elements = len(elements)
-        suggested_count = max(15, min(num_elements // 2, 40))
+        suggested_count = max(40, min(num_elements // 2, 100))
         prompt = f"""You are a QA engineer analyzing a web page snapshot. Based on the elements below, suggest {suggested_count} relevant test scenarios that would provide good test coverage.
 
-Page URL: {url_display}
+Page URL: {url_display}{starting_page_context}
 
 Available page elements:
 {element_summary}
+{flow_section}
 
 For each scenario, consider:
 1. What user flows are possible? (e.g. form submit, navigation, search, CRUD operations)
-2. What edge cases should be tested? (e.g. empty fields, validation errors)
-3. What UI elements can be verified? (e.g. headings, button states)
+2. What edge cases should be tested? (e.g. empty fields, validation errors, missing data)
+3. What UI elements can be verified? (e.g. headings, button states, dynamic content)
+4. What multi-page workflows exist? (e.g. login → dashboard → create resource)
 
 Return ONLY valid JSON array (no markdown, no code fences):
-[{{"name": "short scenario name", "description": "what to test (1 sentence, in Indonesian)", "type": "functional|negative|ui|smoke", "priority": "high|medium|low"}}]
+[{{"name": "short scenario name", "description": "deskripsi skenario dalam Bahasa Indonesia yang sangat detail, berurutan step-by-step, dan mencakup expected result", "type": "functional|negative|ui|smoke", "priority": "high|medium|low"}}]
 
 Guidelines:
 - Name should be short and descriptive (max 40 chars)
-- Description in Indonesian, brief (max 120 chars)
+- Description MUST be in Indonesian, highly detailed, and step-by-step (minimum 4 sentences)
+- Description MUST include sequence with explicit flow: kondisi awal/precondition -> langkah aksi user -> validasi -> expected result akhir
+- Description MUST be actionable for test writer: mention important fields/buttons/menu by EXACT name as shown in the Available page elements. Do NOT rename or generalize button names. If an element says "Confirm", write "Klik tombol 'Confirm'", NOT "Klik tombol 'Create'".
+- Description MUST include positive/negative expectation clearly (what should happen and what should NOT happen when relevant)
+- Prefer structured wording like: "Langkah 1...", "Langkah 2...", "Langkah 3...", "Hasil yang diharapkan..."
 - Priority: high for core user flows, medium for secondary, low for edge cases
+- Target priority mix: 45% high, 45% medium, 10% low
 - Type: functional for workflows, negative for error paths, ui for UI verification, smoke for basic checks
 - Cover different aspects: don't suggest 5 form scenarios if the page has diverse elements
 - If there are table rows with data (e.g. user names, projects), suggest CRUD scenarios like "Edit Project" or "Delete User"
+- If starting page is provided, suggest scenarios that flow from starting page → current page (end-to-end)
 - Let the page elements guide the count — more elements means more scenarios needed.
-- Do NOT abbreviate or truncate any entries. Return the COMPLETE JSON array."""
+- Do NOT abbreviate or truncate any entries. Return the COMPLETE JSON array.
+- Make descriptions detailed and informative — they will be used as test case descriptions.
+- WAJIB: Prioritaskan high > medium > low. Generate high priority core flows (CRUD: Create, View, Edit, Delete) FIRST, then medium secondary flows, then low edge cases last.
+- WAJIB: Always include all core CRUD scenarios (Create, View, Edit, Delete) as high priority if the page supports them — even if they seem obvious.
+- WAJIB: Mention ALL visible input fields in the form (tagged [INPUT]). Do NOT skip any field — each field must be described in the steps."""
 
         import urllib.request
         import ssl
@@ -1410,7 +1568,6 @@ Guidelines:
                 {"role": "user", "content": f"You are a QA engineer analyzing page elements to suggest test scenarios. Return ONLY valid JSON.\n\n{prompt}"}
             ],
             "temperature": 0.8,
-            "max_tokens": 8192
         }).encode()
         req = urllib.request.Request(
             self.api_endpoint,
@@ -1422,7 +1579,7 @@ Guidelines:
             }
         )
         import time
-        max_retries = 3
+        max_retries = 10
         for attempt in range(max_retries):
             print(f"[AI-Rec] Calling OpenRouter model={self.model} attempt={attempt+1}/{max_retries}", flush=True)
             try:
@@ -1446,11 +1603,19 @@ Guidelines:
                 try:
                     scenarios = json.loads(raw)
                 except json.JSONDecodeError as je:
-                    print(f"[AI-Rec] JSON parse error: {je}", flush=True)
-                    print(f"[AI-Rec] Raw (first 300): {raw[:300]}", flush=True)
-                    return None  # Model returned bad JSON, fallback to hardcoded
+                    repaired_raw = self._repair_ai_json(raw)
+                    if repaired_raw != raw:
+                        print(f"[AI-Rec] Repairing malformed JSON response: {je}", flush=True)
+                        scenarios = json.loads(repaired_raw)
+                    else:
+                        print(f"[AI-Rec] JSON parse error: {je}", flush=True)
+                        print(f"[AI-Rec] Raw (first 300): {raw[:300]}", flush=True)
+                        raise  # re-raise to trigger retry
                 if isinstance(scenarios, list) and len(scenarios) > 0:
-                    print(f"[AI-Rec] Generated {len(scenarios)} recommendations", flush=True)
+                    # Sort by priority: high first, then medium, then low
+                    priority_order = {"high": 0, "medium": 1, "low": 2}
+                    scenarios.sort(key=lambda s: priority_order.get(s.get("priority", "low"), 99))
+                    print(f"[AI-Rec] Generated {len(scenarios)} recommendations (sorted by priority)", flush=True)
                     return scenarios
                 print(f"[AI-Rec] Empty response", flush=True)
                 return None
@@ -1469,10 +1634,65 @@ Guidelines:
                 return None
         return None
 
+    @staticmethod
+    def _rebalance_recommendation_priorities(scenarios: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Normalize recommendation priorities to a 45/45/10 mix.
+
+        The AI can still choose the content of each scenario, but the final
+        ordering and priority labels are reshaped so the returned set stays
+        close to the requested distribution.
+        """
+        if not scenarios:
+            return scenarios
+
+        priority_mix = [("high", 0.45), ("medium", 0.45), ("low", 0.10)]
+        priority_rank = {"high": 0, "medium": 1, "low": 2}
+        total = len(scenarios)
+
+        raw_counts = [(name, total * weight) for name, weight in priority_mix]
+        counts = {name: int(value) for name, value in raw_counts}
+        remainder = total - sum(counts.values())
+        fractional_parts = sorted(
+            ((value - int(value), idx, name) for idx, (name, value) in enumerate(raw_counts)),
+            key=lambda item: (-item[0], item[1]),
+        )
+        for _, _, name in fractional_parts[:remainder]:
+            counts[name] += 1
+
+        ordered = sorted(
+            enumerate(scenarios),
+            key=lambda item: (
+                priority_rank.get((item[1].get("priority") or "medium").lower(), 99),
+                item[0],
+            ),
+        )
+
+        result: List[Dict[str, Any]] = []
+        cursor = 0
+        for priority in ("high", "medium", "low"):
+            for _ in range(counts.get(priority, 0)):
+                if cursor >= len(ordered):
+                    break
+                scenario = dict(ordered[cursor][1])
+                scenario["priority"] = priority
+                result.append(scenario)
+                cursor += 1
+
+        while cursor < len(ordered):
+            scenario = dict(ordered[cursor][1])
+            if not scenario.get("priority"):
+                scenario["priority"] = "medium"
+            result.append(scenario)
+            cursor += 1
+
+        return result
+
     def _generate_test_case(self, scenario: Dict[str, Any], 
                            analyzer: SnapshotAnalyzer,
                            use_mock: bool = True,
-                           enable_agent: bool = True) -> Optional[TestCase]:
+                           enable_agent: bool = True,
+                           starting_page_url: str = "",
+                           enrichment: Optional[Dict] = None) -> Optional[TestCase]:
         """Generate a single test case from a scenario
         
         Args:
@@ -1480,6 +1700,7 @@ Guidelines:
             analyzer: Snapshot analyzer
             use_mock: Use mock responses
             enable_agent: Use agentic loop for user scenarios (optional refinement)
+            starting_page_url: URL of the starting page (halaman induk)
             
         Returns:
             Generated TestCase or None
@@ -1498,11 +1719,11 @@ Guidelines:
             if not use_mock and self.gemma_api_key:
                 # Try agent-based generation if enabled
                 if enable_agent:
-                    ai_test_case = self._generate_with_agent(scenario, analyzer)
+                    ai_test_case = self._generate_with_agent(scenario, analyzer, starting_page_url=starting_page_url)
                 else:
                     # Original single-call approach (Opsi A)
                     try:
-                        ai_test_case = self._ai_generate_test_case(scenario, analyzer)
+                        ai_test_case = self._ai_generate_test_case(scenario, analyzer, starting_page_url=starting_page_url, enrichment=enrichment)
                     except Exception as e:
                         import traceback
                         print(f"[AI] CRASH in _ai_generate_test_case: {e}", flush=True)
@@ -1540,12 +1761,14 @@ Guidelines:
         return test_case
     
     def _generate_with_agent(self, scenario: Dict[str, Any], 
-                            analyzer: SnapshotAnalyzer) -> Optional[TestCase]:
+                            analyzer: SnapshotAnalyzer,
+                            starting_page_url: str = "") -> Optional[TestCase]:
         """Generate test case using agentic loop with refinement
         
         Args:
             scenario: Scenario data
             analyzer: Snapshot analyzer
+            starting_page_url: URL of the starting page (halaman induk)
             
         Returns:
             TestCase with automatic refinement or None
@@ -1555,7 +1778,7 @@ Guidelines:
             self.agent = TestCaseAgent(self.gemma_api_key, self.model)
         
         # Use agent's refinement loop
-        return self.agent.generate_with_refinement(scenario, analyzer)
+        return self.agent.generate_with_refinement(scenario, analyzer, starting_page_url=starting_page_url)
 
     def _generate_form_submission_steps(self, analyzer: SnapshotAnalyzer) -> List[TestStep]:
         """Generate steps for form submission test
@@ -2064,6 +2287,75 @@ Guidelines:
         result = re.sub(r"\{(\s*(\w+)\s*):\s*['\"]([^'\"]*)['\"]\s*\}", r"\2='\3'", result)
         return result
 
+    @staticmethod
+    def _repair_ai_json(raw: str) -> str:
+        """Best-effort repair for malformed JSON returned by the model.
+
+        This keeps valid JSON unchanged, but repairs common LLM mistakes such as:
+        - unescaped quotes inside string values
+        - stray backslashes in paths/selectors
+        - literal newlines/tabs inside JSON strings
+        """
+        if not raw:
+            return raw
+
+        repaired = []
+        in_string = False
+        i = 0
+        length = len(raw)
+
+        while i < length:
+            ch = raw[i]
+
+            if not in_string:
+                repaired.append(ch)
+                if ch == '"':
+                    in_string = True
+                i += 1
+                continue
+
+            if ch == '\\':
+                if i + 1 < length and raw[i + 1] in '"\\/bfnrtu':
+                    repaired.append(ch)
+                    repaired.append(raw[i + 1])
+                    i += 2
+                    continue
+                repaired.append('\\\\')
+                i += 1
+                continue
+
+            if ch == '"':
+                lookahead = i + 1
+                while lookahead < length and raw[lookahead] in ' \t\r\n':
+                    lookahead += 1
+                if lookahead >= length or raw[lookahead] in ':,}]':
+                    repaired.append(ch)
+                    in_string = False
+                else:
+                    repaired.append('\\"')
+                i += 1
+                continue
+
+            if ch == '\n':
+                repaired.append('\\n')
+                i += 1
+                continue
+
+            if ch == '\r':
+                repaired.append('\\r')
+                i += 1
+                continue
+
+            if ch == '\t':
+                repaired.append('\\t')
+                i += 1
+                continue
+
+            repaired.append(ch)
+            i += 1
+
+        return ''.join(repaired)
+
     def _generate_python_step_lines(self, test_case: TestCase, indent: int = 4) -> str:
         """Generate step lines for a test case (no file boilerplate, no page.goto).
         
@@ -2087,6 +2379,9 @@ Guidelines:
                     target = f"page.locator({json.dumps(m.group(1))}){suffix}"
                 else:
                     target = f"page.locator({json.dumps(target)})"
+            normalized_role_target = self._css_has_text_to_role(target)
+            if normalized_role_target:
+                target = normalized_role_target
             # Convert JS-style getBy* to Python get_by_*
             elif target.startswith("getBy"):
                 target = self._js_locator_to_py(f"page.{target}")
@@ -2152,11 +2447,12 @@ Guidelines:
         """
         return self._generate_python_step_lines(test_case, indent)
 
-    def generate_python_direct_template(self, test_case: TestCase) -> str:
+    def generate_python_direct_template(self, test_case: TestCase, starting_page_url: str = "") -> str:
         """Generate Playwright Python direct test code (no API replay).
         
         Args:
             test_case: Generated test case with steps
+            starting_page_url: URL of the starting page (halaman induk)
             
         Returns:
             Python Playwright test code
@@ -2171,7 +2467,8 @@ Guidelines:
         lines.append('')
         lines.append('')
         lines.append('def test_ui(page: Page):')
-        lines.append(f'    page.goto("{test_case.url}")')
+        goto_url = starting_page_url if (starting_page_url and starting_page_url != test_case.url) else test_case.url
+        lines.append(f'    page.goto("{goto_url}")')
         lines.append("    page.wait_for_load_state('networkidle')")
         lines.append('')
 
@@ -2306,12 +2603,14 @@ class TestCaseAgent:
         self.current_case_idx = 0
     
     def generate_with_refinement(self, scenario: Dict[str, Any], 
-                                analyzer: SnapshotAnalyzer) -> Optional[TestCase]:
+                                analyzer: SnapshotAnalyzer,
+                                starting_page_url: str = "") -> Optional[TestCase]:
         """Generate test case with agentic refinement loop
         
         Args:
             scenario: Scenario dictionary with 'name', 'description', etc
             analyzer: SnapshotAnalyzer instance
+            starting_page_url: URL of the starting page (halaman induk)
             
         Returns:
             TestCase or None if generation fails
@@ -2335,7 +2634,7 @@ class TestCaseAgent:
         
         attempt1_start = time.time()
         try:
-            test_case = self.generator._ai_generate_test_case(scenario, analyzer)
+            test_case = self.generator._ai_generate_test_case(scenario, analyzer, starting_page_url=starting_page_url)
         except Exception as e:
             import traceback
             print(f"[Agent] CRASH in _ai_generate_test_case: {e}", flush=True)
@@ -2395,7 +2694,7 @@ class TestCaseAgent:
             logger.info(f"Generating refined test case")
             
             attempt2_start = time.time()
-            refined_case = self._refine_generation(scenario, analyzer, missing, test_case)
+            refined_case = self._refine_generation(scenario, analyzer, missing, test_case, starting_page_url=starting_page_url)
             attempt2_time = time.time() - attempt2_start
             
             self.stats['total_ai_calls'] += 1
@@ -2717,7 +3016,8 @@ class TestCaseAgent:
         return missing
     
     def _refine_generation(self, scenario: Dict[str, Any], analyzer: SnapshotAnalyzer,
-                          missing: List[str], initial_case: TestCase) -> Optional[TestCase]:
+                          missing: List[str], initial_case: TestCase,
+                          starting_page_url: str = "") -> Optional[TestCase]:
         """Generate refined test case focusing on identified gaps
         
         Args:
@@ -2725,6 +3025,7 @@ class TestCaseAgent:
             analyzer: Snapshot analyzer
             missing: List of identified missing items
             initial_case: Initial generated test case
+            starting_page_url: URL of the starting page (halaman induk)
             
         Returns:
             Refined TestCase or None
@@ -2743,7 +3044,7 @@ Previous attempt generated {len(initial_case.steps)} steps. Please ensure ALL re
         enhanced_scenario['description'] = enhanced_description
         
         # Call AI again with enhanced prompt
-        refined_case = self.generator._ai_generate_test_case(enhanced_scenario, analyzer)
+        refined_case = self.generator._ai_generate_test_case(enhanced_scenario, analyzer, starting_page_url=starting_page_url)
         return refined_case
     
     def _merge_test_cases(self, initial: TestCase, refined: TestCase) -> TestCase:
@@ -2829,7 +3130,9 @@ class SnapshotToTestCaseConverter:
                         output_dir: Optional[str] = None,
                         scenario: Optional[str] = None,
                         scenario_name: Optional[str] = None,
-                        enable_agent: Optional[bool] = None) -> GeneratedTestSuite:
+                        enable_agent: Optional[bool] = None,
+                        starting_page_url: str = "",
+                        enrichment: Optional[Dict] = None) -> GeneratedTestSuite:
         """Convert a snapshot to test cases
         
         Args:
@@ -2839,13 +3142,14 @@ class SnapshotToTestCaseConverter:
             scenario: Optional user-written scenario description to guide test generation
             scenario_name: Optional explicit name for the test case
             enable_agent: Use agentic loop for refinement (overrides default)
+            starting_page_url: URL of the starting page (halaman induk)
             
         Returns:
             GeneratedTestSuite with test cases
         """
         # Generate test suite — use AI when API key is configured
         use_mock = not bool(self.generator.gemma_api_key)
-        suite = self.generator.generate_from_snapshot(snapshot, url, use_mock=use_mock, custom_scenario=scenario, scenario_name=scenario_name, enable_agent=enable_agent)
+        suite = self.generator.generate_from_snapshot(snapshot, url, use_mock=use_mock, custom_scenario=scenario, scenario_name=scenario_name, enable_agent=enable_agent, starting_page_url=starting_page_url, enrichment=enrichment)
         
         # Save if output directory specified
         if output_dir:

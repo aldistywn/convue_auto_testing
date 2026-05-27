@@ -1,0 +1,15 @@
+{
+  "session_id": "4a71546e",
+  "name": "Login Flow",
+  "created_at": "2026-05-22T16:50:02.481009",
+  "updated_at": "2026-05-22T16:50:52.489438",
+  "snapshot_ids": [
+    "snap_532ddc00c8",
+    "snap_e0bfebc283",
+    "snap_b7c6413c1d"
+  ],
+  "total_snapshots": 3,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

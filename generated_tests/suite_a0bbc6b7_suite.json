@@ -1,0 +1,418 @@
+{
+  "suite_id": "suite_a0bbc6b7",
+  "name": "Edit Project Name Success",
+  "test_cases": [
+    {
+      "name": "Edit Project Name Success",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Temukan baris proyek yang ingin diubah, lalu klik tombol 'edit'. Langkah 2: Ubah teks pada input 'Name' dengan nama baru. Langkah 3: Klik tombol 'Update'. Hasil yang diharapkan: Sistem menyimpan perubahan nama proyek dan menampilkan pesan sukses atau kembali ke daftar proyek dengan nama yang telah diperbarui.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='Project Aldi').locator('button.btn-action:has(i.fa-edit)')",
+          "value": "",
+          "expected": "",
+          "description": "Find the project row and click the edit button"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "New Project Name",
+          "expected": "",
+          "description": "Change the text in the Name input to a new name"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Update')",
+          "value": "",
+          "expected": "",
+          "description": "Click the Update button"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "Success message displayed or redirected to project list with updated name",
+          "description": "Verify that the system saves the project name change and displays a success message"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='Project').locator('button.btn-action:has(i.fa-edit)')",
+          "value": "",
+          "expected": "",
+          "description": "Temukan baris proyek yang ingin diubah, lalu klik tombol 'edit'."
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_a0bbc6b7_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Edit Project Name Success \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Temukan baris proyek yang ingin diubah, lalu klik tombol 'edit'. Langkah 2: Ubah teks pada input 'Name' dengan nama baru. Langkah 3: Klik tombol 'Update'. Hasil yang diharapkan: Sistem menyimpan perubahan nama proyek dan menampilkan pesan sukses atau kembali ke daftar proyek dengan nama yang telah diperbarui.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Find the project row and click the edit button\n    page.locator('tr').filter(has_text='Project Aldi').locator('button.btn-action:has(i.fa-edit)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Change the text in the Name input to a new name\n    page.get_by_role('textbox', name='Name').fill('New Project Name')\n\n    # Click the Update button\n    page.get_by_role('button', name='Update').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verify that the system saves the project name change and displays a success message\n    # Temukan baris proyek yang ingin diubah, lalu klik tombol 'edit'.\n    page.locator('tr').filter(has_text='Project').locator('button.btn-action:has(i.fa-edit)').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    },
+    {
+      "name": "Delete Project Success",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Temukan baris proyek yang ingin dihapus, lalu klik tombol 'delete'. Langkah 2: Klik tombol 'Confirm' pada popup konfirmasi penghapusan. Hasil yang diharapkan: Proyek terhapus dari daftar dan sistem menampilkan notifikasi penghapusan berhasil.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='Project').locator('button.btn-action:has(i.fa-trash)')",
+          "value": "",
+          "expected": "",
+          "description": "Find the project row and click the delete button"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Confirm')",
+          "value": "",
+          "expected": "",
+          "description": "Click the Confirm button on the deletion confirmation popup"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert')",
+          "value": "",
+          "expected": "Project successfully deleted",
+          "description": "Verify that the project is removed and a success notification is displayed"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_a0bbc6b7_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Delete Project Success \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Temukan baris proyek yang ingin dihapus, lalu klik tombol 'delete'. Langkah 2: Klik tombol 'Confirm' pada popup konfirmasi penghapusan. Hasil yang diharapkan: Proyek terhapus dari daftar dan sistem menampilkan notifikasi penghapusan berhasil.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Find the project row and click the delete button\n    page.locator('tr').filter(has_text='Project').locator('button.btn-action:has(i.fa-trash)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Click the Confirm button on the deletion confirmation popup\n    page.get_by_role('button', name='Confirm').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verify that the project is removed and a success notification is displayed\n"
+    },
+    {
+      "name": "Archive Project Success",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Temukan baris proyek aktif, lalu klik tombol 'archive'. Langkah 2: Klik tombol 'Confirm' pada popup konfirmasi arsip. Langkah 3: Klik tab 'Archived'. Hasil yang diharapkan: Proyek yang diarsipkan berpindah dari tab 'Active' ke tab 'Archived'.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='Active').locator('button.btn-action:has(i.fa-archive)')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol archive pada baris proyek aktif"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Confirm')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol Confirm pada popup konfirmasi arsip"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('div:has-text(\"Archived\")')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tab Archived"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('tr').filter(has_text='Archived')",
+          "value": "",
+          "expected": "Proyek yang diarsipkan berpindah dari tab Active ke tab Archived",
+          "description": "Verifikasi proyek yang diarsipkan muncul di tab Archived"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('tab', name='Archived')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tab 'Archived'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('tab', name='Archived')",
+          "value": "",
+          "expected": "Proyek yang diarsipkan berpindah dari tab 'Active' ke tab 'Archived'",
+          "description": "Hasil yang diharapkan: Proyek yang diarsipkan berpindah dari tab 'Active' ke tab 'Archived'"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_a0bbc6b7_test_3",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Archive Project Success \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Temukan baris proyek aktif, lalu klik tombol 'archive'. Langkah 2: Klik tombol 'Confirm' pada popup konfirmasi arsip. Langkah 3: Klik tab 'Archived'. Hasil yang diharapkan: Proyek yang diarsipkan berpindah dari tab 'Active' ke tab 'Archived'.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik tombol archive pada baris proyek aktif\n    page.locator('tr').filter(has_text='Active').locator('button.btn-action:has(i.fa-archive)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Klik tombol Confirm pada popup konfirmasi arsip\n    page.get_by_role('button', name='Confirm').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Klik tab Archived\n    page.locator('div:has-text(\"Archived\")').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi proyek yang diarsipkan muncul di tab Archived\n    # Klik tab 'Archived'\n    page.get_by_role('tab', name='Archived').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Hasil yang diharapkan: Proyek yang diarsipkan berpindah dari tab 'Active' ke tab 'Archived'\n"
+    },
+    {
+      "name": "Copy Project Success",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik tombol 'copy' pada baris proyek tertentu. Langkah 2: Masukkan nama baru pada input 'Name' di halaman copy. Langkah 3: Klik tombol 'Create'. Langkah 4: Klik tombol 'Confirm' untuk memvalidasi proses copy. Hasil yang diharapkan: Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='Project').locator('button.btn-action:has(i.fa-copy)')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'copy' pada baris proyek tertentu"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "Project Baru",
+          "expected": "",
+          "description": "Masukkan nama baru pada input 'Name' di halaman copy"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Create')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Create'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Confirm')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Confirm' untuk memvalidasi proses copy"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "",
+          "expected": "Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal",
+          "description": "Hasil yang diharapkan: Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_text('Nama Baru')",
+          "value": "",
+          "expected": "Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal",
+          "description": "Hasil yang diharapkan: Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_a0bbc6b7_test_4",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Copy Project Success \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik tombol 'copy' pada baris proyek tertentu. Langkah 2: Masukkan nama baru pada input 'Name' di halaman copy. Langkah 3: Klik tombol 'Create'. Langkah 4: Klik tombol 'Confirm' untuk memvalidasi proses copy. Hasil yang diharapkan: Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik tombol 'copy' pada baris proyek tertentu\n    page.locator('tr').filter(has_text='Project').locator('button.btn-action:has(i.fa-copy)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Masukkan nama baru pada input 'Name' di halaman copy\n    page.get_by_role('textbox', name='Name').fill('Project Baru')\n\n    # Klik tombol 'Create'\n    page.get_by_role('button', name='Create').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Klik tombol 'Confirm' untuk memvalidasi proses copy\n    page.get_by_role('button', name='Confirm').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Hasil yang diharapkan: Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal\n    # Hasil yang diharapkan: Proyek duplikat berhasil dibuat dengan nama baru namun memiliki data yang sama dengan proyek asal\n"
+    },
+    {
+      "name": "Update Project Location Success",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik tombol 'map marker alt' pada baris proyek. Langkah 2: Masukkan koordinat baru pada input 'Search Location (e.g. -7.342960, 112.763432)'. Langkah 3: Klik tombol 'Update'. Langkah 4: Klik tombol 'Confirm' untuk menyimpan perubahan. Hasil yang diharapkan: Lokasi proyek diperbarui dan posisi pin pada peta berubah sesuai koordinat baru.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('button.btn-action:has(i.fa-map-marker-alt)')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'map marker alt' pada baris proyek"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)')",
+          "value": "-7.342960, 112.763432",
+          "expected": "",
+          "description": "Masukkan koordinat baru pada input 'Search Location (e.g. -7.342960, 112.763432)'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Update')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Update'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Confirm')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Confirm' untuk menyimpan perubahan"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)')",
+          "value": "",
+          "expected": "-7.342960, 112.763432",
+          "description": "Lokasi proyek diperbarui dan posisi pin pada peta berubah sesuai koordinat baru"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('body')",
+          "value": "",
+          "expected": "Lokasi proyek diperbarui dan posisi pin pada peta berubah sesuai koordinat baru",
+          "description": "Hasil yang diharapkan: Lokasi proyek diperbarui dan posisi pin pada peta berubah sesuai koordinat baru"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_a0bbc6b7_test_5",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Update Project Location Success \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik tombol 'map marker alt' pada baris proyek. Langkah 2: Masukkan koordinat baru pada input 'Search Location (e.g. -7.342960, 112.763432)'. Langkah 3: Klik tombol 'Update'. Langkah 4: Klik tombol 'Confirm' untuk menyimpan perubahan. Hasil yang diharapkan: Lokasi proyek diperbarui dan posisi pin pada peta berubah sesuai koordinat baru.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik tombol 'map marker alt' pada baris proyek\n    page.locator('button.btn-action:has(i.fa-map-marker-alt)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Masukkan koordinat baru pada input 'Search Location (e.g. -7.342960, 112.763432)'\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('-7.342960, 112.763432')\n\n    # Klik tombol 'Update'\n    page.get_by_role('button', name='Update').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Klik tombol 'Confirm' untuk menyimpan perubahan\n    page.get_by_role('button', name='Confirm').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Lokasi proyek diperbarui dan posisi pin pada peta berubah sesuai koordinat baru\n    # Hasil yang diharapkan: Lokasi proyek diperbarui dan posisi pin pada peta berubah sesuai koordinat baru\n"
+    },
+    {
+      "name": "Export Selected Members",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik checkbox pada beberapa baris user/proyek. Langkah 2: Klik tombol 'Confirm & Export 1 Member(s)' atau 'Confirm & Export 2 Member(s)' sesuai jumlah yang dipilih. Hasil yang diharapkan: Sistem memproses ekspor data member yang dipilih dan mengunduh file hasil ekspor.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search')",
+          "value": "Aldi",
+          "expected": "",
+          "description": "Search for a specific project to identify the row"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='Aldi').locator('button.btn-action:has-text(\"edit\")')",
+          "value": "",
+          "expected": "",
+          "description": "Klik checkbox pada baris proyek Aldi"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Confirm & Export 1 Member(s)')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol Confirm & Export 1 Member(s)"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('button', name='Confirm & Export 1 Member(s)')",
+          "value": "",
+          "expected": "Sistem memproses ekspor data member yang dipilih dan mengunduh file hasil ekspor",
+          "description": "Verifikasi sistem memproses ekspor dan mengunduh file"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('#f_3405ae7f-fead-4e8c-9ea2-6a9b6b9251e0')",
+          "value": "",
+          "expected": "",
+          "description": "Klik checkbox pada beberapa baris user/proyek"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_a0bbc6b7_test_6",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Export Selected Members \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik checkbox pada beberapa baris user/proyek. Langkah 2: Klik tombol 'Confirm & Export 1 Member(s)' atau 'Confirm & Export 2 Member(s)' sesuai jumlah yang dipilih. Hasil yang diharapkan: Sistem memproses ekspor data member yang dipilih dan mengunduh file hasil ekspor.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Search for a specific project to identify the row\n    page.get_by_role('textbox', name='Search').fill('Aldi')\n\n    # Klik checkbox pada baris proyek Aldi\n    page.locator('tr').filter(has_text='Aldi').locator('button.btn-action:has-text(\"edit\")').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Klik tombol Confirm & Export 1 Member(s)\n    page.get_by_role('button', name='Confirm & Export 1 Member(s)').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi sistem memproses ekspor dan mengunduh file\n    # Klik checkbox pada beberapa baris user/proyek\n    page.locator('#f_3405ae7f-fead-4e8c-9ea2-6a9b6b9251e0').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    },
+    {
+      "name": "Search Project by Name",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Masukkan kata kunci nama proyek pada input 'Search'. Langkah 2: Tekan enter atau tunggu auto-filter. Hasil yang diharapkan: Tabel hanya menampilkan proyek yang memiliki nama sesuai dengan kata kunci yang dimasukkan.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "locator(\"a:nth-child(2) > .q-item__section i\").first",
+          "value": "",
+          "expected": "",
+          "description": "Click Manage Projects in sidebar"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search')",
+          "value": "Project Name",
+          "expected": "",
+          "description": "Enter project name keyword into the Search input"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('textbox', name='Search')",
+          "value": "",
+          "expected": "",
+          "description": "Click the search input to trigger focus/filter"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Search')",
+          "value": "",
+          "expected": "Table only displays projects matching the entered keyword",
+          "description": "Verify the table only shows projects with names matching the keyword"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_a0bbc6b7_test_7",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Search Project by Name \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Masukkan kata kunci nama proyek pada input 'Search'. Langkah 2: Tekan enter atau tunggu auto-filter. Hasil yang diharapkan: Tabel hanya menampilkan proyek yang memiliki nama sesuai dengan kata kunci yang dimasukkan.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Click Manage Projects in sidebar\n    page.locator(\"a:nth-child(2) > .q-item__section i\").first.click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Enter project name keyword into the Search input\n    page.get_by_role('textbox', name='Search').fill('Project Name')\n\n    # Click the search input to trigger focus/filter\n    page.get_by_role('textbox', name='Search').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verify the table only shows projects with names matching the keyword\n"
+    }
+  ],
+  "created_at": "2026-05-26T13:49:11.094089",
+  "url": "https://stagging.convue.com/manage_project",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 206,
+  "total_test_cases": 7,
+  "captured_endpoints": [],
+  "session_id": "90917d7a",
+  "snapshot_ids": [
+    "snap_30a9af597b",
+    "snap_5f17c625f0",
+    "snap_bc5ac68e69",
+    "snap_608f60b423",
+    "snap_b34916ce4a"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 7,
+    "completed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Edit Project Name Success",
+        "status": "success"
+      },
+      {
+        "name": "Delete Project Success",
+        "status": "success"
+      },
+      {
+        "name": "Archive Project Success",
+        "status": "success"
+      },
+      {
+        "name": "Copy Project Success",
+        "status": "success"
+      },
+      {
+        "name": "Update Project Location Success",
+        "status": "success"
+      },
+      {
+        "name": "Export Selected Members",
+        "status": "success"
+      },
+      {
+        "name": "Search Project by Name",
+        "status": "success"
+      }
+    ]
+  }
+}

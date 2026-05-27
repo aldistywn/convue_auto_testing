@@ -1,0 +1,1088 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_de3d75301f",
+    "url": "https://stagging.convue.com/manage_project_holiday",
+    "timestamp": "2026-05-26T14:27:01.292472",
+    "page_number": 6,
+    "element_count": 58,
+    "page_hash": "c3adda506c7d5acd",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "d646e29d",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/project/holiday_date/fetch_list_available",
+        "method": "POST",
+        "count": 3,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:26:43.911645"
+      },
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:45.198244"
+      },
+      {
+        "path": "/api/plot/generate_report_data_v5",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:48.560355"
+      },
+      {
+        "path": "/api/project/holiday_date/create",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:26:59.881676"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:23:37.868777"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:23:37.869111"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:43.133006"
+      },
+      {
+        "path": "/api/group/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:45.202187"
+      },
+      {
+        "path": "/api/company/fetch_list_my_company",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:45.203139"
+      },
+      {
+        "path": "/api/project/fetch_list_my_project",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:45.203810"
+      },
+      {
+        "path": "/api/plot/fetch_list_enabled_result_dashboard",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:45.204544"
+      },
+      {
+        "path": "/api/coordinate/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:45.205445"
+      },
+      {
+        "path": "/api/camera/fetch_qrcode_without_token",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:25:45.893328"
+      },
+      {
+        "path": "/api/project/holiday_date/delete",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:26:43.698253"
+      },
+      {
+        "path": "/api/project/holiday_date/fetch_by_id",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T14:26:54.426019"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/manage_project_holiday",
+    "title": "Convue",
+    "timestamp": "2026-05-26T14:27:01.292472",
+    "element_count": 58,
+    "elements": [
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-notification:has-text('Holiday for date 2026-03-03 already exist.')",
+        "text_content": "Holiday for date 2026-03-03 already exist.",
+        "role": "alert",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('alert', { name: 'Holiday for date 2026-03-03 already exist.' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "+ Create",
+        "role": "button",
+        "accessible_name": "+ Create",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: '+ Create' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"chat\")",
+        "text_content": "chat",
+        "role": "button",
+        "accessible_name": "chat",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"chat\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-align-left)",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-align-left)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('1.18 GB')",
+        "text_content": "1.18 GB",
+        "role": "link",
+        "accessible_name": "1.18 GB",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('link', { name: '1.18 GB' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-envelope)",
+        "text_content": "envelope",
+        "role": "link",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-envelope)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-comments)",
+        "text_content": "comments",
+        "role": "link",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-comments)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-bell)",
+        "text_content": "bell",
+        "role": "link",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-bell)')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"first_page\")",
+        "text_content": "first_page",
+        "role": "button",
+        "accessible_name": "first_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"first_page\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"chevron_left\")",
+        "text_content": "chevron_left",
+        "role": "button",
+        "accessible_name": "chevron_left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"chevron_left\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"chevron_right\")",
+        "text_content": "chevron_right",
+        "role": "button",
+        "accessible_name": "chevron_right",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"chevron_right\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"last_page\")",
+        "text_content": "last_page",
+        "role": "button",
+        "accessible_name": "last_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"last_page\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"close\")",
+        "text_content": "close",
+        "role": "button",
+        "accessible_name": "close",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"close\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "Cancel",
+        "role": "button",
+        "accessible_name": "Cancel",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Cancel' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Confirm",
+        "role": "button",
+        "accessible_name": "Confirm",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Confirm' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"first_page\")",
+        "text_content": "first_page",
+        "role": "button",
+        "accessible_name": "first_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"first_page\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"chevron_left\")",
+        "text_content": "chevron_left",
+        "role": "button",
+        "accessible_name": "chevron_left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"chevron_left\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"chevron_right\")",
+        "text_content": "chevron_right",
+        "role": "button",
+        "accessible_name": "chevron_right",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"chevron_right\")')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"last_page\")",
+        "text_content": "last_page",
+        "role": "button",
+        "accessible_name": "last_page",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"last_page\")')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Projects')",
+        "text_content": "Manage Projects",
+        "role": "link",
+        "accessible_name": "Manage Projects",
+        "attributes": {
+          "href": "/manage_project"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Projects' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Holidays')",
+        "text_content": "Manage Holidays",
+        "role": "link",
+        "accessible_name": "Manage Holidays",
+        "attributes": {
+          "href": "/manage_project_holiday"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Holidays' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Groups')",
+        "text_content": "Manage Groups",
+        "role": "link",
+        "accessible_name": "Manage Groups",
+        "attributes": {
+          "href": "/manage_group"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Groups' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Manage Users')",
+        "text_content": "Manage Users",
+        "role": "link",
+        "accessible_name": "Manage Users",
+        "attributes": {
+          "href": "/manage_user"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Manage Users' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Maintenance')",
+        "text_content": "Maintenance",
+        "role": "link",
+        "accessible_name": "Maintenance",
+        "attributes": {
+          "href": "/manage_maintenance"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Maintenance' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Support Tickets')",
+        "text_content": "Support Tickets",
+        "role": "link",
+        "accessible_name": "Support Tickets",
+        "attributes": {
+          "href": "/support_ticket"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Support Tickets' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-copy)",
+        "text_content": "copy",
+        "role": "button",
+        "accessible_name": "copy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-copy)')"
+        },
+        "tooltip_text": "Copy Data"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"edit\")",
+        "text_content": "edit",
+        "role": "button",
+        "accessible_name": "edit",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"edit\")')"
+        },
+        "tooltip_text": "Change",
+        "row_context": [
+          "2026-03-03",
+          "Tahun Baru Imlek"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-eye)",
+        "text_content": "eye",
+        "role": "button",
+        "accessible_name": "eye",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-eye)')"
+        },
+        "tooltip_text": "Disable"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"delete\")",
+        "text_content": "delete",
+        "role": "button",
+        "accessible_name": "delete",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"delete\")')"
+        },
+        "tooltip_text": "Delete",
+        "row_context": [
+          "2026-03-03",
+          "Tahun Baru Imlek"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-copy)",
+        "text_content": "copy",
+        "role": "button",
+        "accessible_name": "copy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-copy)')"
+        },
+        "tooltip_text": "Copy Data"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"edit\")",
+        "text_content": "edit",
+        "role": "button",
+        "accessible_name": "edit",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"edit\")')"
+        },
+        "tooltip_text": "Change",
+        "row_context": [
+          "2026-08-17",
+          "Hari Kemerdekaan Indonesia"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-eye)",
+        "text_content": "eye",
+        "role": "button",
+        "accessible_name": "eye",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-eye)')"
+        },
+        "tooltip_text": "Disable"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"delete\")",
+        "text_content": "delete",
+        "role": "button",
+        "accessible_name": "delete",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"delete\")')"
+        },
+        "tooltip_text": "Delete",
+        "row_context": [
+          "2026-08-17",
+          "Hari Kemerdekaan Indonesia"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-copy)",
+        "text_content": "copy",
+        "role": "button",
+        "accessible_name": "copy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-copy)')"
+        },
+        "tooltip_text": "Copy Data"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"edit\")",
+        "text_content": "edit",
+        "role": "button",
+        "accessible_name": "edit",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"edit\")')"
+        },
+        "tooltip_text": "Change",
+        "row_context": [
+          "2026-04-30",
+          "hari hari"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-eye)",
+        "text_content": "eye",
+        "role": "button",
+        "accessible_name": "eye",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-eye)')"
+        },
+        "tooltip_text": "Disable"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"delete\")",
+        "text_content": "delete",
+        "role": "button",
+        "accessible_name": "delete",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"delete\")')"
+        },
+        "tooltip_text": "Delete",
+        "row_context": [
+          "2026-04-30",
+          "hari hari"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-copy)",
+        "text_content": "copy",
+        "role": "button",
+        "accessible_name": "copy",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-copy)')"
+        },
+        "tooltip_text": "Copy Data"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"edit\")",
+        "text_content": "edit",
+        "role": "button",
+        "accessible_name": "edit",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"edit\")')"
+        },
+        "tooltip_text": "Change",
+        "row_context": [
+          "2026-03-20",
+          "Hari Raya Idul Fitri Updated"
+        ]
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-eye)",
+        "text_content": "eye",
+        "role": "button",
+        "accessible_name": "eye",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-eye)')"
+        },
+        "tooltip_text": "Disable"
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has-text(\"delete\")",
+        "text_content": "delete",
+        "role": "button",
+        "accessible_name": "delete",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has-text(\"delete\")')"
+        },
+        "tooltip_text": "Delete",
+        "row_context": [
+          "2026-03-20",
+          "Hari Raya Idul Fitri Updated"
+        ]
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_2f185fb3-9e98-4778-bab3-8a0b05bb2bc1:has-text('Date (YYYY-MM-DD)')",
+        "text_content": "Date (YYYY-MM-DD)",
+        "role": "textbox",
+        "accessible_name": "Date (YYYY-MM-DD)",
+        "attributes": {
+          "aria-label": "Date (YYYY-MM-DD)",
+          "placeholder": "Please input your Date (YYYY-MM-DD)",
+          "id": "f_2f185fb3-9e98-4778-bab3-8a0b05bb2bc1",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Date (YYYY-MM-DD)' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_5705909e-6cf1-47cd-a07e-f2feeebd4732:has-text('Note')",
+        "text_content": "Note",
+        "role": "textbox",
+        "accessible_name": "Note",
+        "attributes": {
+          "aria-label": "Note",
+          "placeholder": "Please input your Note",
+          "id": "f_5705909e-6cf1-47cd-a07e-f2feeebd4732",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Note' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_ecc5c189-42a4-4f31-bc49-a94188a15dda:has-text('Search')",
+        "text_content": "Search",
+        "role": "textbox",
+        "accessible_name": "",
+        "attributes": {
+          "placeholder": "Search",
+          "id": "f_ecc5c189-42a4-4f31-bc49-a94188a15dda",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Search' })"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(4) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(4) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gear text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(4) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(3) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(3) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(3) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-layout-tab"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(3) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.q-btn:has-text('close')",
+        "text_content": "close",
+        "role": "button",
+        "accessible_name": "close",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'close' })"
+        },
+        "in_dialog": true
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.q-btn:has-text('Cancel')",
+        "text_content": "Cancel",
+        "role": "button",
+        "accessible_name": "Cancel",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Cancel' })"
+        },
+        "in_dialog": true
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.q-btn:has-text('Confirm')",
+        "text_content": "Confirm",
+        "role": "button",
+        "accessible_name": "Confirm",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Confirm' })"
+        },
+        "in_dialog": true
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_2f185fb3-9e98-4778-bab3-8a0b05bb2bc1",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Date (YYYY-MM-DD)",
+        "attributes": {
+          "type": "text",
+          "id": "f_2f185fb3-9e98-4778-bab3-8a0b05bb2bc1",
+          "placeholder": "Please input your Date (YYYY-MM-DD)"
+        },
+        "pw": {
+          "css": "page.locator('#f_2f185fb3-9e98-4778-bab3-8a0b05bb2bc1')"
+        },
+        "in_dialog": true
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_5705909e-6cf1-47cd-a07e-f2feeebd4732",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Note",
+        "attributes": {
+          "type": "text",
+          "id": "f_5705909e-6cf1-47cd-a07e-f2feeebd4732",
+          "placeholder": "Please input your Note"
+        },
+        "pw": {
+          "css": "page.locator('#f_5705909e-6cf1-47cd-a07e-f2feeebd4732')"
+        },
+        "in_dialog": true
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_634221d5-c565-4f25-a5f1-6e5af228aaec:has-text('Date (YYYY-MM-DD)')",
+        "text_content": "Date (YYYY-MM-DD)",
+        "role": "textbox",
+        "accessible_name": "Date (YYYY-MM-DD)",
+        "attributes": {
+          "aria-label": "Date (YYYY-MM-DD)",
+          "placeholder": "Please input your Date (YYYY-MM-DD)",
+          "id": "f_634221d5-c565-4f25-a5f1-6e5af228aaec",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Date (YYYY-MM-DD)' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_09497a75-c5ea-455e-aa9c-16c255398220:has-text('Note')",
+        "text_content": "Note",
+        "role": "textbox",
+        "accessible_name": "Note",
+        "attributes": {
+          "aria-label": "Note",
+          "placeholder": "Please input your Note",
+          "id": "f_09497a75-c5ea-455e-aa9c-16c255398220",
+          "type": "text"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Note' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_634221d5-c565-4f25-a5f1-6e5af228aaec",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Date (YYYY-MM-DD)",
+        "attributes": {
+          "type": "text",
+          "id": "f_634221d5-c565-4f25-a5f1-6e5af228aaec",
+          "placeholder": "Please input your Date (YYYY-MM-DD)"
+        },
+        "pw": {
+          "css": "page.locator('#f_634221d5-c565-4f25-a5f1-6e5af228aaec')"
+        },
+        "in_dialog": true
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_09497a75-c5ea-455e-aa9c-16c255398220",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Note",
+        "attributes": {
+          "type": "text",
+          "id": "f_09497a75-c5ea-455e-aa9c-16c255398220",
+          "placeholder": "Please input your Note"
+        },
+        "pw": {
+          "css": "page.locator('#f_09497a75-c5ea-455e-aa9c-16c255398220')"
+        },
+        "in_dialog": true
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 3,
+      "buttons": 30,
+      "links": 10
+    },
+    "capture_reason": "submit",
+    "interaction_log": [
+      {
+        "t": "click",
+        "text": "Confirm",
+        "selector": "body:nth-child(2) > div:nth-child(10) > div:nth-child(2) > div:nth-child(1) > form:nth-child(2) > div:nth-child(3) > button:nth-child(2) > span:nth-child(2) > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+        "t": "submit",
+        "text": "Confirm",
+        "selector": "body:nth-child(2) > div:nth-child(10) > div:nth-child(2) > div:nth-child(1) > form:nth-child(2)"
+      }
+    ],
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/project/holiday_date/fetch_list_available",
+          "method": "POST",
+          "count": 3,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:26:43.911645"
+        },
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:45.198244"
+        },
+        {
+          "path": "/api/plot/generate_report_data_v5",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:48.560355"
+        },
+        {
+          "path": "/api/project/holiday_date/create",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:26:59.881676"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:23:37.868777"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:23:37.869111"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:43.133006"
+        },
+        {
+          "path": "/api/group/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:45.202187"
+        },
+        {
+          "path": "/api/company/fetch_list_my_company",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:45.203139"
+        },
+        {
+          "path": "/api/project/fetch_list_my_project",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:45.203810"
+        },
+        {
+          "path": "/api/plot/fetch_list_enabled_result_dashboard",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:45.204544"
+        },
+        {
+          "path": "/api/coordinate/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:45.205445"
+        },
+        {
+          "path": "/api/camera/fetch_qrcode_without_token",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:25:45.893328"
+        },
+        {
+          "path": "/api/project/holiday_date/delete",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:26:43.698253"
+        },
+        {
+          "path": "/api/project/holiday_date/fetch_by_id",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T14:26:54.426019"
+        }
+      ]
+    }
+  }
+}

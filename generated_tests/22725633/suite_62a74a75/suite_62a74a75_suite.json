@@ -397,7 +397,7 @@
       "code": "# Auto-generated test case\n# Sidebar Navigation \u2014 Test navigating through sidebar menu items\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project/20627\")\n    page.wait_for_load_state('networkidle')\n\n    # Navigate to Maintenance\n    page.locator(\"a.q-item:has-text('Maintenance')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Groups\n    page.locator(\"a.q-item:has-text('Manage Groups')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Holidays\n    page.locator(\"a.q-item:has-text('Manage Holidays')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Projects\n    page.locator(\"a:nth-child(2) > .q-item__section i\").first.click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Manage Users\n    page.locator(\"a.q-item:has-text('Manage Users')\").click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Navigate to Support Tickets\n    page.locator(\"a.q-item:has-text('Support Tickets')\").click()\n    page.wait_for_load_state('domcontentloaded')\n"
     }
   ],
-  "created_at": "2026-05-20T09:20:55.491236",
+  "created_at": "2026-05-20T15:24:21.919043",
   "url": "https://stagging.convue.com/manage_project/20627",
   "page_title": "",
   "generation_model": "google/gemma-4-31b-it:free",

@@ -1,0 +1,159 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_c9618672f1",
+    "url": "https://stagging.convue.com/",
+    "timestamp": "2026-05-25T12:00:06.363749",
+    "page_number": 1,
+    "element_count": 6,
+    "page_hash": "510f6f2a771f5291",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "76c8145f",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T11:59:59.757863"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T11:59:59.758124"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T11:59:59.759352"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/",
+    "title": "Convue",
+    "timestamp": "2026-05-25T12:00:06.363749",
+    "element_count": 6,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Login",
+        "role": "button",
+        "accessible_name": "Login",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Login' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Forgot Password?')",
+        "text_content": "Forgot Password?",
+        "role": "",
+        "accessible_name": "Forgot Password?",
+        "attributes": {
+          "href": "forgot_password"
+        },
+        "pw": {
+          "css": "page.locator('a:has-text('Forgot Password?')')"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_106b5798-eca0-468f-8c12-0cf479cbcdbf",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Email",
+        "attributes": {
+          "type": "email",
+          "id": "f_106b5798-eca0-468f-8c12-0cf479cbcdbf",
+          "placeholder": "Please input your Email"
+        },
+        "pw": {
+          "css": "page.locator('#f_106b5798-eca0-468f-8c12-0cf479cbcdbf')"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_e2acfdd0-fdf7-4dcf-b24a-e9360f7a2413",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Password",
+        "attributes": {
+          "type": "password",
+          "id": "f_e2acfdd0-fdf7-4dcf-b24a-e9360f7a2413",
+          "placeholder": "Please input your Password"
+        },
+        "pw": {
+          "css": "page.locator('#f_e2acfdd0-fdf7-4dcf-b24a-e9360f7a2413')"
+        }
+      },
+      {
+        "tag_name": "LABEL",
+        "selector": "label.q-field:has-text('Email')",
+        "text_content": "Email",
+        "role": "",
+        "accessible_name": "Email",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('label.q-field:has-text('Email')')"
+        }
+      },
+      {
+        "tag_name": "LABEL",
+        "selector": "label.q-field:has-text('Password')",
+        "text_content": "Password",
+        "role": "",
+        "accessible_name": "Password",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('label.q-field:has-text('Password')')"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 2,
+      "buttons": 1,
+      "links": 1
+    },
+    "capture_reason": "load",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T11:59:59.757863"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T11:59:59.758124"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T11:59:59.759352"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "element_roles": {
+    "snap_d566965010": {
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "forgot_password"
+      },
+      "a.text-secondary:has-text('Login')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "#f_b855b1ec-790a-4d38-95f0-17a5d7daf961:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "forgot_password"
+      }
+    },
+    "snap_cadb07e3a2": {
+      "div.q-notification:has-text('Failed, User not found.')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_225a02f2-05e7-4911-a960-8e3a2324ecfd:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_8b33a947-680f-46dd-bebf-79e7e047bd54:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_ce0ad5c36f": {
+      "button.btn-action:has-text(\"fullscreen\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "view_controls"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "view_controls"
+      },
+      "a.q-item:has-text('1.92 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "div.q-tab:has-text('Plot')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('View')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Group')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Setting')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "button.btn-action:has-text(\"visibility_off\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "view_controls"
+      },
+      "button[type=\"button\"]": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "group_filtering"
+      },
+      "a.q-item:has-text('Dashboard')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Plots')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Views')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has-text(\"add\")": {
+        "role": "popup_trigger",
+        "effect": "opens_modal",
+        "group": "dashboard_management"
+      },
+      ".q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(1) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(1) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(1) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(1) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      }
+    }
+  },
+  "flow": {
+    "flows": [
+      {
+        "id": "auth_and_dashboard_flow",
+        "name": "Authentication and Dashboard Navigation",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_2f93ae8ec4",
+            "to_snapshot_id": "snap_d566965010",
+            "trigger": "Forgot Password?",
+            "effect": "page_transition"
+          },
+          {
+            "from_snapshot_id": "snap_d566965010",
+            "to_snapshot_id": "snap_cadb07e3a2",
+            "trigger": "Login",
+            "effect": "page_transition"
+          },
+          {
+            "from_snapshot_id": "snap_cadb07e3a2",
+            "to_snapshot_id": "snap_ce0ad5c36f",
+            "trigger": "Login",
+            "effect": "page_transition"
+          },
+          {
+            "from_snapshot_id": "snap_ce0ad5c36f",
+            "to_snapshot_id": "snap_3170b03d06",
+            "trigger": "visibility_off",
+            "effect": "no_navigation"
+          }
+        ]
+      }
+    ],
+    "entry_point": "snap_2f93ae8ec4",
+    "page_groups": {
+      "login_page": [
+        "snap_2f93ae8ec4",
+        "snap_cadb07e3a2"
+      ],
+      "forgot_password_page": [
+        "snap_d566965010"
+      ],
+      "dashboard_page": [
+        "snap_ce0ad5c36f",
+        "snap_3170b03d06"
+      ]
+    },
+    "_session_id": "8a73a13b"
+  }
+}

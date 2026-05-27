@@ -1,0 +1,85 @@
+{
+  "suite_id": "suite_156ed606",
+  "name": "Redirect from Dashboard when Unauthenticated",
+  "test_cases": [
+    {
+      "name": "Redirect from Dashboard when Unauthenticated",
+      "description": "Kondisi awal: User belum login. Langkah 1: Masukkan URL https://stagging.convue.com/dashboard/ secara langsung di browser. Langkah 2: Tekan Enter. Hasil yang diharapkan: Sistem mendeteksi user belum terautentikasi dan mengalihkan user kembali ke halaman Login.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.locator('addressbar')",
+          "value": "https://stagging.convue.com/dashboard/",
+          "expected": "",
+          "description": "Masukkan URL https://stagging.convue.com/dashboard/ secara langsung di browser"
+        },
+        {
+          "action": "click",
+          "target": "page.keyboard.press('Enter')",
+          "value": "",
+          "expected": "",
+          "description": "Tekan Enter"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "",
+          "expected": "User is redirected to the Login page",
+          "description": "Sistem mendeteksi user belum terautentikasi dan mengalihkan user kembali ke halaman Login"
+        },
+        {
+          "action": "fill",
+          "target": "page.goto('https://stagging.convue.com/dashboard/')",
+          "value": "",
+          "expected": "",
+          "description": "Masukkan URL https://stagging.convue.com/dashboard/ secara langsung di browser"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('body')",
+          "value": "",
+          "expected": "redirected to login page",
+          "description": "Sistem mendeteksi user belum terautentikasi dan mengalihkan user kembali ke halaman Login"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_156ed606_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Redirect from Dashboard when Unauthenticated \u2014 Kondisi awal: User belum login. Langkah 1: Masukkan URL https://stagging.convue.com/dashboard/ secara langsung di browser. Langkah 2: Tekan Enter. Hasil yang diharapkan: Sistem mendeteksi user belum terautentikasi dan mengalihkan user kembali ke halaman Login.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Masukkan URL https://stagging.convue.com/dashboard/ secara langsung di browser\n    page.locator('addressbar').fill('https://stagging.convue.com/dashboard/')\n\n    # Tekan Enter\n    page.keyboard.press('Enter').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Sistem mendeteksi user belum terautentikasi dan mengalihkan user kembali ke halaman Login\n    # Masukkan URL https://stagging.convue.com/dashboard/ secara langsung di browser\n    page.goto('https://stagging.convue.com/dashboard/').fill('test_value')\n\n    # Sistem mendeteksi user belum terautentikasi dan mengalihkan user kembali ke halaman Login\n"
+    }
+  ],
+  "created_at": "2026-05-22T15:58:22.653220",
+  "url": "https://stagging.convue.com/",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 8,
+  "total_test_cases": 1,
+  "captured_endpoints": [],
+  "session_id": "c7ecf2dc",
+  "snapshot_ids": [
+    "snap_e1f507abfc",
+    "snap_da35d4cdb5"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 1,
+    "completed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Redirect from Dashboard when Unauthenticated",
+        "status": "success"
+      }
+    ]
+  }
+}

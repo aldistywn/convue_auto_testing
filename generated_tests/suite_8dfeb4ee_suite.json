@@ -1,0 +1,167 @@
+{
+  "suite_id": "suite_8dfeb4ee",
+  "name": "Navigate to Project Detail",
+  "test_cases": [
+    {
+      "name": "Navigate to Project Detail",
+      "description": "Memulai dari halaman Manage Projects, klik salah satu proyek untuk navigasi ke halaman detail proyek 20626. Pastikan URL berubah menjadi benar dan konten proyek yang dipilih tampil dengan tepat.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "locator(\"a:nth-child(2) > .q-item__section i\").first",
+          "value": "",
+          "expected": "",
+          "description": "Klik Manage Projects di sidebar"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search')",
+          "value": "20626",
+          "expected": "",
+          "description": "Cari proyek 20626 menggunakan kolom search"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('tr').filter(has_text='20626').locator('a:nth-child(2) > .q-item__section i')",
+          "value": "",
+          "expected": "",
+          "description": "Klik salah satu proyek 20626"
+        },
+        {
+          "action": "verify",
+          "target": "page.url()",
+          "value": "",
+          "expected": "URL berubah menjadi benar",
+          "description": "Pastikan URL berubah menjadi benar"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('body')",
+          "value": "",
+          "expected": "konten proyek yang dipilih tampil dengan tepat",
+          "description": "Pastikan konten proyek yang dipilih tampil dengan tepat"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_8dfeb4ee_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Navigate to Project Detail \u2014 Memulai dari halaman Manage Projects, klik salah satu proyek untuk navigasi ke halaman detail proyek 20626. Pastikan URL berubah menjadi benar dan konten proyek yang dipilih tampil dengan tepat.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik Manage Projects di sidebar\n    page.locator(\"a:nth-child(2) > .q-item__section i\").first.click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Cari proyek 20626 menggunakan kolom search\n    page.get_by_role('textbox', name='Search').fill('20626')\n\n    # Klik salah satu proyek 20626\n    page.locator('tr').filter(has_text='20626').locator('a:nth-child(2) > .q-item__section i').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Pastikan URL berubah menjadi benar\n    # Pastikan konten proyek yang dipilih tampil dengan tepat\n"
+    },
+    {
+      "name": "Create New Project",
+      "description": "Mengklik tombol 'Create' pada halaman Manage Projects dan mengisi formulir pembuatan proyek baru. Pastikan proyek baru berhasil tersimpan dan muncul dalam daftar proyek.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('link', name='Manage Projects')",
+          "value": "",
+          "expected": "",
+          "description": "Mengklik menu Manage Projects"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "Project Baru",
+          "expected": "",
+          "description": "Mengisi formulir pembuatan proyek baru pada field Name"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='User Project Successfully Changed')",
+          "value": "",
+          "expected": "User Project Successfully Changed",
+          "description": "Pastikan proyek baru berhasil tersimpan"
+        },
+        {
+          "action": "click",
+          "target": "locator(\"a:nth-child(2) > .q-item__section i\").first",
+          "value": "",
+          "expected": "",
+          "description": "Klik icon Manage Projects di sidebar"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_8dfeb4ee_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Create New Project \u2014 Mengklik tombol 'Create' pada halaman Manage Projects dan mengisi formulir pembuatan proyek baru. Pastikan proyek baru berhasil tersimpan dan muncul dalam daftar proyek.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Mengklik menu Manage Projects\n    page.get_by_role('link', name='Manage Projects').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Mengisi formulir pembuatan proyek baru pada field Name\n    page.get_by_role('textbox', name='Name').fill('Project Baru')\n\n    # Pastikan proyek baru berhasil tersimpan\n    # Klik icon Manage Projects di sidebar\n    page.locator(\"a:nth-child(2) > .q-item__section i\").first.click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    },
+    {
+      "name": "Project Name Search",
+      "description": "Memasukkan kata kunci pada input 'Search' untuk mencari proyek tertentu. Pastikan daftar proyek terfilter secara dinamis sesuai dengan nama yang dicari.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search')",
+          "value": "proyek tertentu",
+          "expected": "",
+          "description": "Memasukkan kata kunci pada input 'Search' untuk mencari proyek tertentu"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('textbox', name='Search')",
+          "value": "",
+          "expected": "daftar proyek terfilter secara dinamis sesuai dengan nama yang dicari",
+          "description": "Pastikan daftar proyek terfilter secara dinamis sesuai dengan nama yang dicari"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_8dfeb4ee_test_3",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Project Name Search \u2014 Memasukkan kata kunci pada input 'Search' untuk mencari proyek tertentu. Pastikan daftar proyek terfilter secara dinamis sesuai dengan nama yang dicari.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Memasukkan kata kunci pada input 'Search' untuk mencari proyek tertentu\n    page.get_by_role('textbox', name='Search').fill('proyek tertentu')\n\n    # Pastikan daftar proyek terfilter secara dinamis sesuai dengan nama yang dicari\n"
+    }
+  ],
+  "created_at": "2026-05-20T16:25:36.889399",
+  "url": "https://stagging.convue.com/manage_project",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 61,
+  "total_test_cases": 3,
+  "captured_endpoints": [],
+  "session_id": "ceb8f068",
+  "snapshot_ids": [
+    "snap_83383735ba",
+    "snap_185d9e6ebf"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 3,
+    "completed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Navigate to Project Detail",
+        "status": "success"
+      },
+      {
+        "name": "Create New Project",
+        "status": "success"
+      },
+      {
+        "name": "Project Name Search",
+        "status": "success"
+      }
+    ]
+  }
+}

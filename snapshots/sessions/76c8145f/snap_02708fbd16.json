@@ -1,0 +1,757 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_02708fbd16",
+    "url": "https://stagging.convue.com/dashboard/0/1/standard",
+    "timestamp": "2026-05-25T12:00:50.261158",
+    "page_number": 3,
+    "element_count": 47,
+    "page_hash": "08dbe1f64bca50bb",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "76c8145f",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:43.565780"
+      },
+      {
+        "path": "/api/plot/generate_report_data_v5",
+        "method": "POST",
+        "count": 2,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:47.613603"
+      },
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T11:59:59.758124"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T11:59:59.759352"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:41.662611"
+      },
+      {
+        "path": "/api/group/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:43.565426"
+      },
+      {
+        "path": "/api/plot/fetch_list_enabled_result_dashboard",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:43.565950"
+      },
+      {
+        "path": "/api/company/fetch_list_my_company",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:43.566397"
+      },
+      {
+        "path": "/api/project/fetch_list_my_project",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:43.568033"
+      },
+      {
+        "path": "/api/coordinate/fetch_list_enabled",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:43.587320"
+      },
+      {
+        "path": "/api/camera/fetch_qrcode_without_token",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-25T12:00:44.938693"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/dashboard/0/1/standard",
+    "title": "Convue",
+    "timestamp": "2026-05-25T12:00:50.261158",
+    "element_count": 47,
+    "elements": [
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.btn-action:has(i.fa-align-left)",
+        "text_content": "align left",
+        "role": "button",
+        "accessible_name": "align left",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-align-left)')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"button\"]",
+        "text_content": "add",
+        "role": "button",
+        "accessible_name": "add",
+        "attributes": {
+          "type": "button"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'add' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "#CF8DC290-E52F-4DE1-8AD7-F7E9D978ADDC",
+        "text_content": "Map",
+        "role": "menuitemradio",
+        "accessible_name": "Show street map",
+        "attributes": {
+          "type": "button",
+          "id": "CF8DC290-E52F-4DE1-8AD7-F7E9D978ADDC"
+        },
+        "pw": {
+          "role": "getByRole('menuitemradio', { name: 'Show street map' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "#9772265F-F1E2-48C8-9E36-4F4F7041AAAC",
+        "text_content": "Satellite",
+        "role": "menuitemradio",
+        "accessible_name": "Show satellite imagery",
+        "attributes": {
+          "type": "button",
+          "id": "9772265F-F1E2-48C8-9E36-4F4F7041AAAC"
+        },
+        "pw": {
+          "role": "getByRole('menuitemradio', { name: 'Show satellite imagery' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "#hc-linkto-highcharts-data-table-0",
+        "text_content": "View as data table, testing trend 2",
+        "role": "",
+        "accessible_name": "View as data table, testing trend 2",
+        "attributes": {
+          "id": "hc-linkto-highcharts-data-table-0"
+        },
+        "pw": {
+          "css": "page.locator('#hc-linkto-highcharts-data-table-0')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button.highcharts-a11y-proxy-element",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Show Testing sensor - testing channel 1",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('button.highcharts-a11y-proxy-element')"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "#hc-linkto-highcharts-data-table-1",
+        "text_content": "View as data table, testing external 3 edited",
+        "role": "",
+        "accessible_name": "View as data table, testing external 3 edited",
+        "attributes": {
+          "id": "hc-linkto-highcharts-data-table-1"
+        },
+        "pw": {
+          "css": "page.locator('#hc-linkto-highcharts-data-table-1')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('2.01 GB')",
+        "text_content": "2.01 GB",
+        "role": "",
+        "accessible_name": "2.01 GB",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('a.q-item:has-text('2.01 GB')')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-envelope)",
+        "text_content": "envelope",
+        "role": "",
+        "accessible_name": "envelope",
+        "attributes": {
+          "href": "/manage_report_service/1"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-envelope)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-comments)",
+        "text_content": "comments",
+        "role": "",
+        "accessible_name": "comments",
+        "attributes": {
+          "href": "/manage_report_service/2"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-comments)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "button.btn-action:has(i.fa-bell)",
+        "text_content": "bell",
+        "role": "",
+        "accessible_name": "bell",
+        "attributes": {
+          "href": "/manage_notification"
+        },
+        "pw": {
+          "css": "page.locator('button.btn-action:has(i.fa-bell)')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Dashboard')",
+        "text_content": "Dashboard",
+        "role": "",
+        "accessible_name": "Dashboard",
+        "attributes": {
+          "href": "/dashboard/0/1/standard"
+        },
+        "pw": {
+          "css": "page.locator('a.q-item:has-text('Dashboard')')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Plots')",
+        "text_content": "Plots",
+        "role": "",
+        "accessible_name": "Plots",
+        "attributes": {
+          "href": "/manage_plot"
+        },
+        "pw": {
+          "css": "page.locator('a.q-item:has-text('Plots')')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a.q-item:has-text('Views')",
+        "text_content": "Views",
+        "role": "",
+        "accessible_name": "Views",
+        "attributes": {
+          "href": "/manage_view"
+        },
+        "pw": {
+          "css": "page.locator('a.q-item:has-text('Views')')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Open this area in Google Maps (opens a new window)",
+        "attributes": {
+          "href": "https://maps.google.com/maps?ll=-26.865143,135.2099&z=5&t=h&hl=en-US&gl=US&mapclient=apiv3"
+        },
+        "pw": {
+          "css": "page.locator('a')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Terms')",
+        "text_content": "Terms",
+        "role": "",
+        "accessible_name": "Terms (opens in new tab)",
+        "attributes": {
+          "href": "https://www.google.com/intl/en-US_US/help/terms_maps.html"
+        },
+        "pw": {
+          "css": "page.locator('a:has-text('Terms')')"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Report a map error')",
+        "text_content": "Report a map error",
+        "role": "",
+        "accessible_name": "Report a map error (opens in new tab)",
+        "attributes": {
+          "href": "https://www.google.com/maps/@-26.865143,135.2099,5z/data=!3m1!1e3!10m1!1e1!12b1?source=apiv3&rapsrc=apiv3"
+        },
+        "pw": {
+          "css": "page.locator('a:has-text('Report a map error')')"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "input[type=\"date\"]",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Select start date.",
+        "attributes": {
+          "type": "date",
+          "name": "min"
+        },
+        "pw": {
+          "css": "page.locator('input[type=\"date\"]')"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "input[type=\"range\"]",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "Start, percent",
+        "attributes": {
+          "type": "range"
+        },
+        "pw": {
+          "css": "page.locator('input[type=\"range\"]')"
+        }
+      },
+      {
+        "tag_name": "SELECT",
+        "selector": "select",
+        "text_content": "ZoomView 1 monthView 3 monthsView 6 monthsView year to dateView 1 yearView all",
+        "role": "",
+        "accessible_name": "Zoom",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('select')"
+        }
+      },
+      {
+        "tag_name": "G",
+        "selector": "g.highcharts-no-tooltip",
+        "text_content": "View 1 month1m",
+        "role": "button",
+        "accessible_name": "View 1 month1m",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('button', { name: 'View 1 month1m' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Plot')",
+        "text_content": "Plot",
+        "role": "tab",
+        "accessible_name": "Plot",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Plot' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('View')",
+        "text_content": "View",
+        "role": "tab",
+        "accessible_name": "View",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'View' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Group')",
+        "text_content": "Group",
+        "role": "tab",
+        "accessible_name": "Group",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Group' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-tab:has-text('Setting')",
+        "text_content": "Setting",
+        "role": "tab",
+        "accessible_name": "Setting",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('tab', { name: 'Setting' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.text-subtitle2:has-text('Average: 1 Minute')",
+        "text_content": "Average: 1 Minute",
+        "role": "alert",
+        "accessible_name": "Average: 1 Minute",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('alert', { name: 'Average: 1 Minute' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.text-subtitle2:has-text('Time Span: 1 day(s) from Current Date')",
+        "text_content": "Time Span: 1 day(s) from Current Date",
+        "role": "alert",
+        "accessible_name": "Time Span: 1 day(s) from Current Date",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('alert', { name: 'Time Span: 1 day(s) from Current Date' })"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item:has-text('Monitoring')",
+        "text_content": "Monitoring",
+        "role": "",
+        "accessible_name": "Monitoring",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item:has-text('Monitoring')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item:has-text('Dashboard Groupadd')",
+        "text_content": "Dashboard Groupadd",
+        "role": "",
+        "accessible_name": "Dashboard Groupadd",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item:has-text('Dashboard Groupadd')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item:has-text('Personal')",
+        "text_content": "Personal",
+        "role": "",
+        "accessible_name": "Personal",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item:has-text('Personal')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item:has-text('Dashboard Group Auto')",
+        "text_content": "Dashboard Group Auto",
+        "role": "",
+        "accessible_name": "Dashboard Group Auto",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item:has-text('Dashboard Group Auto')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item:has-text('Enginer')",
+        "text_content": "Enginer",
+        "role": "",
+        "accessible_name": "Enginer",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item:has-text('Enginer')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item:has-text('Group Testing Auto Updated')",
+        "text_content": "Group Testing Auto Updated",
+        "role": "",
+        "accessible_name": "Group Testing Auto Updated",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item:has-text('Group Testing Auto Updated')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item:has-text('Tester')",
+        "text_content": "Tester",
+        "role": "",
+        "accessible_name": "Tester",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item:has-text('Tester')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item__section')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item__section:has-text('Monitoring')",
+        "text_content": "Monitoring",
+        "role": "",
+        "accessible_name": "Monitoring",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item__section:has-text('Monitoring')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item__section:has-text('Dashboard')",
+        "text_content": "Dashboard",
+        "role": "",
+        "accessible_name": "Dashboard",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item__section:has-text('Dashboard')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item__section:has-text('Plots')",
+        "text_content": "Plots",
+        "role": "",
+        "accessible_name": "Plots",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item__section:has-text('Plots')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item__section:has-text('Views')",
+        "text_content": "Views",
+        "role": "",
+        "accessible_name": "Views",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item__section:has-text('Views')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item__section:has-text('Dashboard Group')",
+        "text_content": "Dashboard Group",
+        "role": "",
+        "accessible_name": "Dashboard Group",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item__section:has-text('Dashboard Group')')"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-item__section:has-text('add')",
+        "text_content": "add",
+        "role": "",
+        "accessible_name": "add",
+        "attributes": {},
+        "pw": {
+          "css": "page.locator('div.q-item__section:has-text('add')')"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": ".q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gauge text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\".q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "div:nth-child(1) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--main justify-center"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(1) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "div:nth-child(1) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "fa-solid fa-gauge text-white text-20"
+        },
+        "pw": {
+          "css": "locator(\"div:nth-child(1) > .q-item__section i\").first"
+        }
+      },
+      {
+        "tag_name": "DIV",
+        "selector": "a:nth-child(1) > .q-item__section",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "q-item__section column q-item__section--avatar q-item__section--side justify-center"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(1) > .q-item__section\").first"
+        }
+      },
+      {
+        "tag_name": "I",
+        "selector": "a:nth-child(1) > .q-item__section i",
+        "text_content": "",
+        "role": "",
+        "accessible_name": "",
+        "attributes": {
+          "class": "ti-dashboard"
+        },
+        "pw": {
+          "css": "locator(\"a:nth-child(1) > .q-item__section i\").first"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 0,
+      "inputs": 6,
+      "buttons": 37,
+      "links": 10
+    },
+    "capture_reason": "load",
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:43.565780"
+        },
+        {
+          "path": "/api/plot/generate_report_data_v5",
+          "method": "POST",
+          "count": 2,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:47.613603"
+        },
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T11:59:59.758124"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T11:59:59.759352"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:41.662611"
+        },
+        {
+          "path": "/api/group/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:43.565426"
+        },
+        {
+          "path": "/api/plot/fetch_list_enabled_result_dashboard",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:43.565950"
+        },
+        {
+          "path": "/api/company/fetch_list_my_company",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:43.566397"
+        },
+        {
+          "path": "/api/project/fetch_list_my_project",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:43.568033"
+        },
+        {
+          "path": "/api/coordinate/fetch_list_enabled",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:43.587320"
+        },
+        {
+          "path": "/api/camera/fetch_qrcode_without_token",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-25T12:00:44.938693"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "suite_id": "suite_447922c9",
+  "name": "Successful Login Flow",
+  "test_cases": [
+    {
+      "name": "Successful Login Flow",
+      "description": "Kondisi awal: User berada di halaman https://stagging.convue.com/. Langkah 1: Masukkan email valid ke dalam [INPUT] 'Email'. Langkah 2: Masukkan password valid ke dalam [INPUT] 'Password'. Langkah 3: Klik tombol [form_submit][BUTTON] 'Login'. Hasil yang diharapkan: Sistem melakukan autentikasi dan mengarahkan user menuju halaman dashboard dengan sukses.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "valid@email.com",
+          "expected": null,
+          "description": "Masukkan email valid ke dalam [INPUT] 'Email'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "validpassword123",
+          "expected": null,
+          "description": "Masukkan password valid ke dalam [INPUT] 'Password'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": null,
+          "expected": null,
+          "description": "Klik tombol [form_submit][BUTTON] 'Login'"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('body')",
+          "value": null,
+          "expected": "Sistem melakukan autentikasi dan mengarahkan user menuju halaman dashboard dengan sukses",
+          "description": "Hasil yang diharapkan: Sistem melakukan autentikasi dan mengarahkan user menuju halaman dashboard dengan sukses"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_23a9b00a_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Successful Login Flow \u2014 Kondisi awal: User berada di halaman https://stagging.convue.com/. Langkah 1: Masukkan email valid ke dalam [INPUT] 'Email'. Langkah 2: Masukkan password valid ke dalam [INPUT] 'Password'. Langkah 3: Klik tombol [form_submit][BUTTON] 'Login'. Hasil yang diharapkan: Sistem melakukan autentikasi dan mengarahkan user menuju halaman dashboard dengan sukses.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Masukkan email valid ke dalam [INPUT] 'Email'\n    page.get_by_role('textbox', name='Email').fill('valid@email.com')\n\n    # Masukkan password valid ke dalam [INPUT] 'Password'\n    page.get_by_role('textbox', name='Password').fill('validpassword123')\n\n    # Klik tombol [form_submit][BUTTON] 'Login'\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Hasil yang diharapkan: Sistem melakukan autentikasi dan mengarahkan user menuju halaman dashboard dengan sukses\n"
+    }
+  ],
+  "created_at": "2026-05-25T09:26:49.296436",
+  "url": "https://stagging.convue.com/",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 8,
+  "total_test_cases": 1,
+  "captured_endpoints": [],
+  "session_id": "d95cff82",
+  "snapshot_ids": [
+    "snap_bdfc112546",
+    "snap_2c27c3b09d"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 1,
+    "completed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Successful Login Flow",
+        "status": "success"
+      }
+    ]
+  }
+}

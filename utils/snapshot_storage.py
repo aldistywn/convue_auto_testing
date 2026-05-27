@@ -553,3 +553,45 @@ class SnapshotStorage:
             "storage_size_mb": round(storage_size / (1024 * 1024), 2),
             "storage_size_kb": round(storage_size / 1024, 2)
         }
+
+    def save_enrichment(self, session_id: str, enrichment_data: dict) -> Optional[Path]:
+        """Save enrichment data (roles + flow graph) for a session
+
+        Args:
+            session_id: Session identifier
+            enrichment_data: Dict with element roles and/or flow analysis
+
+        Returns:
+            Path to enrichment file or None if failed
+        """
+        session_dir = self.sessions_dir / session_id
+        if not session_dir.exists():
+            return None
+        enrichment_file = session_dir / "enrichment.json"
+        try:
+            with open(enrichment_file, 'w') as f:
+                json.dump(enrichment_data, f, indent=2)
+            return enrichment_file
+        except Exception as e:
+            print(f"Error saving enrichment: {e}")
+            return None
+
+    def load_enrichment(self, session_id: str) -> Optional[dict]:
+        """Load enrichment data for a session
+
+        Args:
+            session_id: Session identifier
+
+        Returns:
+            Enrichment dict or None if not found
+        """
+        session_dir = self.sessions_dir / session_id
+        enrichment_file = session_dir / "enrichment.json"
+        if not enrichment_file.exists():
+            return None
+        try:
+            with open(enrichment_file, 'r') as f:
+                return json.load(f)
+        except Exception as e:
+            print(f"Error loading enrichment: {e}")
+            return None

@@ -1,0 +1,249 @@
+{
+  "element_roles": {
+    "snap_7575d2bfa6": {
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_61e55ae4-1365-4350-bfa8-b17e6f1aabcd:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_df7cbad6-5d8a-42ff-8555-bdb2276d79d7:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_e1f507abfc": {
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "forgot_password"
+      },
+      "a.text-secondary:has-text('Login')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "#f_4fbe050d-6bdf-4f9b-a580-6cced9613dab:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "forgot_password"
+      }
+    },
+    "snap_da35d4cdb5": {
+      "div.q-notification:has-text('Failed, User not found.')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_238ce84f-e270-4171-ab0e-8c18eb930f7b:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_1728f59b-61f1-4c1f-ae0a-bd1bc1b8dfe5:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_598210e5bd": {
+      "button[type=\"button\"]": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "group_selection"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "layout_settings"
+      },
+      "a.q-item:has-text('2.51 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has-text(\"fullscreen\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_settings"
+      },
+      "div.q-tab:has-text('Plot')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('View')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Group')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Setting')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "button.btn-action:has-text(\"visibility\")": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "layout_settings"
+      },
+      "a.q-item:has-text('Dashboard')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Plots')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Views')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has-text(\"add\")": {
+        "role": "popup_trigger",
+        "effect": "opens_modal",
+        "group": "dashboard_management"
+      },
+      "div.text-subtitle2:has-text('Average: 1 Minute')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "status_info"
+      },
+      "#picker:has-text('Show date picker')": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "date_filter"
+      },
+      "#hc-linkto-highcharts-data-table-0": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "chart_data"
+      },
+      "input[type=\"range\"]:has-text('Start, percent')": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_zoom"
+      },
+      "input[type=\"range\"]:has-text('End, percent')": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_zoom"
+      },
+      "button.highcharts-a11y-proxy-element": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "chart_menu"
+      },
+      "span:has-text('Day Day')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "span:has-text('Month Month')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "span:has-text('Year Year')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "g.highcharts-no-tooltip": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_range_selection"
+      }
+    }
+  },
+  "flow": {
+    "flows": [
+      {
+        "id": "auth_flow",
+        "name": "Authentication and Dashboard Access",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_7575d2bfa6",
+            "to_snapshot_id": "snap_e1f507abfc",
+            "trigger": "Forgot Password?",
+            "effect": "page_transition"
+          },
+          {
+            "from_snapshot_id": "snap_e1f507abfc",
+            "to_snapshot_id": "snap_da35d4cdb5",
+            "trigger": "Login",
+            "effect": "page_transition"
+          },
+          {
+            "from_snapshot_id": "snap_da35d4cdb5",
+            "to_snapshot_id": "snap_598210e5bd",
+            "trigger": "Login",
+            "effect": "submits_form"
+          }
+        ]
+      }
+    ],
+    "entry_point": "snap_7575d2bfa6",
+    "page_groups": {
+      "https://stagging.convue.com/": [
+        "snap_7575d2bfa6",
+        "snap_da35d4cdb5"
+      ],
+      "https://stagging.convue.com/forgot_password": [
+        "snap_e1f507abfc"
+      ],
+      "https://stagging.convue.com/dashboard/": [
+        "snap_598210e5bd"
+      ]
+    },
+    "_session_id": "c7ecf2dc"
+  }
+}

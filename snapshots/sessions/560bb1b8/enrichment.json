@@ -1,0 +1,203 @@
+{
+  "element_roles": {
+    "snap_27de616841": {
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_debdfa20-a81d-401c-8a1c-0d187a699305:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_a1ee5cec-0c19-4c70-a4aa-12409e5c74ae:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_8ea63c7179": {
+      "button[type=\"button\"]": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "group_selection"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "layout_management"
+      },
+      "a.q-item:has-text('0.07 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has-text(\"fullscreen\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_management"
+      },
+      "div.q-tab:has-text('Plot')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('View')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Group')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Setting')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "button.btn-action:has-text(\"visibility\")": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "layout_management"
+      },
+      "a.q-item:has-text('Dashboard')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Plots')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Views')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has-text(\"add\")": {
+        "role": "popup_trigger",
+        "effect": "opens_modal",
+        "group": "layout_management"
+      },
+      "#picker:has-text('Show date picker')": {
+        "role": "dropdown",
+        "effect": "opens_popup",
+        "group": "date_filter"
+      },
+      "#hc-linkto-highcharts-data-table-0": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "chart_data"
+      },
+      "input[type=\"range\"]": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_zoom"
+      },
+      "button.highcharts-a11y-proxy-element": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "chart_menu"
+      },
+      "span:has-text('Day Day')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "span:has-text('Month Month')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "span:has-text('Year Year')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_granularity"
+      },
+      "g.highcharts-no-tooltip": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "time_range"
+      }
+    }
+  },
+  "flow": {
+    "flows": [
+      {
+        "id": "batch1_click_email",
+        "name": "Click Email field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_27de616841",
+            "to_snapshot_id": "snap_27de616841",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_password",
+        "name": "Enter email and click password field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_27de616841",
+            "to_snapshot_id": "snap_27de616841",
+            "trigger": "Password",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_submit_login",
+        "name": "Login submission",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_27de616841",
+            "to_snapshot_id": "snap_8ea63c7179",
+            "trigger": "Login",
+            "effect": "page_transition"
+          }
+        ]
+      }
+    ],
+    "entry_point": "snap_27de616841",
+    "page_groups": {
+      "login_page": [
+        "snap_27de616841"
+      ],
+      "dashboard": [
+        "snap_8ea63c7179"
+      ]
+    },
+    "_session_id": "560bb1b8"
+  }
+}

@@ -4,130 +4,35 @@
   "test_cases": [
     {
       "name": "Successful Login",
-      "description": "Verifikasi pengguna dapat login dengan email dan password yang valid.",
+      "description": "Kondisi awal: User berada di halaman login. Langkah 1: Masukkan email valid ke dalam field 'Email'. Langkah 2: Masukkan password valid ke dalam field 'Password'. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem melakukan otentikasi dan mengarahkan user ke dashboard_page dengan sukses.",
       "steps": [
         {
           "action": "fill",
           "target": "page.get_by_role('textbox', name='Email')",
-          "value": "valid_email@example.com",
+          "value": "valid@email.com",
           "expected": "",
-          "description": "Isi email yang valid"
+          "description": "Masukkan email valid ke dalam field 'Email'"
         },
         {
           "action": "fill",
           "target": "page.get_by_role('textbox', name='Password')",
-          "value": "valid_password",
+          "value": "validpassword",
           "expected": "",
-          "description": "Isi password yang valid"
+          "description": "Masukkan password valid ke dalam field 'Password'"
         },
         {
           "action": "click",
           "target": "page.get_by_role('button', name='Login')",
           "value": "",
           "expected": "",
-          "description": "Klik tombol Login"
-        },
-        {
-          "action": "verify",
-          "target": "page.get_by_role('button', name='Login')",
-          "value": "",
-          "expected": "Login successful",
-          "description": "Verifikasi pengguna berhasil login"
-        }
-      ],
-      "tags": [
-        "functional",
-        "high"
-      ],
-      "priority": "high",
-      "url": "https://stagging.convue.com/",
-      "test_type": "functional",
-      "id": "suite_8ef4fbce_test_1",
-      "status": "pending",
-      "code": "# Auto-generated test case\n# Successful Login \u2014 Verifikasi pengguna dapat login dengan email dan password yang valid.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Isi email yang valid\n    page.get_by_role('textbox', name='Email').fill('valid_email@example.com')\n\n    # Isi password yang valid\n    page.get_by_role('textbox', name='Password').fill('valid_password')\n\n    # Klik tombol Login\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi pengguna berhasil login\n"
-    },
-    {
-      "name": "Login with Empty Fields",
-      "description": "Pastikan muncul pesan error saat tombol Login diklik tanpa mengisi email dan password.",
-      "steps": [
-        {
-          "action": "fill",
-          "target": "page.get_by_role('textbox', name='Email')",
-          "value": "",
-          "expected": null,
-          "description": "Kosongkan input email"
-        },
-        {
-          "action": "fill",
-          "target": "page.get_by_role('textbox', name='Password')",
-          "value": "",
-          "expected": null,
-          "description": "Kosongkan input password"
-        },
-        {
-          "action": "click",
-          "target": "page.get_by_role('button', name='Login')",
-          "value": null,
-          "expected": null,
-          "description": "Klik tombol Login"
-        },
-        {
-          "action": "verify",
-          "target": "page.locator('text=error')",
-          "value": null,
-          "expected": "pesan error muncul",
-          "description": "Verifikasi muncul pesan error"
-        }
-      ],
-      "tags": [
-        "functional",
-        "high"
-      ],
-      "priority": "high",
-      "url": "https://stagging.convue.com/",
-      "test_type": "functional",
-      "id": "suite_8ef4fbce_test_2",
-      "status": "pending",
-      "code": "# Auto-generated test case\n# Login with Empty Fields \u2014 Pastikan muncul pesan error saat tombol Login diklik tanpa mengisi email dan password.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Kosongkan input email\n    page.get_by_role('textbox', name='Email').fill('test_value')\n\n    # Kosongkan input password\n    page.get_by_role('textbox', name='Password').fill('test_value')\n\n    # Klik tombol Login\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi muncul pesan error\n"
-    },
-    {
-      "name": "Invalid Credentials Login",
-      "description": "Verifikasi sistem menolak login dengan kombinasi email atau password yang salah.",
-      "steps": [
-        {
-          "action": "fill",
-          "target": "page.get_by_role('textbox', name='Email')",
-          "value": "wrongemail@example.com",
-          "expected": "",
-          "description": "Input email yang salah"
-        },
-        {
-          "action": "fill",
-          "target": "page.get_by_role('textbox', name='Password')",
-          "value": "wrongpassword",
-          "expected": "",
-          "description": "Input password yang salah"
-        },
-        {
-          "action": "click",
-          "target": "page.get_by_role('button', name='Login')",
-          "value": "",
-          "expected": "",
-          "description": "Klik tombol Login"
+          "description": "Klik tombol 'Login'"
         },
         {
           "action": "verify",
           "target": "page.locator('body')",
           "value": "",
-          "expected": "Sistem menolak login",
-          "description": "Verifikasi sistem menolak login"
-        },
-        {
-          "action": "verify",
-          "target": "page.get_by_role('button', name='Login')",
-          "value": "",
-          "expected": "Sistem menolak login",
-          "description": "Verifikasi sistem menolak login dengan kombinasi email atau password yang salah"
+          "expected": "dashboard_page",
+          "description": "Sistem melakukan otentikasi dan mengarahkan user ke dashboard_page dengan sukses"
         }
       ],
       "tags": [
@@ -137,24 +42,180 @@
       "priority": "high",
       "url": "https://stagging.convue.com/",
       "test_type": "functional",
-      "id": "suite_8ef4fbce_test_3",
+      "id": "suite_1a04005c_test_1",
       "status": "pending",
-      "code": "# Auto-generated test case\n# Invalid Credentials Login \u2014 Verifikasi sistem menolak login dengan kombinasi email atau password yang salah.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Input email yang salah\n    page.get_by_role('textbox', name='Email').fill('wrongemail@example.com')\n\n    # Input password yang salah\n    page.get_by_role('textbox', name='Password').fill('wrongpassword')\n\n    # Klik tombol Login\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi sistem menolak login\n    # Verifikasi sistem menolak login dengan kombinasi email atau password yang salah\n"
+      "code": "# Auto-generated test case\n# Successful Login \u2014 Kondisi awal: User berada di halaman login. Langkah 1: Masukkan email valid ke dalam field 'Email'. Langkah 2: Masukkan password valid ke dalam field 'Password'. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem melakukan otentikasi dan mengarahkan user ke dashboard_page dengan sukses.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Masukkan email valid ke dalam field 'Email'\n    page.get_by_role('textbox', name='Email').fill('valid@email.com')\n\n    # Masukkan password valid ke dalam field 'Password'\n    page.get_by_role('textbox', name='Password').fill('validpassword')\n\n    # Klik tombol 'Login'\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Sistem melakukan otentikasi dan mengarahkan user ke dashboard_page dengan sukses\n"
+    },
+    {
+      "name": "Login with Invalid Password",
+      "description": "Kondisi awal: User berada di halaman login. Langkah 1: Masukkan email terdaftar ke dalam field 'Email'. Langkah 2: Masukkan password yang salah ke dalam field 'Password'. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem menampilkan pesan alert 'Failed, Username and password not valid.' dan user tetap berada di halaman login.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "registered_email@example.com",
+          "expected": "",
+          "description": "Masukkan email terdaftar ke dalam field 'Email'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "wrongpassword123",
+          "expected": "",
+          "description": "Masukkan password yang salah ke dalam field 'Password'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Login'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='Failed, Username and password not valid.')",
+          "value": "",
+          "expected": "Failed, Username and password not valid.",
+          "description": "Sistem menampilkan pesan alert 'Failed, Username and password not valid.'"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_1a04005c_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Login with Invalid Password \u2014 Kondisi awal: User berada di halaman login. Langkah 1: Masukkan email terdaftar ke dalam field 'Email'. Langkah 2: Masukkan password yang salah ke dalam field 'Password'. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem menampilkan pesan alert 'Failed, Username and password not valid.' dan user tetap berada di halaman login.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Masukkan email terdaftar ke dalam field 'Email'\n    page.get_by_role('textbox', name='Email').fill('registered_email@example.com')\n\n    # Masukkan password yang salah ke dalam field 'Password'\n    page.get_by_role('textbox', name='Password').fill('wrongpassword123')\n\n    # Klik tombol 'Login'\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Sistem menampilkan pesan alert 'Failed, Username and password not valid.'\n"
+    },
+    {
+      "name": "Login with Unregistered Email",
+      "description": "Kondisi awal: User berada di halaman login. Langkah 1: Masukkan email yang tidak terdaftar ke dalam field 'Email'. Langkah 2: Masukkan password sembarang ke dalam field 'Password'. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem menampilkan pesan alert 'Failed, Username and password not valid.' dan akses ke dashboard ditolak.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "unregistered@email.com",
+          "expected": "",
+          "description": "Masukkan email yang tidak terdaftar ke dalam field 'Email'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "randompassword123",
+          "expected": "",
+          "description": "Masukkan password sembarang ke dalam field 'Password'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Login'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='Failed, Username and password not valid.')",
+          "value": "",
+          "expected": "Failed, Username and password not valid.",
+          "description": "Sistem menampilkan pesan alert 'Failed, Username and password not valid.'"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_1a04005c_test_3",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Login with Unregistered Email \u2014 Kondisi awal: User berada di halaman login. Langkah 1: Masukkan email yang tidak terdaftar ke dalam field 'Email'. Langkah 2: Masukkan password sembarang ke dalam field 'Password'. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem menampilkan pesan alert 'Failed, Username and password not valid.' dan akses ke dashboard ditolak.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Masukkan email yang tidak terdaftar ke dalam field 'Email'\n    page.get_by_role('textbox', name='Email').fill('unregistered@email.com')\n\n    # Masukkan password sembarang ke dalam field 'Password'\n    page.get_by_role('textbox', name='Password').fill('randompassword123')\n\n    # Klik tombol 'Login'\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Sistem menampilkan pesan alert 'Failed, Username and password not valid.'\n"
+    },
+    {
+      "name": "Empty Login Fields",
+      "description": "Kondisi awal: User berada di halaman login. Langkah 1: Biarkan field 'Email' tetap kosong. Langkah 2: Biarkan field 'Password' tetap kosong. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem menampilkan pesan validasi error untuk masing-masing field dan tidak melakukan transisi halaman.",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Email')",
+          "value": "",
+          "expected": null,
+          "description": "Biarkan field 'Email' tetap kosong"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Password')",
+          "value": "",
+          "expected": null,
+          "description": "Biarkan field 'Password' tetap kosong"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Login')",
+          "value": null,
+          "expected": null,
+          "description": "Klik tombol 'Login'"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='Failed, Username and password not valid.')",
+          "value": null,
+          "expected": "visible",
+          "description": "Sistem menampilkan pesan validasi error"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/",
+      "test_type": "functional",
+      "id": "suite_1a04005c_test_4",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Empty Login Fields \u2014 Kondisi awal: User berada di halaman login. Langkah 1: Biarkan field 'Email' tetap kosong. Langkah 2: Biarkan field 'Password' tetap kosong. Langkah 3: Klik tombol 'Login'. Hasil yang diharapkan: Sistem menampilkan pesan validasi error untuk masing-masing field dan tidak melakukan transisi halaman.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/\")\n    page.wait_for_load_state('networkidle')\n\n    # Biarkan field 'Email' tetap kosong\n    page.get_by_role('textbox', name='Email').fill('test_value')\n\n    # Biarkan field 'Password' tetap kosong\n    page.get_by_role('textbox', name='Password').fill('test_value')\n\n    # Klik tombol 'Login'\n    page.get_by_role('button', name='Login').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Sistem menampilkan pesan validasi error\n    expect(page.get_by_role('alert', name='Failed, Username and password not valid.')).to_be_visible()\n"
     }
   ],
-  "created_at": "2026-05-19T11:05:10.034782",
+  "created_at": "2026-05-26T16:17:03.755861",
   "url": "https://stagging.convue.com/",
   "page_title": "",
   "generation_model": "google/gemma-4-31b-it:free",
-  "total_elements": 4,
-  "total_test_cases": 3,
+  "total_elements": 5,
+  "total_test_cases": 4,
   "captured_endpoints": [],
-  "session_id": "30be2a95",
+  "session_id": "9c1c8a2a",
   "snapshot_ids": [
-    "snap_f70d3be420"
+    "snap_74a8946e49"
   ],
   "status": "Ready",
   "api_key_configured": true,
   "template_id": "playwright_direct",
-  "template_name": "Playwright Python Direct"
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 4,
+    "completed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Successful Login",
+        "status": "success"
+      },
+      {
+        "name": "Login with Invalid Password",
+        "status": "success"
+      },
+      {
+        "name": "Login with Unregistered Email",
+        "status": "success"
+      },
+      {
+        "name": "Empty Login Fields",
+        "status": "success"
+      }
+    ]
+  }
 }

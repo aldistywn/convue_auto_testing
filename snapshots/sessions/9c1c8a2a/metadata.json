@@ -1,0 +1,16 @@
+{
+  "session_id": "9c1c8a2a",
+  "name": "Login Enrichment",
+  "created_at": "2026-05-26T15:55:51.124845",
+  "updated_at": "2026-05-26T15:57:53.341126",
+  "snapshot_ids": [
+    "snap_187920ddd2",
+    "snap_74a8946e49",
+    "snap_27abdaf262",
+    "snap_b0b2965840"
+  ],
+  "total_snapshots": 4,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

@@ -294,7 +294,7 @@ class TemplateRenderer:
         
         for var_name, var_value in variables.items():
             placeholder = f"{{{{{var_name}}}}}"
-            code_vars = {"PERFORM_UI", "ASSERTIONS"}
+            code_vars = {"PERFORM_UI", "ASSERTIONS", "STARTING_PAGE_GOTO"}
             safe_value = str(var_value)
             
             if var_name in code_vars:

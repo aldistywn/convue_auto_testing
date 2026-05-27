@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "snapshot_id": "snap_74a8946e49",
+    "url": "https://stagging.convue.com/",
+    "timestamp": "2026-05-26T15:56:48.696545",
+    "page_number": 2,
+    "element_count": 5,
+    "page_hash": "c8dbb71987e757ea",
+    "browser_type": "chromium",
+    "viewport_size": {
+      "width": 1280,
+      "height": 720
+    },
+    "session_id": "9c1c8a2a",
+    "tags": [],
+    "notes": "",
+    "captured_endpoints": [
+      {
+        "path": "/api/company/check_domain_access",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T15:56:01.879418"
+      },
+      {
+        "path": "/api/captcha/config",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T15:56:01.882499"
+      },
+      {
+        "path": "/api/user/fetch_my_profile",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T15:56:01.883429"
+      },
+      {
+        "path": "/api/auth/login",
+        "method": "POST",
+        "count": 1,
+        "last_status": 200,
+        "last_seen": "2026-05-26T15:56:48.664927"
+      }
+    ]
+  },
+  "snapshot": {
+    "url": "https://stagging.convue.com/",
+    "title": "Convue",
+    "timestamp": "2026-05-26T15:56:48.696545",
+    "element_count": 5,
+    "elements": [
+      {
+        "tag_name": "DIV",
+        "selector": "div.q-notification:has-text('Failed, Username and password not valid.')",
+        "text_content": "Failed, Username and password not valid.",
+        "role": "alert",
+        "accessible_name": "",
+        "attributes": {},
+        "pw": {
+          "role": "getByRole('alert', { name: 'Failed, Username and password not valid.' })"
+        }
+      },
+      {
+        "tag_name": "BUTTON",
+        "selector": "button[type=\"submit\"]",
+        "text_content": "Login",
+        "role": "button",
+        "accessible_name": "Login",
+        "attributes": {
+          "type": "submit"
+        },
+        "pw": {
+          "role": "getByRole('button', { name: 'Login' })"
+        }
+      },
+      {
+        "tag_name": "A",
+        "selector": "a:has-text('Forgot Password?')",
+        "text_content": "Forgot Password?",
+        "role": "link",
+        "accessible_name": "Forgot Password?",
+        "attributes": {
+          "href": "forgot_password"
+        },
+        "pw": {
+          "role": "getByRole('link', { name: 'Forgot Password?' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_bc816114-9f73-45a0-9d15-209b3566ed7b:has-text('Email')",
+        "text_content": "Email",
+        "role": "textbox",
+        "accessible_name": "Email",
+        "attributes": {
+          "aria-label": "Email",
+          "placeholder": "Please input your Email",
+          "id": "f_bc816114-9f73-45a0-9d15-209b3566ed7b",
+          "type": "email"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Email' })"
+        }
+      },
+      {
+        "tag_name": "INPUT",
+        "selector": "#f_99088fb9-35c7-494e-b612-1a5ddc5e5f43:has-text('Password')",
+        "text_content": "Password",
+        "role": "textbox",
+        "accessible_name": "Password",
+        "attributes": {
+          "aria-label": "Password",
+          "placeholder": "Please input your Password",
+          "id": "f_99088fb9-35c7-494e-b612-1a5ddc5e5f43",
+          "type": "password"
+        },
+        "pw": {
+          "role": "getByRole('textbox', { name: 'Password' })"
+        }
+      }
+    ],
+    "page_structure": {
+      "forms": 1,
+      "inputs": 2,
+      "buttons": 1,
+      "links": 1
+    },
+    "capture_reason": "submit",
+    "interaction_log": [
+      {
+        "t": "change",
+        "text": "Password",
+        "selector": "#f_99088fb9-35c7-494e-b612-1a5ddc5e5f43"
+      },
+      {
+        "t": "click",
+        "text": "Login",
+        "selector": "body:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > main:nth-child(1) > div:nth-child(1) > div:nth-child(2) > form:nth-child(2) > button:nth-child(3) > span:nth-child(2) > span:nth-child(1) > span:nth-child(1)"
+      },
+      {
+        "t": "submit",
+        "text": "Login",
+        "selector": "body:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > main:nth-child(1) > div:nth-child(1) > div:nth-child(2) > form:nth-child(2)"
+      }
+    ],
+    "metadata": {
+      "captured_endpoints": [
+        {
+          "path": "/api/company/check_domain_access",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T15:56:01.879418"
+        },
+        {
+          "path": "/api/captcha/config",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T15:56:01.882499"
+        },
+        {
+          "path": "/api/user/fetch_my_profile",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T15:56:01.883429"
+        },
+        {
+          "path": "/api/auth/login",
+          "method": "POST",
+          "count": 1,
+          "last_status": 200,
+          "last_seen": "2026-05-26T15:56:48.664927"
+        }
+      ]
+    }
+  }
+}

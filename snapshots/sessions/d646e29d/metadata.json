@@ -1,0 +1,18 @@
+{
+  "session_id": "d646e29d",
+  "name": "Manage Project Holiday",
+  "created_at": "2026-05-26T14:23:27.449463",
+  "updated_at": "2026-05-26T14:27:01.505897",
+  "snapshot_ids": [
+    "snap_6602af73e3",
+    "snap_5827161704",
+    "snap_05cf65b3cd",
+    "snap_0fe3f9c1a4",
+    "snap_c00adcd742",
+    "snap_de3d75301f"
+  ],
+  "total_snapshots": 6,
+  "browser_type": "chromium",
+  "user_agent": "",
+  "notes": ""
+}

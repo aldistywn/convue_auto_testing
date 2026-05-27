@@ -1,0 +1,655 @@
+{
+  "element_roles": {
+    "snap_6602af73e3": {
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_e0ddc3d8-2ab6-44dd-a8be-723e6ac17d20:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_1786e653-7993-429d-9ef3-fddbf6405db5:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_05cf65b3cd": {
+      "button[type=\"button\"]": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "external_map"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_settings"
+      },
+      "a.q-item:has-text('1.18 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has-text(\"fullscreen\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_settings"
+      },
+      "div.q-tab:has-text('Plot')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('View')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Group')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Setting')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "button.btn-action:has-text(\"visibility\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "layout_settings"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a:has-text('Open this area in Google Maps (opens a new window)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "external_map"
+      },
+      "a:has-text('Terms (opens in new tab)')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "external_links"
+      },
+      "#picker:has-text('Show date picker')": {
+        "role": "filter_control",
+        "effect": "opens_popup",
+        "group": "search"
+      },
+      "#hc-linkto-highcharts-data-table-0": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "chart_data"
+      },
+      "input[type=\"range\"]:has-text('Start, percent')": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "input[type=\"range\"]:has-text('End, percent')": {
+        "role": "form_input",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "button.highcharts-a11y-proxy-element": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "chart_controls"
+      },
+      "span:has-text('Day Day')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "span:has-text('Month Month')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "span:has-text('Year Year')": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "g.highcharts-no-tooltip": {
+        "role": "filter_control",
+        "effect": "filters_data",
+        "group": "chart_controls"
+      },
+      "a.q-item:has-text('Dashboard')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a.q-item:has-text('Plots')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "a.q-item:has-text('Views')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "sidebar_menu"
+      },
+      "button.btn-action:has-text(\"add\")": {
+        "role": "popup_trigger",
+        "effect": "opens_modal",
+        "group": "create_project"
+      }
+    },
+    "snap_de3d75301f": {
+      "div.q-notification:has-text('Holiday for date 2026-03-03 already exist.')": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "validation"
+      },
+      "button[type=\"button\"]": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "holiday_management"
+      },
+      "button.btn-action:has-text(\"chat\")": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('1.18 GB')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "communication"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "notifications"
+      },
+      "button.btn-action:has-text(\"first_page\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "holiday_list"
+      },
+      "button.btn-action:has-text(\"chevron_left\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "holiday_list"
+      },
+      "button.btn-action:has-text(\"chevron_right\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "holiday_list"
+      },
+      "button.btn-action:has-text(\"last_page\")": {
+        "role": "pagination",
+        "effect": "filters_data",
+        "group": "holiday_list"
+      },
+      "button.btn-action:has-text(\"close\")": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "holiday_management"
+      },
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "holiday_management"
+      },
+      "a.q-item:has-text('Manage Projects')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Holidays')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Groups')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Manage Users')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Maintenance')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a.q-item:has-text('Support Tickets')": {
+        "role": "sidebar_menu",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button.btn-action:has(i.fa-copy)": {
+        "role": "table_row_action",
+        "effect": "no_effect",
+        "group": "holiday_list"
+      },
+      "button.btn-action:has-text(\"edit\")": {
+        "role": "table_row_action",
+        "effect": "opens_modal",
+        "group": "holiday_list"
+      },
+      "button.btn-action:has(i.fa-eye)": {
+        "role": "table_row_action",
+        "effect": "opens_modal",
+        "group": "holiday_list"
+      },
+      "button.btn-action:has-text(\"delete\")": {
+        "role": "table_row_action",
+        "effect": "opens_popup",
+        "group": "holiday_list"
+      },
+      "#f_2f185fb3-9e98-4778-bab3-8a0b05bb2bc1:has-text('Date (YYYY-MM-DD)')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      },
+      "#f_5705909e-6cf1-47cd-a07e-f2feeebd4732:has-text('Note')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      },
+      "#f_ecc5c189-42a4-4f31-bc49-a94188a15dda:has-text('Search')": {
+        "role": "search_field",
+        "effect": "filters_data",
+        "group": "holiday_list"
+      },
+      "button.q-btn:has-text('close')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "holiday_management"
+      },
+      "button.q-btn:has-text('Cancel')": {
+        "role": "popup_confirm",
+        "effect": "closes_modal",
+        "group": "holiday_management"
+      },
+      "button.q-btn:has-text('Confirm')": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "holiday_management"
+      },
+      "#f_2f185fb3-9e98-4778-bab3-8a0b05bb2bc1": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      },
+      "#f_5705909e-6cf1-47cd-a07e-f2feeebd4732": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      },
+      "#f_634221d5-c565-4f25-a5f1-6e5af228aaec:has-text('Date (YYYY-MM-DD)')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      },
+      "#f_09497a75-c5ea-455e-aa9c-16c255398220:has-text('Note')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      },
+      "#f_634221d5-c565-4f25-a5f1-6e5af228aaec": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      },
+      "#f_09497a75-c5ea-455e-aa9c-16c255398220": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "holiday_management"
+      }
+    }
+  },
+  "flow": {
+    "flows": [
+      {
+        "id": "batch1_click_email",
+        "name": "Click Email field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6602af73e3",
+            "to_snapshot_id": "snap_6602af73e3",
+            "trigger": "Email",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_password",
+        "name": "Click Password field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6602af73e3",
+            "to_snapshot_id": "snap_6602af73e3",
+            "trigger": "Password",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_submit_login",
+        "name": "Submit Login",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_6602af73e3",
+            "to_snapshot_id": "snap_05cf65b3cd",
+            "trigger": "Login",
+            "effect": "page_transition"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_manage_holidays",
+        "name": "Navigate to Manage Holidays",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_05cf65b3cd",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Manage Holidays",
+            "effect": "page_transition"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_date_field",
+        "name": "Open Date field in Create Holiday",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Date (YYYY-MM-DD)",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch1_click_note_field",
+        "name": "Click Note field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Note",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_submit_note_confirm",
+        "name": "Submit Note Confirmation",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch2_delete_holiday_confirm",
+        "name": "Delete Holiday Confirmation",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch2_copy_holiday_icon",
+        "name": "Copy Holiday Entry",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "fa fa-copy q-icon notranslate",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_click_note_field",
+        "name": "Open Note Field",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Note",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch2_update_note_confirm",
+        "name": "Update Note and Confirm",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch3_click_note",
+        "name": "Click Note",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Note",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch3_click_date",
+        "name": "Click Date",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Date (YYYY-MM-DD)",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch3_submit_confirm_holiday",
+        "name": "Submit Confirm Holiday",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch3_delete_and_confirm",
+        "name": "Delete and Confirm",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch3_click_edit",
+        "name": "Click Edit",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "edit",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch3_submit_confirm_final",
+        "name": "Submit Confirm Final",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch4_view_holiday_details",
+        "name": "View Holiday Details",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "fa fa-eye q-icon notranslate",
+            "effect": "opens_popup"
+          }
+        ]
+      },
+      {
+        "id": "batch4_confirm_holiday_action_1",
+        "name": "Confirm Holiday Action 1",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      },
+      {
+        "id": "batch4_hide_holiday_details",
+        "name": "Hide Holiday Details",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "fa fa-eye-slash q-icon notranslate",
+            "effect": "no_navigation"
+          }
+        ]
+      },
+      {
+        "id": "batch4_confirm_holiday_action_2",
+        "name": "Confirm Holiday Action 2",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_de3d75301f",
+            "to_snapshot_id": "snap_de3d75301f",
+            "trigger": "Confirm",
+            "effect": "submits_form"
+          }
+        ]
+      }
+    ],
+    "entry_point": "snap_6602af73e3",
+    "page_groups": {
+      "login_page": [
+        "snap_6602af73e3"
+      ],
+      "dashboard": [
+        "snap_05cf65b3cd"
+      ],
+      "holiday_management": [
+        "snap_de3d75301f"
+      ],
+      "home": [
+        "snap_6602af73e3"
+      ],
+      "manage_project_holiday": [
+        "snap_de3d75301f"
+      ]
+    },
+    "_session_id": "d646e29d"
+  }
+}

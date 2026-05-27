@@ -1,0 +1,162 @@
+{
+  "element_roles": {
+    "snap_d495cdd44e": {
+      "button[type=\"submit\"]": {
+        "role": "form_submit",
+        "effect": "submits_form",
+        "group": "login"
+      },
+      "a:has-text('Forgot Password?')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "login"
+      },
+      "#f_64114d8e-0db4-494f-b316-60449201e71d:has-text('Email')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      },
+      "#f_2e6fd80f-db56-4510-b3c9-6a63035fec3e:has-text('Password')": {
+        "role": "form_input",
+        "effect": "no_effect",
+        "group": "login"
+      }
+    },
+    "snap_bff51e8fcd": {
+      "button.btn-action:has-text(\"fullscreen\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "view_controls"
+      },
+      "button.btn-action:has(i.fa-align-left)": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "view_controls"
+      },
+      "button.btn-action:has(i.fa-envelope)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has(i.fa-comments)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "button.btn-action:has(i.fa-bell)": {
+        "role": "popup_trigger",
+        "effect": "opens_popup",
+        "group": "notifications"
+      },
+      "div.q-tab:has-text('Plot')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('View')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Group')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "div.q-tab:has-text('Setting')": {
+        "role": "tab_control",
+        "effect": "no_effect",
+        "group": "dashboard_tabs"
+      },
+      "button.btn-action:has-text(\"visibility_off\")": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "view_controls"
+      },
+      "a.q-item:has-text('Dashboard')": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "button[type=\"button\"]": {
+        "role": "dropdown",
+        "effect": "opens_popup",
+        "group": "user_profile"
+      },
+      ".q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(1) > .q-item__section": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "div:nth-child(1) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      },
+      "a:nth-child(1) > .q-item__section": {
+        "role": "nav_link",
+        "effect": "page_transition",
+        "group": "navigation"
+      },
+      "a:nth-child(1) > .q-item__section i": {
+        "role": "other",
+        "effect": "no_effect",
+        "group": "navigation"
+      }
+    }
+  },
+  "flow": {
+    "flows": [
+      {
+        "id": "forgot_password_and_login_flow",
+        "name": "Forgot Password and Login Flow",
+        "steps": [
+          {
+            "from_snapshot_id": "snap_d495cdd44e",
+            "to_snapshot_id": "snap_bdfc112546",
+            "trigger": "Forgot Password?",
+            "effect": "page_transition"
+          },
+          {
+            "from_snapshot_id": "snap_bdfc112546",
+            "to_snapshot_id": "snap_2c27c3b09d",
+            "trigger": "Reset Password",
+            "effect": "submits_form"
+          },
+          {
+            "from_snapshot_id": "snap_2c27c3b09d",
+            "to_snapshot_id": "snap_bff51e8fcd",
+            "trigger": "Login",
+            "effect": "submits_form"
+          },
+          {
+            "from_snapshot_id": "snap_bff51e8fcd",
+            "to_snapshot_id": "snap_7d95356374",
+            "trigger": "visibility_off",
+            "effect": "no_navigation"
+          }
+        ]
+      }
+    ],
+    "entry_point": "snap_d495cdd44e",
+    "page_groups": {
+      "https://stagging.convue.com/": [
+        "snap_d495cdd44e",
+        "snap_2c27c3b09d"
+      ],
+      "https://stagging.convue.com/forgot_password": [
+        "snap_bdfc112546"
+      ],
+      "https://stagging.convue.com/dashboard/0/1/standard": [
+        "snap_bff51e8fcd",
+        "snap_7d95356374"
+      ]
+    },
+    "_session_id": "d95cff82"
+  }
+}

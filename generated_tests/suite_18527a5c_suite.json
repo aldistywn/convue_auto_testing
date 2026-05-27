@@ -1,0 +1,149 @@
+{
+  "suite_id": "suite_18527a5c",
+  "name": "Project Creation Success",
+  "test_cases": [
+    {
+      "name": "Project Creation Success",
+      "description": "Memastikan project baru dapat dibuat dengan mengisi nama dan lokasi secara valid",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "Valid Project Name",
+          "expected": "",
+          "description": "Mengisi nama project secara valid"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)')",
+          "value": "-7.342960, 112.763432",
+          "expected": "",
+          "description": "Mengisi lokasi project secara valid"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_18527a5c_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Project Creation Success \u2014 Memastikan project baru dapat dibuat dengan mengisi nama dan lokasi secara valid\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Mengisi nama project secara valid\n    page.get_by_role('textbox', name='Name').fill('Valid Project Name')\n\n    # Mengisi lokasi project secara valid\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('-7.342960, 112.763432')\n"
+    },
+    {
+      "name": "Duplicate Project Name",
+      "description": "Verifikasi munculnya notifikasi 'Name already exist' saat membuat project dengan nama yang sama",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "Existing Project Name",
+          "expected": "",
+          "description": "Mengisi nama project yang sudah ada"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='Name already exist')",
+          "value": "",
+          "expected": "Notifikasi 'Name already exist' muncul",
+          "description": "Verifikasi munculnya notifikasi 'Name already exist'"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_18527a5c_test_2",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Duplicate Project Name \u2014 Verifikasi munculnya notifikasi 'Name already exist' saat membuat project dengan nama yang sama\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Mengisi nama project yang sudah ada\n    page.get_by_role('textbox', name='Name').fill('Existing Project Name')\n\n    # Verifikasi munculnya notifikasi 'Name already exist'\n"
+    },
+    {
+      "name": "Empty Project Name",
+      "description": "Memastikan sistem memberikan error saat mencoba membuat project tanpa mengisi nama",
+      "steps": [
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "",
+          "expected": null,
+          "description": "Kosongkan input nama"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Create')",
+          "value": null,
+          "expected": null,
+          "description": "Klik tombol untuk membuat project"
+        },
+        {
+          "action": "verify",
+          "target": "page.get_by_role('alert', name='Name already exist')",
+          "value": null,
+          "expected": "Error message displayed",
+          "description": "Verifikasi bahwa sistem memberikan pesan error"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('button.btn-action:has-text(\"edit\")')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol untuk membuat/edit project"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_18527a5c_test_3",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Empty Project Name \u2014 Memastikan sistem memberikan error saat mencoba membuat project tanpa mengisi nama\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Kosongkan input nama\n    page.get_by_role('textbox', name='Name').fill('test_value')\n\n    # Klik tombol untuk membuat project\n    page.get_by_role('button', name='Create').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi bahwa sistem memberikan pesan error\n    # Klik tombol untuk membuat/edit project\n    page.locator('button.btn-action:has-text(\"edit\")').click()\n    page.wait_for_load_state('domcontentloaded')\n"
+    }
+  ],
+  "created_at": "2026-05-20T14:16:21.554671",
+  "url": "https://stagging.convue.com/manage_project",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 73,
+  "total_test_cases": 3,
+  "captured_endpoints": [],
+  "session_id": "22725633",
+  "snapshot_ids": [
+    "snap_489422626c",
+    "snap_d97a4acc77",
+    "snap_e75fcd792a",
+    "snap_f847210f63",
+    "snap_15cf1f0cf2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 3,
+    "completed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Project Creation Success",
+        "status": "success"
+      },
+      {
+        "name": "Duplicate Project Name",
+        "status": "success"
+      },
+      {
+        "name": "Empty Project Name",
+        "status": "success"
+      }
+    ]
+  }
+}

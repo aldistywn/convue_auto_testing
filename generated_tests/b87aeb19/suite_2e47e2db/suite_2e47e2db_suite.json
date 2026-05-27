@@ -1,0 +1,102 @@
+{
+  "suite_id": "suite_2e47e2db",
+  "name": "Create New Project",
+  "test_cases": [
+    {
+      "name": "Create New Project",
+      "description": "Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik tombol '+ Create'. Langkah 2: Masukkan nama proyek pada input 'Name'. Langkah 3: Masukkan koordinat lokasi pada input 'Search Location (e.g. -7.342960, 112.763432)'. Langkah 4: Klik tombol 'Create'. Hasil yang diharapkan: Sistem berhasil membuat proyek baru dan menampilkan pesan sukses serta proyek tersebut muncul di daftar 'Active'.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.locator('button:has-text(\"+ Create\")')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol '+ Create'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "Project Baru",
+          "expected": "",
+          "description": "Masukkan nama proyek pada input 'Name'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)')",
+          "value": "-7.342960, 112.763432",
+          "expected": "",
+          "description": "Masukkan koordinat lokasi pada input 'Search Location'"
+        },
+        {
+          "action": "click",
+          "target": "page.locator('button:has-text(\"Create\")')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Create'"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=success')",
+          "value": "",
+          "expected": "Sistem menampilkan pesan sukses",
+          "description": "Verifikasi pesan sukses muncul"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('.active-projects-list')",
+          "value": "",
+          "expected": "Proyek muncul di daftar 'Active'",
+          "description": "Verifikasi proyek baru muncul di daftar Active"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=Active')",
+          "value": "",
+          "expected": "Proyek tersebut muncul di daftar 'Active'",
+          "description": "Verifikasi proyek muncul di daftar Active"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project",
+      "test_type": "functional",
+      "id": "suite_7c5c98ff_test_1",
+      "status": "pending",
+      "code": "# Auto-generated test case\n# Create New Project \u2014 Prekondisi: User berada di halaman 'Manage Projects'. Langkah 1: Klik tombol '+ Create'. Langkah 2: Masukkan nama proyek pada input 'Name'. Langkah 3: Masukkan koordinat lokasi pada input 'Search Location (e.g. -7.342960, 112.763432)'. Langkah 4: Klik tombol 'Create'. Hasil yang diharapkan: Sistem berhasil membuat proyek baru dan menampilkan pesan sukses serta proyek tersebut muncul di daftar 'Active'.\n# Type: functional  Priority: high\n\nimport pytest\nfrom playwright.sync_api import Page, expect\n\n\ndef test_ui(page: Page):\n    page.goto(\"https://stagging.convue.com/manage_project\")\n    page.wait_for_load_state('networkidle')\n\n    # Klik tombol '+ Create'\n    page.locator('button:has-text(\"+ Create\")').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Masukkan nama proyek pada input 'Name'\n    page.get_by_role('textbox', name='Name').fill('Project Baru')\n\n    # Masukkan koordinat lokasi pada input 'Search Location'\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('-7.342960, 112.763432')\n\n    # Klik tombol 'Create'\n    page.locator('button:has-text(\"Create\")').click()\n    page.wait_for_load_state('domcontentloaded')\n\n    # Verifikasi pesan sukses muncul\n    # Verifikasi proyek baru muncul di daftar Active\n    # Verifikasi proyek muncul di daftar Active\n"
+    }
+  ],
+  "created_at": "2026-05-25T13:57:59.473733",
+  "url": "https://stagging.convue.com/manage_project",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 172,
+  "total_test_cases": 1,
+  "captured_endpoints": [],
+  "session_id": "b87aeb19",
+  "snapshot_ids": [
+    "snap_bcac3821a5",
+    "snap_add47e4793",
+    "snap_bd8a5fc4c4",
+    "snap_64a08ec4b0",
+    "snap_09af1f9485"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_direct",
+  "template_name": "Playwright Python Direct",
+  "generation_progress": {
+    "total": 1,
+    "completed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "Create New Project",
+        "status": "success"
+      }
+    ]
+  }
+}

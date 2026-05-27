@@ -1,0 +1,102 @@
+{
+  "suite_id": "suite_f49649cc",
+  "name": "E2E Create Project Flow",
+  "test_cases": [
+    {
+      "name": "E2E Create Project Flow",
+      "description": "Prekondisi: User berada di halaman Manage Projects. Langkah 1: Klik tombol '+ Create'. Langkah 2: Isi field 'Name' dengan nama proyek baru dan masukkan koordinat pada 'Search Location'. Langkah 3: Klik tombol 'Create'. Hasil yang diharapkan: Sistem berhasil menyimpan proyek, menampilkan notifikasi sukses, dan mengarahkan user ke detail proyek 20627.",
+      "steps": [
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='+ Create')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol '+ Create'"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Name')",
+          "value": "proyek baru",
+          "expected": "",
+          "description": "Isi field 'Name' dengan nama proyek baru"
+        },
+        {
+          "action": "fill",
+          "target": "page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)')",
+          "value": "-7.342960, 112.763432",
+          "expected": "",
+          "description": "masukkan koordinat pada 'Search Location'"
+        },
+        {
+          "action": "click",
+          "target": "page.get_by_role('button', name='Create')",
+          "value": "",
+          "expected": "",
+          "description": "Klik tombol 'Create'"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('text=sukses')",
+          "value": "",
+          "expected": "Sistem berhasil menyimpan proyek dan menampilkan notifikasi sukses",
+          "description": "Verifikasi notifikasi sukses"
+        },
+        {
+          "action": "verify",
+          "target": "page.locator('url').filter(has_text='20627')",
+          "value": "",
+          "expected": "User diarahkan ke detail proyek 20627",
+          "description": "Verifikasi pengalihan ke detail proyek 20627"
+        },
+        {
+          "action": "navigate",
+          "target": "https://stagging.convue.com/manage_project",
+          "value": "",
+          "expected": "User is on Manage Projects page",
+          "description": "Navigate to Manage Projects page"
+        }
+      ],
+      "tags": [
+        "functional",
+        "high"
+      ],
+      "priority": "high",
+      "url": "https://stagging.convue.com/manage_project/20627",
+      "test_type": "functional",
+      "id": "suite_f49649cc_test_1",
+      "status": "pending",
+      "code": "import pytest\nimport time\nimport os\nimport sys\nimport re\nimport json\nimport pyotp\nfrom playwright.sync_api import Page\nfrom playwright.sync_api import expect\n\n# -----------------------\n# PATH SETUP\n# -----------------------\ncurrent_dir = os.path.dirname(os.path.abspath(__file__))\nsenin_dir = os.path.dirname(current_dir)\nauto_testing_dir = os.path.dirname(senin_dir)\nsys.path.append(auto_testing_dir)\n\nfrom utils.retry import with_retry\nfrom utils.two_factor_authenticator import (get_verification_code_from_gmail, handle_2fa)\nfrom utils.cross_validation import (cross_validate_ui_api)\nfrom reporting_db import (\n    init_db,\n    insert_test_result,\n    insert_api_validation,\n    update_test_result\n)\n\n# -----------------------\n# CONFIG\n# -----------------------\nBASE_URL = \"https://stagging.convue.com\"\nAPI_BASE = \"https://api.stagging.convue.com\"\n\nFILE_NAME = \"E2E_Create_Project_Flow\"\nEND_POINT1 = \"/api//api/project/fetch_by_id\"\nEND_POINT2 = \"/api//api/project/fetch_list_available\" if \"/api/project/fetch_list_available\" else \"\"\n\nTEST_EMAIL = \"setyawanaldy06@gmail.com\"\nTEST_PASSWORD = \"ayudya12\"\n\n\n# ============================================================\n# BUSINESS VALIDATION RULES\n# ============================================================\n\ndef validate_rules(url, response_json):\n\n    if END_POINT1 in url or (END_POINT2 and END_POINT2 in url):\n        assert response_json.get(\"status_code\") == 200\n        assert \"data\" in response_json\n\n        print(\"\u2705 Validation Passed\")\n        return True\n\n    return False\n\n# ============================================================\n# UI ACTIONS\n# ============================================================\n\n@with_retry(retries=2)\ndef perform_ui(page: Page):\n\n    # -----------------------\n    # DEFAULT LOGIN FLOW\n    # -----------------------\n    page.goto(BASE_URL)\n\n    page.get_by_role(\"textbox\", name=\"Email\").fill(TEST_EMAIL)\n    page.get_by_role(\"textbox\", name=\"Password\").fill(TEST_PASSWORD)\n\n    page.locator(\"button[type='submit']\").click()\n\n    handle_2fa(page)\n\n    page.wait_for_url(\"**/dashboard/**\")\n\n    page.wait_for_load_state(\"domcontentloaded\")\n\n    page.goto(\"https://stagging.convue.com/manage_project\")\n\n    page.wait_for_load_state('networkidle')\n\n\n    # Klik tombol '+ Create'\n\n    page.get_by_role('button', name='+ Create').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Isi field 'Name' dengan nama proyek baru\n\n    page.get_by_role('textbox', name='Name').fill('proyek baru')\n\n\n    # masukkan koordinat pada 'Search Location'\n\n    page.get_by_role('textbox', name='Search Location (e.g. -7.342960, 112.763432)').fill('-7.342960, 112.763432')\n\n\n    # Klik tombol 'Create'\n\n    page.get_by_role('button', name='Create').click()\n\n    page.wait_for_load_state('domcontentloaded')\n\n\n    # Verifikasi notifikasi sukses\n\n    # Verifikasi pengalihan ke detail proyek 20627\n\n    # Navigate to Manage Projects page\n\n    page.wait_for_timeout(2000)\n\n\n# ============================================================\n# MAIN TEST\n# ============================================================\n\ndef test_ui_capture_and_validate(page: Page, request):\n\n    init_db()\n\n    start_time = time.perf_counter()\n\n    test_run_id = insert_test_result(\n        FILE_NAME,\n        \"RUNNING\",\n        0,\n        0,\n        0,\n        None\n    )\n\n    request.node.test_run_id = test_run_id\n\n    captured_requests = []\n\n    def observer(request_event):\n        if request_event.url.startswith(API_BASE) and \"/api/\" in request_event.url:\n            captured_requests.append(request_event.url)\n\n    page.on(\"request\", observer)\n\n    try:\n\n        # -----------------------\n        # EXPECT MAIN API RESPONSE\n        # -----------------------\n        responses = []\n\n        def response_observer(response):\n            if response.url.startswith(API_BASE):\n                responses.append(response)\n\n        page.on(\"response\", response_observer)\n        perform_ui(page)\n\n        matched_responses = [\n            res for res in responses\n            if END_POINT1 in res.url or (END_POINT2 and END_POINT2 in res.url)\n        ]\n        if not matched_responses:\n            raise Exception(\"Configured API endpoint was not captured from UI flow.\")\n\n        preferred = [res for res in matched_responses if END_POINT2 and END_POINT2 in res.url]\n        response = preferred[-1] if preferred else matched_responses[-1]\n        response_json = response.json()\n\n        print(\"\\n\ud83d\udce6 API Response (FULL):\")\n        try:\n            print(json.dumps(response_json, indent=4))\n        except Exception:\n            print(response_json)\n\n        validate_rules(response.url, response_json)\n\n        cv_results = []\n        # __CROSS_VALIDATION__\n        cv_summary = \"\\n\".join(cv_results).strip()\n\n        unique_apis = list(set(captured_requests))\n        total_api = len(unique_apis)\n        validated_api = sum(\n            1 for api in unique_apis\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api)\n        )\n        pesan_server = response_json.get(\"message\", None)\n        cv_message = response_json.get(\"message\", \"\") or \"\"\n        if cv_summary:\n            cv_message = f\"{cv_message}\\n{cv_summary}\".strip()\n\n        for api in unique_apis:\n\n            api_name = api.replace(API_BASE, \"\")\n\n            if END_POINT1 in api or (END_POINT2 and END_POINT2 in api):\n                status = \"PASS\"\n                message = cv_message\n            else:\n                status = \"SKIPPED\"\n                message = None\n\n            insert_api_validation(\n                test_run_id,\n                api_name,\n                status,\n                message,\n                response_json if (END_POINT1 in api or (END_POINT2 and END_POINT2 in api)) else None\n            )\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        request.node.total_api = total_api\n        request.node.validated_api = validated_api\n        request.node.duration = duration\n\n        update_test_result(\n            test_run_id,\n            \"PASS\",\n            total_api,\n            validated_api,\n            duration,\n            None\n        )\n\n        print(\"\\n\ud83d\udce1 APIs triggered during UI action:\")\n        for api in unique_apis:\n            print(api)\n\n        print(\"\\n\u2705 ALL CAPTURED APIs VALIDATED SUCCESSFULLY\")\n        print(f\"Server Message: {pesan_server}\\n\")\n\n    except Exception as e:\n\n        duration = round(time.perf_counter() - start_time, 2)\n\n        update_test_result(\n            test_run_id,\n            \"FAIL\",\n            0,\n            0,\n            duration,\n            str(e)\n        )\n\n        print(\"\u274c Test failed before server message could be captured\")\n\n        raise\n"
+    }
+  ],
+  "created_at": "2026-05-21T11:23:07.784105",
+  "url": "https://stagging.convue.com/manage_project/20627",
+  "page_title": "",
+  "generation_model": "google/gemma-4-31b-it:free",
+  "total_elements": 176,
+  "total_test_cases": 1,
+  "captured_endpoints": [],
+  "session_id": "22725633",
+  "snapshot_ids": [
+    "snap_489422626c",
+    "snap_d97a4acc77",
+    "snap_e75fcd792a",
+    "snap_f847210f63",
+    "snap_15cf1f0cf2"
+  ],
+  "status": "Ready",
+  "api_key_configured": true,
+  "template_id": "playwright_hybrid",
+  "template_name": "Playwright Hybrid",
+  "generation_progress": {
+    "total": 1,
+    "completed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "per_scenario": [
+      {
+        "name": "E2E Create Project Flow",
+        "status": "success"
+      }
+    ]
+  }
+}
